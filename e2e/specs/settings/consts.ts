@@ -9,6 +9,8 @@ export const HIDDEN_GENERAL_ROW = 'CPU';
 
 export const KEPT_GENERAL_ROW = 'FPS';
 
+export const CLOSED_CARD_TITLE = 'Night show';
+
 export const RUSSIAN_TEXTS = [
     'OBS подключён',
     'Включены моки: статистика ненастоящая',

@@ -1,7 +1,8 @@
+import {HIDDEN_CARD_TOAST_WAIT_MS} from '__e2e/consts';
 import {expect, test} from '__e2e/fixtures';
 import {advanceClockUntil} from '__e2e/utils/advanceClockUntil';
 
-import {HIDDEN_CARD_TITLE, HIDDEN_CARD_TOAST_WAIT_MS} from './consts';
+import {HIDDEN_CARD_TITLE} from './consts';
 
 test.beforeEach(async ({mainLayout}) => {
     await mainLayout.open();

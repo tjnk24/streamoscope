@@ -11,6 +11,8 @@ export class SettingsPage {
 
     readonly restoreCardButtons: Locator;
 
+    readonly resetViewButton: Locator;
+
     readonly languageSelect: Locator;
 
     readonly colorsSelect: Locator;
@@ -49,6 +51,8 @@ export class SettingsPage {
         this.hiddenCardsTitle = page.getByText('Hidden cards', {exact: true});
 
         this.restoreCardButtons = page.getByRole('button', {name: 'Bring back'});
+
+        this.resetViewButton = page.getByRole('button', {name: 'Reset view settings'});
 
         this.languageSelect = page.getByRole('combobox', {name: /Interface language$/});
 

@@ -7,5 +7,3 @@ export const SHARED_SERVER_PLATFORMS = ['VK Видео', 'OK', 'Boosty'];
 export const DRAGGED_CARD_TITLE = 'Night show';
 
 export const HIDDEN_CARD_TITLE = 'Night show';
-
-export const HIDDEN_CARD_TOAST_WAIT_MS = 6000;
