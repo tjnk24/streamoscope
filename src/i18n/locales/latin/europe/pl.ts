@@ -54,6 +54,7 @@ export const pl: TranslationDto = {
         outputCards: 'Pokazuj karty platform',
         generalCard: 'Pokazuj kartę „$t(general.title)”',
         hiddenCards: 'Ukryte karty',
+        resetVisibility: 'Przywróć domyślny widok',
         mockMode: 'Włącz mocki (dla programistów)',
         dockAddress: 'Adres panelu',
         dockAddressHint: 'Ten adres można otworzyć w zwykłej przeglądarce. Hasło trzeba tam będzie wpisać ponownie, a dziennik nie będzie prowadzony.',

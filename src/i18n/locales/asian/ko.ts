@@ -54,6 +54,7 @@ export const ko: TranslationDto = {
         outputCards: '플랫폼 카드 표시',
         generalCard: '"$t(general.title)" 카드 표시',
         hiddenCards: '숨긴 카드',
+        resetVisibility: '표시 설정 초기화',
         mockMode: '목업 켜기 (개발자용)',
         dockAddress: '독 주소',
         dockAddressHint: '이 주소는 일반 브라우저에서도 열 수 있습니다. 다만 비밀번호를 다시 입력해야 하고, 로그는 남지 않습니다.',

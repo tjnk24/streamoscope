@@ -93,6 +93,14 @@ export const DEFAULT_SETTINGS: SettingsDto = {
     hiddenCards: [],
 };
 
+export const VISIBILITY_SETTING_KEYS: (keyof SettingsDto)[] = [
+    'isShowOutputCards',
+    'isShowGeneralCard',
+    'hiddenOutputStats',
+    'hiddenGeneralStats',
+    'hiddenCards',
+];
+
 export const OBS_LANGUAGE_PREFIXES: ObsLanguagePrefixDto[] = [
     {prefix: 'ru', language: Ru},
     {prefix: 'uk', language: Uk},

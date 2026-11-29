@@ -54,6 +54,7 @@ export const de: TranslationDto = {
         outputCards: 'Stream-Karten anzeigen',
         generalCard: 'Karte „$t(general.title)“ anzeigen',
         hiddenCards: 'Ausgeblendete Karten',
+        resetVisibility: 'Ansichtseinstellungen zurücksetzen',
         mockMode: 'Testdaten aktivieren (für Entwickler)',
         dockAddress: 'Adresse des Docks',
         dockAddressHint: 'Diese Adresse lässt sich in einem normalen Browser öffnen. Dort musst du das Passwort erneut eingeben, und es wird kein Protokoll geführt.',

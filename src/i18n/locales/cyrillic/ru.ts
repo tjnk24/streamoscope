@@ -54,6 +54,7 @@ export const ru: TranslationDto = {
         outputCards: 'Показывать карточки площадок',
         generalCard: 'Показывать карточку «$t(general.title)»',
         hiddenCards: 'Скрытые карточки',
+        resetVisibility: 'Сбросить настройки вида',
         mockMode: 'Включить моки (для разработчиков)',
         dockAddress: 'Адрес панели',
         dockAddressHint: 'Этот адрес можно открыть в обычном браузере. Только пароль там придётся ввести заново, а журнал вестись не будет.',

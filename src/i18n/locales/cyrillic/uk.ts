@@ -54,6 +54,7 @@ export const uk: TranslationDto = {
         outputCards: 'Показувати картки платформ',
         generalCard: 'Показувати картку «$t(general.title)»',
         hiddenCards: 'Сховані картки',
+        resetVisibility: 'Скинути налаштування вигляду',
         mockMode: 'Увімкнути моки (для розробників)',
         dockAddress: 'Адреса панелі',
         dockAddressHint: 'Цю адресу можна відкрити у звичайному браузері. Тільки пароль там доведеться ввести знову, а журнал не вестиметься.',

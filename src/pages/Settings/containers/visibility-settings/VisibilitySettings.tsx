@@ -4,6 +4,8 @@ import {
     Typography,
 } from 'antd';
 import difference from 'lodash/difference';
+import isEqual from 'lodash/isEqual';
+import pick from 'lodash/pick';
 import {Fragment} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
@@ -13,7 +15,11 @@ import EnhancedButton from '__components/EnhancedButton';
 import EnhancedText from '__components/EnhancedText';
 import {settingsSelector} from '__selectors/settingsSelectors';
 import {GeneralStatKeyEnum, OutputStatKeyEnum} from '__types/stats/statKeys';
-import {FALLBACK_TITLE_KEYS} from '__utils/consts';
+import {
+    DEFAULT_SETTINGS,
+    FALLBACK_TITLE_KEYS,
+    VISIBILITY_SETTING_KEYS,
+} from '__utils/consts';
 
 import SwitchField from '../../components/switch-field';
 import {SETTINGS_BLOCK_GAP} from '../../consts';
@@ -23,15 +29,21 @@ import {GENERAL_STAT_OPTIONS, OUTPUT_STAT_OPTIONS} from './consts';
 import style from './style.module.scss';
 
 const VisibilitySettings = () => {
+    const settings = useSelector(settingsSelector);
+
+    const {t} = useTranslation();
+
     const {
         isShowOutputCards,
         isShowGeneralCard,
         hiddenOutputStats,
         hiddenGeneralStats,
         hiddenCards,
-    } = useSelector(settingsSelector);
+    } = settings;
 
-    const {t} = useTranslation();
+    const defaultVisibility = pick(DEFAULT_SETTINGS, VISIBILITY_SETTING_KEYS);
+
+    const isVisibilityDefault = isEqual(pick(settings, VISIBILITY_SETTING_KEYS), defaultVisibility);
 
     const outputStatKeys = Object.values(OutputStatKeyEnum);
 
@@ -51,92 +63,108 @@ const VisibilitySettings = () => {
 
     return (
         <Flex
-            gap={`14px ${SETTINGS_BLOCK_GAP}px`}
-            wrap
+            gap={SETTINGS_BLOCK_GAP}
+            align="flex-start"
+            vertical
         >
             <Flex
-                gap={14}
-                vertical
+                gap={`14px ${SETTINGS_BLOCK_GAP}px`}
+                wrap
             >
-                <SwitchField
-                    label={t('settings.outputCards')}
-                    checked={isShowOutputCards}
-                    onChange={commonActions.settings.setIsShowOutputCards}
-                />
-
-                {isShowOutputCards && (
-                    <Checkbox.Group<OutputStatKeyEnum>
-                        className={style.statOptions}
-                        value={difference(outputStatKeys, hiddenOutputStats)}
-                        options={outputOptions}
-                        onChange={onOutputStatsChange}
+                <Flex
+                    gap={14}
+                    vertical
+                >
+                    <SwitchField
+                        label={t('settings.outputCards')}
+                        checked={isShowOutputCards}
+                        onChange={commonActions.settings.setIsShowOutputCards}
                     />
-                )}
 
-                {isShowOutputCards && hiddenCards.length > 0 && (
-                    <Flex
-                        gap="small"
-                        vertical
-                    >
-                        <Typography.Text type="secondary">
-                            {t('settings.hiddenCards')}
-                        </Typography.Text>
+                    {isShowOutputCards && (
+                        <Checkbox.Group<OutputStatKeyEnum>
+                            className={style.statOptions}
+                            value={difference(outputStatKeys, hiddenOutputStats)}
+                            options={outputOptions}
+                            onChange={onOutputStatsChange}
+                        />
+                    )}
 
-                        <div className={style.hiddenCards}>
-                            {hiddenCards.map(({key, title, targetTitle, origin}) => (
-                                <Fragment key={key}>
-                                    <Flex
-                                        className={style.hiddenCardTitle}
-                                        align="center"
-                                        gap={6}
-                                    >
-                                        <EnhancedText>
-                                            {title ?? t(FALLBACK_TITLE_KEYS[origin])}
-                                        </EnhancedText>
+                    {isShowOutputCards && hiddenCards.length > 0 && (
+                        <Flex
+                            gap="small"
+                            vertical
+                        >
+                            <Typography.Text type="secondary">
+                                {t('settings.hiddenCards')}
+                            </Typography.Text>
 
-                                        {targetTitle && (
-                                            <EnhancedText type="secondary">
-                                                {targetTitle}
+                            <div className={style.hiddenCards}>
+                                {hiddenCards.map(({key, title, targetTitle, origin}) => (
+                                    <Fragment key={key}>
+                                        <Flex
+                                            className={style.hiddenCardTitle}
+                                            align="center"
+                                            gap={6}
+                                        >
+                                            <EnhancedText>
+                                                {title ?? t(FALLBACK_TITLE_KEYS[origin])}
                                             </EnhancedText>
-                                        )}
-                                    </Flex>
 
-                                    <EnhancedButton
-                                        buttonProps={{
-                                            type: 'link',
-                                            size: 'small',
-                                            onClick: () => commonActions.settings.showCard(key),
-                                        }}
-                                        withSpinner={false}
-                                    >
-                                        {t('stats.restoreCard')}
-                                    </EnhancedButton>
-                                </Fragment>
-                            ))}
-                        </div>
-                    </Flex>
-                )}
-            </Flex>
+                                            {targetTitle && (
+                                                <EnhancedText type="secondary">
+                                                    {targetTitle}
+                                                </EnhancedText>
+                                            )}
+                                        </Flex>
 
-            <Flex
-                gap={14}
-                vertical
-            >
-                <SwitchField
-                    label={t('settings.generalCard')}
-                    checked={isShowGeneralCard}
-                    onChange={commonActions.settings.setIsShowGeneralCard}
-                />
+                                        <EnhancedButton
+                                            buttonProps={{
+                                                type: 'link',
+                                                size: 'small',
+                                                onClick: () => commonActions.settings.showCard(key),
+                                            }}
+                                            withSpinner={false}
+                                        >
+                                            {t('stats.restoreCard')}
+                                        </EnhancedButton>
+                                    </Fragment>
+                                ))}
+                            </div>
+                        </Flex>
+                    )}
+                </Flex>
 
-                {isShowGeneralCard && (
-                    <Checkbox.Group<GeneralStatKeyEnum>
-                        className={style.statOptions}
-                        value={difference(generalStatKeys, hiddenGeneralStats)}
-                        options={generalOptions}
-                        onChange={onGeneralStatsChange}
+                <Flex
+                    gap={14}
+                    vertical
+                >
+                    <SwitchField
+                        label={t('settings.generalCard')}
+                        checked={isShowGeneralCard}
+                        onChange={commonActions.settings.setIsShowGeneralCard}
                     />
-                )}
+
+                    {isShowGeneralCard && (
+                        <Checkbox.Group<GeneralStatKeyEnum>
+                            className={style.statOptions}
+                            value={difference(generalStatKeys, hiddenGeneralStats)}
+                            options={generalOptions}
+                            onChange={onGeneralStatsChange}
+                        />
+                    )}
+                </Flex>
             </Flex>
+
+            <EnhancedButton
+                buttonProps={{
+                    disabled: isVisibilityDefault,
+                    onClick: () => commonActions.settings.resetVisibility(),
+                }}
+                withSpinner={false}
+            >
+                {t('settings.resetVisibility')}
+            </EnhancedButton>
         </Flex>
     );
 };

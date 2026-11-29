@@ -54,6 +54,7 @@ export const ptBr: TranslationDto = {
         outputCards: 'Mostrar os cartões das transmissões',
         generalCard: 'Mostrar o cartão “$t(general.title)”',
         hiddenCards: 'Cartões ocultos',
+        resetVisibility: 'Redefinir a exibição',
         mockMode: 'Ativar dados simulados (para desenvolvedores)',
         dockAddress: 'Endereço do painel',
         dockAddressHint: 'Você pode abrir este endereço em um navegador comum. Lá será preciso digitar a senha de novo, e nenhum registro é mantido.',

@@ -54,6 +54,7 @@ export const fr: TranslationDto = {
         outputCards: 'Afficher les cartes des plateformes',
         generalCard: 'Afficher la carte « $t(general.title) »',
         hiddenCards: 'Cartes masquées',
+        resetVisibility: 'Réinitialiser l’affichage',
         mockMode: 'Activer les mocks (pour les développeurs)',
         dockAddress: 'Adresse du dock',
         dockAddressHint: 'Vous pouvez ouvrir cette adresse dans un navigateur ordinaire. Il faudra y saisir à nouveau le mot de passe, et aucun journal ne sera tenu.',

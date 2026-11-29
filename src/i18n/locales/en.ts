@@ -52,6 +52,7 @@ export const en = {
         outputCards: 'Show stream cards',
         generalCard: 'Show the “$t(general.title)” card',
         hiddenCards: 'Hidden cards',
+        resetVisibility: 'Reset view settings',
         mockMode: 'Enable mocks (for developers)',
         dockAddress: 'Dock address',
         dockAddressHint: 'You can open this address in a regular browser. There you will need to enter the password again, and no journal is kept.',

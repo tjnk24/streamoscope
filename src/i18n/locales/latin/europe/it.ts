@@ -54,6 +54,7 @@ export const it: TranslationDto = {
         outputCards: 'Mostra le schede delle piattaforme',
         generalCard: 'Mostra la scheda «$t(general.title)»',
         hiddenCards: 'Schede nascoste',
+        resetVisibility: 'Ripristina la visualizzazione',
         mockMode: 'Attiva i dati finti (per sviluppatori)',
         dockAddress: 'Indirizzo del pannello',
         dockAddressHint: 'Puoi aprire questo indirizzo in un normale browser. Lì dovrai inserire di nuovo la password, e non viene tenuto alcun registro.',

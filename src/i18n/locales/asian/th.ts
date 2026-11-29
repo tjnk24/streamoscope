@@ -54,6 +54,7 @@ export const th: TranslationDto = {
         outputCards: 'แสดงการ์ดแพลตฟอร์ม',
         generalCard: 'แสดงการ์ด “$t(general.title)”',
         hiddenCards: 'การ์ดที่ซ่อนไว้',
+        resetVisibility: 'รีเซ็ตการแสดงผล',
         mockMode: 'เปิดข้อมูลจำลอง (สำหรับนักพัฒนา)',
         dockAddress: 'ที่อยู่ของแผง',
         dockAddressHint: 'เปิดที่อยู่นี้ในเบราว์เซอร์ทั่วไปได้ แต่ต้องใส่รหัสผ่านใหม่ และจะไม่มีการบันทึกล็อก',

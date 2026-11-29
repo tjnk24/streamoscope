@@ -54,6 +54,7 @@ export const tr: TranslationDto = {
         outputCards: 'Platform kartlarını göster',
         generalCard: '“$t(general.title)” kartını göster',
         hiddenCards: 'Gizli kartlar',
+        resetVisibility: 'Görünümü sıfırla',
         mockMode: 'Sahte verileri aç (geliştiriciler için)',
         dockAddress: 'Panel adresi',
         dockAddressHint: 'Bu adresi normal bir tarayıcıda açabilirsiniz. Orada parolayı yeniden girmeniz gerekir ve günlük tutulmaz.',

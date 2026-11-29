@@ -1,6 +1,7 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import isPlainObject from 'lodash/isPlainObject';
 import omit from 'lodash/omit';
+import pick from 'lodash/pick';
 
 import {storageService} from '__services/storageService';
 import {
@@ -11,6 +12,7 @@ import {
 import {LanguageEnum} from '__types/i18n/language';
 import {GeneralStatKeyEnum, OutputStatKeyEnum} from '__types/stats/statKeys';
 import {ThemeModeEnum} from '__types/theme';
+import {DEFAULT_SETTINGS, VISIBILITY_SETTING_KEYS} from '__utils/consts';
 
 import {SETTINGS_SLICE_NAME} from './consts';
 
@@ -78,6 +80,9 @@ const slice = createSlice({
         },
         showCard: (state, {payload}: PayloadAction<string>) => {
             state.hiddenCards = state.hiddenCards.filter(({key}) => key !== payload);
+        },
+        resetVisibility: state => {
+            Object.assign(state, pick(DEFAULT_SETTINGS, VISIBILITY_SETTING_KEYS));
         },
     },
 });

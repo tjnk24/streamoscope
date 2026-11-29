@@ -54,6 +54,7 @@ export const es: TranslationDto = {
         outputCards: 'Mostrar las tarjetas de transmisiones',
         generalCard: 'Mostrar la tarjeta «$t(general.title)»',
         hiddenCards: 'Tarjetas ocultas',
+        resetVisibility: 'Restablecer la vista',
         mockMode: 'Activar datos simulados (para desarrolladores)',
         dockAddress: 'Dirección del panel',
         dockAddressHint: 'Puedes abrir esta dirección en un navegador normal. Allí tendrás que volver a introducir la contraseña, y no se lleva registro.',

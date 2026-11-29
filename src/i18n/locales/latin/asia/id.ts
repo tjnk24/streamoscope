@@ -54,6 +54,7 @@ export const id: TranslationDto = {
         outputCards: 'Tampilkan kartu platform',
         generalCard: 'Tampilkan kartu “$t(general.title)”',
         hiddenCards: 'Kartu tersembunyi',
+        resetVisibility: 'Atur ulang tampilan',
         mockMode: 'Aktifkan data tiruan (untuk pengembang)',
         dockAddress: 'Alamat panel',
         dockAddressHint: 'Alamat ini bisa dibuka di browser biasa. Di sana kata sandi harus dimasukkan lagi, dan log tidak dicatat.',

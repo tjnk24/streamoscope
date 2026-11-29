@@ -54,6 +54,7 @@ export const zhCn: TranslationDto = {
         outputCards: '显示平台卡片',
         generalCard: '显示“$t(general.title)”卡片',
         hiddenCards: '已隐藏的卡片',
+        resetVisibility: '重置显示设置',
         mockMode: '启用模拟数据（开发者用）',
         dockAddress: '面板地址',
         dockAddressHint: '这个地址也可以在普通浏览器中打开。不过需要重新输入密码，而且不会记录日志。',

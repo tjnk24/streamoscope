@@ -54,6 +54,7 @@ export const ja: TranslationDto = {
         outputCards: '配信先のカードを表示',
         generalCard: '「$t(general.title)」カードを表示',
         hiddenCards: '非表示のカード',
+        resetVisibility: '表示設定をリセット',
         mockMode: 'モックを有効にする (開発者向け)',
         dockAddress: 'ドックのアドレス',
         dockAddressHint: 'このアドレスは普通のブラウザでも開けます。ただし、パスワードをもう一度入力する必要があり、ログは記録されません。',

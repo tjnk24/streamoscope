@@ -54,6 +54,7 @@ export const vi: TranslationDto = {
         outputCards: 'Hiện thẻ nền tảng',
         generalCard: 'Hiện thẻ “$t(general.title)”',
         hiddenCards: 'Thẻ đã ẩn',
+        resetVisibility: 'Đặt lại hiển thị',
         mockMode: 'Bật dữ liệu giả (cho nhà phát triển)',
         dockAddress: 'Địa chỉ của bảng',
         dockAddressHint: 'Bạn có thể mở địa chỉ này trong trình duyệt thường. Ở đó cần nhập lại mật khẩu, và nhật ký sẽ không được ghi.',

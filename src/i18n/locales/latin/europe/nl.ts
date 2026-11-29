@@ -54,6 +54,7 @@ export const nl: TranslationDto = {
         outputCards: 'Platformkaarten tonen',
         generalCard: 'Kaart ‘$t(general.title)’ tonen',
         hiddenCards: 'Verborgen kaarten',
+        resetVisibility: 'Weergave herstellen',
         mockMode: 'Nepgegevens aanzetten (voor ontwikkelaars)',
         dockAddress: 'Adres van het dock',
         dockAddressHint: 'Je kunt dit adres in een gewone browser openen. Daar moet je het wachtwoord opnieuw invullen, en er wordt geen logboek bijgehouden.',
