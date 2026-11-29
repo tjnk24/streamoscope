@@ -44,8 +44,6 @@ export class StatsPage {
     outputCard = (title: string) => this.outputCards.filter({hasText: title});
 
     hideCard = async (card: Locator) => {
-        await card.hover();
-
         await card.getByRole('button', {name: 'Hide card'}).click();
     };
 
