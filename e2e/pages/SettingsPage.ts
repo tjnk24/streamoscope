@@ -7,6 +7,10 @@ export class SettingsPage {
 
     readonly generalCardSwitch: Locator;
 
+    readonly hiddenCardsTitle: Locator;
+
+    readonly restoreCardButtons: Locator;
+
     readonly languageSelect: Locator;
 
     readonly colorsSelect: Locator;
@@ -41,6 +45,10 @@ export class SettingsPage {
         this.outputCardsSwitch = page.getByRole('switch', {name: 'Show stream cards'});
 
         this.generalCardSwitch = page.getByRole('switch', {name: 'Show the “OBS and PC” card'});
+
+        this.hiddenCardsTitle = page.getByText('Hidden cards', {exact: true});
+
+        this.restoreCardButtons = page.getByRole('button', {name: 'Bring back'});
 
         this.languageSelect = page.getByRole('combobox', {name: /Interface language$/});
 

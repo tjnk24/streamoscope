@@ -17,6 +17,10 @@ export class StatsPage {
 
     readonly sameKeyWarning: Locator;
 
+    readonly hiddenCardToast: Locator;
+
+    readonly toastRestoreButton: Locator;
+
     private readonly page: Page;
 
     constructor(page: Page) {
@@ -31,9 +35,19 @@ export class StatsPage {
         this.generalCard = page.getByTestId('general-card');
 
         this.sameKeyWarning = page.getByRole('alert').filter({hasText: 'already taken by the main OBS stream'});
+
+        this.hiddenCardToast = page.getByRole('alert').filter({hasText: 'Card hidden'});
+
+        this.toastRestoreButton = this.hiddenCardToast.getByRole('button', {name: 'Bring back'});
     }
 
     outputCard = (title: string) => this.outputCards.filter({hasText: title});
+
+    hideCard = async (card: Locator) => {
+        await card.hover();
+
+        await card.getByRole('button', {name: 'Hide card'}).click();
+    };
 
     choosePlatform = async (platform: string) => {
         await this.sharedServerCard.getByRole('combobox').click();

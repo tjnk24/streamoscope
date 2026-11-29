@@ -6,7 +6,10 @@
   - text: "Mocks are on: the stats are not real"
   - button "Turn off"
 - img "holder"
-- text: /YouTube Live \d+,\d+ kbps/
+- text: YouTube Live
+- button "Hide card":
+  - img "close"
+- text: /\d+,\d+ kbps/
 - img "question-circle"
 - table:
   - rowgroup:
@@ -33,7 +36,10 @@
         - img "question-circle"
         - progressbar: 2%
 - img "holder"
-- text: /GoodGame Night show Live \d+,\d+ kbps/
+- text: GoodGame Night show Live
+- button "Hide card":
+  - img "close"
+- text: /\d+,\d+ kbps/
 - img "question-circle"
 - table:
   - rowgroup:
@@ -60,7 +66,10 @@
         - img "question-circle"
         - progressbar: 3%
 - img "holder"
-- text: /Twitch Main channel Unstable \d+,\d+ kbps/
+- text: Twitch Main channel Unstable
+- button "Hide card":
+  - img "close"
+- text: /\d+,\d+ kbps/
 - img "question-circle"
 - table:
   - rowgroup:
@@ -89,6 +98,8 @@
         - progressbar: /\d+%/
 - img "holder"
 - text: YouTube Copy of main Offline
+- button "Hide card":
+  - img "close"
 - img "No data"
 - text: Statistics will appear when you start streaming to this platform.
 - table:
@@ -102,7 +113,10 @@
 - img "holder"
 - text: Which platform?
 - combobox
-- text: /Live \d+,\d+ kbps/
+- text: Live
+- button "Hide card":
+  - img "close"
+- text: /\d+,\d+ kbps/
 - img "question-circle"
 - table:
   - rowgroup:
@@ -129,7 +143,10 @@
         - img "question-circle"
         - progressbar: 5%
 - img "holder"
-- text: /VK Video Live 💩 Live \d+,\d+ kbps/
+- text: VK Video Live 💩 Live
+- button "Hide card":
+  - img "close"
+- text: /\d+,\d+ kbps/
 - img "question-circle"
 - table:
   - rowgroup:
@@ -157,6 +174,8 @@
         - progressbar: 3%
 - status
 - text: OBS and PC
+- button "Hide card":
+  - img "close"
 - table:
   - rowgroup:
     - row /Total upload question-circle \d+\.\d+ Mbps/:
