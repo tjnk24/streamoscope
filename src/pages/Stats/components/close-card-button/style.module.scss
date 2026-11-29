@@ -1,9 +1,23 @@
 .close {
+    display: inline-flex;
+    flex: none;
+    width: 0;
+    margin-inline-start: 0;
+    overflow: hidden;
     opacity: 0;
-    transition: opacity var(--ant-motion-duration-mid);
+    transition-property: width, margin-inline-start, opacity;
+    transition-duration: var(--ant-motion-duration-mid);
 }
 
 :global(.ant-card):hover .close,
-.close:focus-visible {
+.close:focus-within {
+    width: var(--ant-control-height-sm);
+    margin-inline-start: var(--ant-margin-sm);
     opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .close {
+        transition: none;
+    }
 }

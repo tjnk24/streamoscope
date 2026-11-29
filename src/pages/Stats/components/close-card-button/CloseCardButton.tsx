@@ -11,17 +11,18 @@ const CloseCardButton = ({onClose}: Props) => {
     const {t} = useTranslation();
 
     return (
-        <EnhancedButton
-            buttonProps={{
-                className: style.close,
-                type: 'text',
-                size: 'small',
-                icon: <CloseOutlined/>,
-                'aria-label': t('stats.hideCard'),
-                onClick: onClose,
-            }}
-            withSpinner={false}
-        />
+        <span className={style.close}>
+            <EnhancedButton
+                buttonProps={{
+                    type: 'text',
+                    size: 'small',
+                    icon: <CloseOutlined/>,
+                    'aria-label': t('stats.hideCard'),
+                    onClick: onClose,
+                }}
+                withSpinner={false}
+            />
+        </span>
     );
 };
 

@@ -16,6 +16,10 @@
     padding-inline: var(--ant-padding-sm);
 }
 
+.card .extra {
+    padding-inline-start: var(--ant-padding-sm);
+}
+
 .card .body {
     flex: 1;
     display: flex;

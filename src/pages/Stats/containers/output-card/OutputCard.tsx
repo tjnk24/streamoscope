@@ -84,6 +84,7 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
             classNames={{
                 root: cn(style.card, {[style.dragging]: isDragging}),
                 header: style.header,
+                extra: style.extra,
                 body: style.body,
             }}
             title={(
@@ -102,10 +103,7 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
                 />
             )}
             extra={(
-                <Flex
-                    align="center"
-                    gap={8}
-                >
+                <Flex align="center">
                     <AdviceHint
                         advice={AdviceEnum.Reconnecting}
                         isShown={hasReconnectAdvice}
