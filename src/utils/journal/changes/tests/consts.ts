@@ -32,5 +32,6 @@ export const SNAPSHOT: JournalSnapshotDto = {
     themeMode: ThemeModeEnum.Obs,
     isShowOutputCards: true,
     isShowGeneralCard: true,
+    hiddenCardKeys: '',
     isAutoUpdateEnabled: true,
 };

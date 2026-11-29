@@ -53,6 +53,7 @@ export const zhTw: TranslationDto = {
         displayTitle: '顯示',
         outputCards: '顯示平台卡片',
         generalCard: '顯示「$t(general.title)」卡片',
+        hiddenCards: '已隱藏的卡片',
         mockMode: '啟用模擬資料（開發者用）',
         dockAddress: '面板網址',
         dockAddressHint: '這個網址也能在一般瀏覽器中開啟。不過需要重新輸入密碼，也不會留下紀錄。',
@@ -123,6 +124,9 @@ export const zhTw: TranslationDto = {
         unknownPlatform: '未知平台',
         choosePlatform: '哪個平台？',
         sharedServersHint: '點一下並從清單選擇平台。VK Video、OK 和 Boosty 用相同的伺服器接收直播，光看伺服器位址無法分辨。',
+        hideCard: '隱藏卡片',
+        cardHidden: '卡片已隱藏',
+        restoreCard: '恢復',
     },
     general: {
         title: 'OBS 與電腦',

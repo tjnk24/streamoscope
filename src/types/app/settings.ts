@@ -2,6 +2,7 @@ import type {Nullable} from 'infrastructure/common';
 
 import {LanguageEnum} from '../i18n/language';
 import {GeneralStatKeyEnum, OutputStatKeyEnum} from '../stats/statKeys';
+import {OutputOriginEnum} from '../targets';
 import {ThemeModeEnum} from '../theme';
 
 export type StoredSettingsDto = Record<string, unknown>;
@@ -15,6 +16,13 @@ export type CardPlatformChoiceDto = {
     cardKey: string;
     platform: string;
     keyId: Nullable<string>;
+};
+
+export type HiddenCardDto = {
+    key: string;
+    title: Nullable<string>;
+    targetTitle: Nullable<string>;
+    origin: OutputOriginEnum;
 };
 
 export type SettingsDto = {
@@ -33,6 +41,7 @@ export type SettingsDto = {
     cardPlatforms: Record<string, CardPlatformDto>;
     hiddenOutputStats: OutputStatKeyEnum[];
     hiddenGeneralStats: GeneralStatKeyEnum[];
+    hiddenCards: HiddenCardDto[];
 };
 
 export type MigratedSettingsDto = {

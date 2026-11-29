@@ -6,9 +6,13 @@ import {settingsSelector} from '__selectors/settingsSelectors';
 import {statsSelector} from '__selectors/statsSelectors';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
-import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
+import {StreamTargetDto} from '__types/targets';
 import {ensureContrast} from '__utils/appearance/colors/ensureContrast';
-import {GRAPHIC_MIN_CONTRAST, OFF_OUTPUT_VIEW} from '__utils/consts';
+import {
+    FALLBACK_TITLE_KEYS,
+    GRAPHIC_MIN_CONTRAST,
+    OFF_OUTPUT_VIEW,
+} from '__utils/consts';
 import {resolveTargetPlatform} from '__utils/targets/resolveTargetPlatform';
 
 import CongestionProgress from '../../../components/congestion-progress';
@@ -16,6 +20,7 @@ import {StatItemDto} from '../../../components/stat-list';
 import {formatNumber} from '../../../utils/formatNumber';
 import {formatPercent} from '../../../utils/formatPercent';
 import {formatTimecode} from '../../../utils/formatTimecode';
+import {getVisibleTargets} from '../../../utils/getVisibleTargets';
 import AdviceHint from '../../advice-hint';
 import {HEALTH_TAGS, PLATFORM_MARKS} from '../consts';
 import style from '../style.module.scss';
@@ -38,7 +43,7 @@ const {
 
 export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto => {
     const {view: {outputs, now}, targets} = useSelector(statsSelector);
-    const {hiddenOutputStats, cardPlatforms} = useSelector(settingsSelector);
+    const {hiddenOutputStats, cardPlatforms, hiddenCards} = useSelector(settingsSelector);
 
     const {t} = useTranslation();
 
@@ -63,9 +68,9 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
         advices,
     } = outputs[target.key] || OFF_OUTPUT_VIEW;
 
-    const fallbackTitleKey = origin === OutputOriginEnum.Main ? 'stats.mainFallbackTitle' : 'stats.unknownPlatform';
+    const platformTitle = title ?? t(FALLBACK_TITLE_KEYS[origin]);
 
-    const platformTitle = title ?? t(fallbackTitleKey);
+    const shownTargetTitle = targetTitle && targetTitle.toLowerCase() !== platformTitle.toLowerCase() ? targetTitle : null;
 
     const isWaitingForStream = !isActive && !isReconnecting;
 
@@ -147,13 +152,19 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
 
     return {
         title: platformTitle,
-        targetTitle: targetTitle && targetTitle.toLowerCase() !== platformTitle.toLowerCase() ? targetTitle : null,
+        targetTitle: shownTargetTitle,
         color: ensureContrast(color, token.colorBgContainer, GRAPHIC_MIN_CONTRAST),
         platformChoices: choices,
         selectedPlatform: selected,
         notes,
         hasReconnectAdvice: advices.includes(Reconnecting),
-        hasDragHandle: targets.length > 1,
+        hasDragHandle: getVisibleTargets(targets, hiddenCards).length > 1,
+        hiddenCard: {
+            key: target.key,
+            title,
+            targetTitle: shownTargetTitle,
+            origin,
+        },
         platformMark: PLATFORM_MARKS[platformTitle] ?? null,
         healthTag: HEALTH_TAGS[isReconnecting ? Warn : level],
         isStatusShown: !hiddenOutputStats.includes(Status),

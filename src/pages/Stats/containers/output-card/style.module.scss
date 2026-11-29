@@ -12,6 +12,10 @@
     margin-inline-end: 0;
 }
 
+.card .header {
+    padding-inline: var(--ant-padding-sm);
+}
+
 .card .body {
     flex: 1;
     display: flex;

@@ -53,6 +53,7 @@ export const es: TranslationDto = {
         displayTitle: 'Visualización',
         outputCards: 'Mostrar las tarjetas de transmisiones',
         generalCard: 'Mostrar la tarjeta «$t(general.title)»',
+        hiddenCards: 'Tarjetas ocultas',
         mockMode: 'Activar datos simulados (para desarrolladores)',
         dockAddress: 'Dirección del panel',
         dockAddressHint: 'Puedes abrir esta dirección en un navegador normal. Allí tendrás que volver a introducir la contraseña, y no se lleva registro.',
@@ -123,6 +124,9 @@ export const es: TranslationDto = {
         unknownPlatform: 'Plataforma desconocida',
         choosePlatform: '¿Qué plataforma?',
         sharedServersHint: 'Haz clic y elige la plataforma de la lista. VK Video, OK y Boosty reciben las emisiones en los mismos servidores, así que la dirección del servidor no basta para distinguirlas.',
+        hideCard: 'Ocultar la tarjeta',
+        cardHidden: 'Tarjeta oculta',
+        restoreCard: 'Restaurar',
     },
     general: {
         title: 'OBS y PC',

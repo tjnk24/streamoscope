@@ -53,6 +53,7 @@ export const vi: TranslationDto = {
         displayTitle: 'Hiển thị',
         outputCards: 'Hiện thẻ nền tảng',
         generalCard: 'Hiện thẻ “$t(general.title)”',
+        hiddenCards: 'Thẻ đã ẩn',
         mockMode: 'Bật dữ liệu giả (cho nhà phát triển)',
         dockAddress: 'Địa chỉ của bảng',
         dockAddressHint: 'Bạn có thể mở địa chỉ này trong trình duyệt thường. Ở đó cần nhập lại mật khẩu, và nhật ký sẽ không được ghi.',
@@ -123,6 +124,9 @@ export const vi: TranslationDto = {
         unknownPlatform: 'Nền tảng không rõ',
         choosePlatform: 'Nền tảng nào?',
         sharedServersHint: 'Nhấp và chọn nền tảng trong danh sách. VK Video, OK và Boosty nhận luồng trên cùng máy chủ, nên không phân biệt được qua địa chỉ máy chủ.',
+        hideCard: 'Ẩn thẻ',
+        cardHidden: 'Đã ẩn thẻ',
+        restoreCard: 'Hiện lại',
     },
     general: {
         title: 'OBS và máy tính',

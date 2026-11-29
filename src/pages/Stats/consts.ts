@@ -78,3 +78,6 @@ export const CARD_DRAG_ACCESSIBILITY: CardDragAccessibilityDto = {
         draggable: '',
     },
 };
+
+export const HIDDEN_CARD_TOAST_KEY = 'hidden-card';
+export const HIDDEN_CARD_TOAST_DURATION_SEC = 6;

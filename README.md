@@ -78,7 +78,7 @@ The destination might be YouTube, Twitch, Kick, VK Video Live or somewhere else 
 - ⏳ **Cards show up when streams start.** obs-multi-rtmp targets get their empty cards right away.
 - 🪞 **Same key twice?** If a plugin stream uses the key of your main OBS stream, its card warns you.
 - 🧲 **Drag cards to reorder them.** The dock remembers.
-- 👓 **Hide what you don't read** in **Settings → Display**: whole cards or single rows.
+- 👓 **Hide what you don't read**: close a card with its ×, or pick cards and rows in **Settings → Display**.
 - 🎨 **Looks like your OBS:** colours and font size follow the OBS theme.
 
 More on each: [Features in detail](docs/FEATURES.md).

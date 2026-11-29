@@ -53,6 +53,7 @@ export const ko: TranslationDto = {
         displayTitle: '표시',
         outputCards: '플랫폼 카드 표시',
         generalCard: '"$t(general.title)" 카드 표시',
+        hiddenCards: '숨긴 카드',
         mockMode: '목업 켜기 (개발자용)',
         dockAddress: '독 주소',
         dockAddressHint: '이 주소는 일반 브라우저에서도 열 수 있습니다. 다만 비밀번호를 다시 입력해야 하고, 로그는 남지 않습니다.',
@@ -123,6 +124,9 @@ export const ko: TranslationDto = {
         unknownPlatform: '알 수 없는 플랫폼',
         choosePlatform: '어느 플랫폼인가요?',
         sharedServersHint: '클릭해서 목록에서 플랫폼을 고르세요. VK Video, OK, Boosty는 같은 서버로 방송을 받기 때문에 서버 주소로는 구별할 수 없습니다.',
+        hideCard: '카드 숨기기',
+        cardHidden: '카드를 숨겼습니다',
+        restoreCard: '되돌리기',
     },
     general: {
         title: 'OBS와 컴퓨터',

@@ -58,6 +58,7 @@ export const STATE = {
     settings: {
         hiddenOutputStats: [],
         cardPlatforms: {},
+        hiddenCards: [],
     },
 } as unknown as BaseStore;
 

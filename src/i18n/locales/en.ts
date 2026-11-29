@@ -51,6 +51,7 @@ export const en = {
         displayTitle: 'Display',
         outputCards: 'Show stream cards',
         generalCard: 'Show the “$t(general.title)” card',
+        hiddenCards: 'Hidden cards',
         mockMode: 'Enable mocks (for developers)',
         dockAddress: 'Dock address',
         dockAddressHint: 'You can open this address in a regular browser. There you will need to enter the password again, and no journal is kept.',
@@ -121,6 +122,9 @@ export const en = {
         unknownPlatform: 'Unknown platform',
         choosePlatform: 'Which platform?',
         sharedServersHint: 'Click and pick the platform from the list. VK Video, OK and Boosty receive streams on the same servers, so the server address cannot tell them apart.',
+        hideCard: 'Hide card',
+        cardHidden: 'Card hidden',
+        restoreCard: 'Bring back',
     },
     general: {
         title: 'OBS and PC',

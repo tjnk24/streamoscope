@@ -53,6 +53,7 @@ export const de: TranslationDto = {
         displayTitle: 'Anzeige',
         outputCards: 'Stream-Karten anzeigen',
         generalCard: 'Karte „$t(general.title)“ anzeigen',
+        hiddenCards: 'Ausgeblendete Karten',
         mockMode: 'Testdaten aktivieren (für Entwickler)',
         dockAddress: 'Adresse des Docks',
         dockAddressHint: 'Diese Adresse lässt sich in einem normalen Browser öffnen. Dort musst du das Passwort erneut eingeben, und es wird kein Protokoll geführt.',
@@ -123,6 +124,9 @@ export const de: TranslationDto = {
         unknownPlatform: 'Unbekannte Plattform',
         choosePlatform: 'Welche Plattform?',
         sharedServersHint: 'Klicke und wähle die Plattform aus der Liste. VK Video, OK und Boosty empfangen Streams auf denselben Servern, an der Serveradresse lassen sie sich nicht unterscheiden.',
+        hideCard: 'Karte ausblenden',
+        cardHidden: 'Karte ausgeblendet',
+        restoreCard: 'Zurückholen',
     },
     general: {
         title: 'OBS und PC',

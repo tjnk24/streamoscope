@@ -141,6 +141,22 @@ describe('describeJournalChanges', () => {
         }]);
     });
 
+    it('writes the cards the user hid', () => {
+        const withHiddenCards = {...SNAPSHOT, hiddenCardKeys: 'main,plugin:5be0c1d2'};
+
+        const hiddenEntries = describeJournalChanges(SNAPSHOT, withHiddenCards);
+
+        const [restoredEntry] = describeJournalChanges(withHiddenCards, SNAPSHOT);
+
+        expect(hiddenEntries).toEqual([{
+            level: Info,
+            source: 'user',
+            message: 'changed hidden_cards=main,plugin:5be0c1d2',
+        }]);
+
+        expect(restoredEntry.message).toBe('changed hidden_cards=none');
+    });
+
     it('writes the colors the user picked', () => {
         const withLightColors = {...SNAPSHOT, themeMode: ThemeModeEnum.Light};
 

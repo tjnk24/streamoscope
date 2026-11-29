@@ -5,6 +5,17 @@
     gap: var(--ant-margin-xs) var(--ant-margin-lg);
 }
 
+.hiddenCards {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) max-content;
+    align-items: center;
+    gap: var(--ant-margin-xs) 14px;
+}
+
+.hiddenCardTitle {
+    min-width: 0;
+}
+
 /* stylelint-disable-next-line media-feature-range-notation */
 @media (max-width: 575px) {
     .statOptions {

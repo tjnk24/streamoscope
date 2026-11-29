@@ -20,4 +20,6 @@ export const settingsHiddenOutputStatsSelector = (state: BaseStore) => state.set
 
 export const settingsHiddenGeneralStatsSelector = (state: BaseStore) => state.settings.hiddenGeneralStats;
 
+export const settingsHiddenCardsSelector = (state: BaseStore) => state.settings.hiddenCards;
+
 export const settingsLastNotifiedVersionSelector = (state: BaseStore) => state.settings.lastNotifiedVersion;

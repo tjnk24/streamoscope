@@ -22,6 +22,8 @@ Drag a stream card by its header (the dotted handle shows up once there are two 
 
 **Settings → Display** has a switch for the stream cards and one for the OBS and PC card, and under each switch a checkbox for every row of those cards (the big bitrate number and its graph count as one row, and so does the status label in the header). Not into OBS health today? Switch the OBS and PC card off. Untick what you never look at and the cards shrink to match, down to a bare header; to hide the cards themselves, use their switch. Rows added in future versions show up ticked.
 
+One card too many? Hover it and click the × in its top right corner. A toast with **Bring back** stays for a few seconds in case the click was a slip. Hidden stream cards are listed under the stream cards switch in **Settings → Display**, each with its own **Bring back**; the × on the OBS and PC card simply turns its switch off. A hidden stream keeps counting towards **Total upload**, and a hidden card stays hidden even if its stream drops, so bring it back when you want to watch it. Change the stream's key or server and the dock sees a new card, shown again.
+
 ## 📺 Platforms
 
 The dock knows 27 platforms by name and colour: YouTube, Twitch, Kick, TikTok, Instagram, Facebook, X, Rumble, Steam, Trovo, W.TV, Rutube, VK Video Live, VK Video, OK, Boosty, GoodGame, Telegram, CHZZK, SOOP, Bilibili, niconico, Nimo TV, Picarto, Piczel.tv, Mixcloud and Vaughn Live. Any other destination still gets its card, titled with the service name or server host, and unrecognized plugin outputs can appear as **Plugin**.

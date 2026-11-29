@@ -53,6 +53,7 @@ export const ru: TranslationDto = {
         displayTitle: 'Отображение',
         outputCards: 'Показывать карточки площадок',
         generalCard: 'Показывать карточку «$t(general.title)»',
+        hiddenCards: 'Скрытые карточки',
         mockMode: 'Включить моки (для разработчиков)',
         dockAddress: 'Адрес панели',
         dockAddressHint: 'Этот адрес можно открыть в обычном браузере. Только пароль там придётся ввести заново, а журнал вестись не будет.',
@@ -123,6 +124,9 @@ export const ru: TranslationDto = {
         unknownPlatform: 'Неизвестная площадка',
         choosePlatform: 'Какая площадка?',
         sharedServersHint: 'Нажмите и выберите площадку из списка. VK Видео, OK и Boosty принимают эфир на одних серверах, и по адресу сервера их не различить.',
+        hideCard: 'Скрыть карточку',
+        cardHidden: 'Карточка скрыта',
+        restoreCard: 'Вернуть',
     },
     general: {
         title: 'OBS и компьютер',

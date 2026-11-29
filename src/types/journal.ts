@@ -54,5 +54,6 @@ export type JournalSnapshotDto = {
     themeMode: ThemeModeEnum;
     isShowOutputCards: boolean;
     isShowGeneralCard: boolean;
+    hiddenCardKeys: string;
     isAutoUpdateEnabled: boolean;
 };

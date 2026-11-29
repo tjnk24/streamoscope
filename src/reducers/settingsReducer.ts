@@ -3,7 +3,11 @@ import isPlainObject from 'lodash/isPlainObject';
 import omit from 'lodash/omit';
 
 import {storageService} from '__services/storageService';
-import {CardPlatformChoiceDto, SettingsDto} from '__types/app/settings';
+import {
+    CardPlatformChoiceDto,
+    HiddenCardDto,
+    SettingsDto,
+} from '__types/app/settings';
 import {LanguageEnum} from '__types/i18n/language';
 import {GeneralStatKeyEnum, OutputStatKeyEnum} from '__types/stats/statKeys';
 import {ThemeModeEnum} from '__types/theme';
@@ -66,6 +70,14 @@ const slice = createSlice({
         },
         setHiddenGeneralStats: (state, {payload}: PayloadAction<GeneralStatKeyEnum[]>) => {
             state.hiddenGeneralStats = payload;
+        },
+        hideCard: (state, {payload}: PayloadAction<HiddenCardDto>) => {
+            const otherCards = state.hiddenCards.filter(({key}) => key !== payload.key);
+
+            state.hiddenCards = [...otherCards, payload];
+        },
+        showCard: (state, {payload}: PayloadAction<string>) => {
+            state.hiddenCards = state.hiddenCards.filter(({key}) => key !== payload);
         },
     },
 });

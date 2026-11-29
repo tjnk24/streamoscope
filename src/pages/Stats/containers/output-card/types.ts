@@ -3,6 +3,7 @@ import {StatisticProps, TagProps} from 'antd';
 import type {ParseKeys} from 'i18next';
 import type {Nullable} from 'infrastructure/common';
 
+import {HiddenCardDto} from '__types/app/settings';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {GraphPointDto} from '__types/stats/views';
 import {NoteDto, StreamTargetDto} from '__types/targets';
@@ -27,6 +28,7 @@ export type OutputCardViewDto = {
     notes: NoteDto[];
     hasReconnectAdvice: boolean;
     hasDragHandle: boolean;
+    hiddenCard: HiddenCardDto;
     platformMark: Nullable<PlatformMarkDto>;
     isStatusShown: boolean;
     healthTag: HealthTagDto;

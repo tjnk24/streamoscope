@@ -53,6 +53,7 @@ export const pl: TranslationDto = {
         displayTitle: 'Wygląd',
         outputCards: 'Pokazuj karty platform',
         generalCard: 'Pokazuj kartę „$t(general.title)”',
+        hiddenCards: 'Ukryte karty',
         mockMode: 'Włącz mocki (dla programistów)',
         dockAddress: 'Adres panelu',
         dockAddressHint: 'Ten adres można otworzyć w zwykłej przeglądarce. Hasło trzeba tam będzie wpisać ponownie, a dziennik nie będzie prowadzony.',
@@ -123,6 +124,9 @@ export const pl: TranslationDto = {
         unknownPlatform: 'Nieznana platforma',
         choosePlatform: 'Która platforma?',
         sharedServersHint: 'Kliknij i wybierz platformę z listy. VK Video, OK i Boosty odbierają transmisje na tych samych serwerach, więc po adresie serwera ich nie odróżnić.',
+        hideCard: 'Ukryj kartę',
+        cardHidden: 'Karta ukryta',
+        restoreCard: 'Przywróć',
     },
     general: {
         title: 'OBS i komputer',

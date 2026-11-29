@@ -17,8 +17,10 @@ import {GRAPH_SPAN_SEC} from '__utils/consts';
 
 import BitrateGraph from '../../components/bitrate-graph';
 import CardHeading from '../../components/card-heading';
+import CloseCardButton from '../../components/close-card-button';
 import QuestionTooltipLabel from '../../components/question-tooltip-label';
 import StatList from '../../components/stat-list';
+import {useHiddenCardToast} from '../../hooks/useHiddenCardToast';
 import {formatNumber} from '../../utils/formatNumber';
 import AdviceHint from '../advice-hint';
 
@@ -39,6 +41,7 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
         notes,
         hasReconnectAdvice,
         hasDragHandle,
+        hiddenCard,
         platformMark,
         isStatusShown,
         healthTag,
@@ -53,6 +56,8 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
         items,
     } = useOutputCardView(target);
 
+    const showHiddenCardToast = useHiddenCardToast();
+
     const {key: cardKey, keyId} = target;
 
     const bitrateUnit = (
@@ -66,13 +71,19 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
         commonActions.settings.setCardPlatform({cardKey, platform, keyId});
     }, [cardKey, keyId]);
 
+    const onHide = () => {
+        commonActions.settings.hideCard(hiddenCard);
+
+        showHiddenCardToast(() => commonActions.settings.showCard(cardKey));
+    };
+
     return (
         <Card
             data-testid="output-card"
             size="small"
             classNames={{
                 root: cn(style.card, {[style.dragging]: isDragging}),
-                title: style.title,
+                header: style.header,
                 body: style.body,
             }}
             title={(
@@ -91,7 +102,10 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
                 />
             )}
             extra={(
-                <Flex align="center">
+                <Flex
+                    align="center"
+                    gap={8}
+                >
                     <AdviceHint
                         advice={AdviceEnum.Reconnecting}
                         isShown={hasReconnectAdvice}
@@ -106,6 +120,8 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
                             </Tag>
                         )}
                     </AdviceHint>
+
+                    <CloseCardButton onClose={onHide}/>
                 </Flex>
             )}
         >

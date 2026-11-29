@@ -53,6 +53,7 @@ export const ja: TranslationDto = {
         displayTitle: '表示',
         outputCards: '配信先のカードを表示',
         generalCard: '「$t(general.title)」カードを表示',
+        hiddenCards: '非表示のカード',
         mockMode: 'モックを有効にする (開発者向け)',
         dockAddress: 'ドックのアドレス',
         dockAddressHint: 'このアドレスは普通のブラウザでも開けます。ただし、パスワードをもう一度入力する必要があり、ログは記録されません。',
@@ -123,6 +124,9 @@ export const ja: TranslationDto = {
         unknownPlatform: '不明な配信先',
         choosePlatform: 'どの配信先ですか？',
         sharedServersHint: 'クリックして一覧から配信先を選んでください。VK Video、OK、Boostyは同じサーバーで配信を受けるため、サーバーのアドレスでは区別できません。',
+        hideCard: 'カードを非表示',
+        cardHidden: 'カードを非表示にしました',
+        restoreCard: '元に戻す',
     },
     general: {
         title: 'OBSとパソコン',

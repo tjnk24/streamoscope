@@ -3,8 +3,10 @@ import {CSS} from '@dnd-kit/utilities';
 import cn from 'classnames';
 import {useSelector} from 'react-redux';
 
+import {settingsHiddenCardsSelector} from '__selectors/settingsSelectors';
 import {statsTargetsSelector} from '__selectors/statsSelectors';
 
+import {getVisibleTargets} from '../../utils/getVisibleTargets';
 import OutputCard from '../output-card';
 
 import {Props} from './types';
@@ -13,6 +15,7 @@ import style from './style.module.scss';
 
 const SortableCard = ({target}: Props) => {
     const targets = useSelector(statsTargetsSelector);
+    const hiddenCards = useSelector(settingsHiddenCardsSelector);
 
     const {
         setNodeRef,
@@ -21,7 +24,7 @@ const SortableCard = ({target}: Props) => {
         transform,
         transition,
         isDragging,
-    } = useSortable({id: target.key, disabled: targets.length < 2});
+    } = useSortable({id: target.key, disabled: getVisibleTargets(targets, hiddenCards).length < 2});
 
     const dragStyle = {transform: CSS.Translate.toString(transform), transition};
 

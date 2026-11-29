@@ -53,6 +53,7 @@ export const th: TranslationDto = {
         displayTitle: 'การแสดงผล',
         outputCards: 'แสดงการ์ดแพลตฟอร์ม',
         generalCard: 'แสดงการ์ด “$t(general.title)”',
+        hiddenCards: 'การ์ดที่ซ่อนไว้',
         mockMode: 'เปิดข้อมูลจำลอง (สำหรับนักพัฒนา)',
         dockAddress: 'ที่อยู่ของแผง',
         dockAddressHint: 'เปิดที่อยู่นี้ในเบราว์เซอร์ทั่วไปได้ แต่ต้องใส่รหัสผ่านใหม่ และจะไม่มีการบันทึกล็อก',
@@ -123,6 +124,9 @@ export const th: TranslationDto = {
         unknownPlatform: 'แพลตฟอร์มที่ไม่รู้จัก',
         choosePlatform: 'แพลตฟอร์มไหน?',
         sharedServersHint: 'คลิกแล้วเลือกแพลตฟอร์มจากรายการ VK Video, OK และ Boosty รับสตรีมผ่านเซิร์ฟเวอร์เดียวกัน จึงแยกจากที่อยู่เซิร์ฟเวอร์ไม่ได้',
+        hideCard: 'ซ่อนการ์ด',
+        cardHidden: 'ซ่อนการ์ดแล้ว',
+        restoreCard: 'แสดงอีกครั้ง',
     },
     general: {
         title: 'OBS และคอมพิวเตอร์',

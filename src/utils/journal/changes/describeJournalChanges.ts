@@ -160,6 +160,18 @@ export const describeJournalChanges = (previous: JournalSnapshotDto, current: Jo
         entries.push(generalCardEntry);
     }
 
+    if (previous.hiddenCardKeys !== current.hiddenCardKeys) {
+        const hiddenCardsText = current.hiddenCardKeys || 'none';
+
+        const hiddenCardsEntry: JournalEntryDto = {
+            level: Info,
+            source: 'user',
+            message: `changed hidden_cards=${hiddenCardsText}`,
+        };
+
+        entries.push(hiddenCardsEntry);
+    }
+
     if (previous.isAutoUpdateEnabled !== current.isAutoUpdateEnabled) {
         const autoUpdateEntry: JournalEntryDto = {
             level: Info,

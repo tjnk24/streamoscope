@@ -13,6 +13,7 @@ import {
 } from 'vitest';
 
 import {BaseStore} from '__reducers';
+import {HiddenCardDto} from '__types/app/settings';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 
@@ -210,5 +211,43 @@ describe('useOutputCardView', () => {
         expect(view.items.map(({key}) => key)).toEqual([Source, Timecode, Recent, Congestion]);
 
         expect(view).toMatchObject({isStatusShown: false, isBitrateShown: true});
+    });
+
+    it('drops the drag handle when the only other card is hidden', () => {
+        const hiddenPluginCard: HiddenCardDto = {
+            key: PLUGIN_TARGET.key,
+            title: 'YouTube',
+            targetTitle: 'Main channel',
+            origin: PLUGIN_TARGET.origin,
+        };
+
+        const state = {
+            ...STATE,
+            settings: {
+                ...STATE.settings,
+                hiddenCards: [hiddenPluginCard],
+            },
+        };
+
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+
+        const view = useOutputCardView(MAIN_TARGET);
+
+        expect(view.hasDragHandle).toBe(false);
+    });
+
+    it('remembers the platform and stream title of the card it hides', () => {
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+
+        const view = useOutputCardView(PLUGIN_TARGET);
+
+        expect(view.hasDragHandle).toBe(true);
+
+        expect(view.hiddenCard).toEqual({
+            key: PLUGIN_TARGET.key,
+            title: 'YouTube',
+            targetTitle: 'Main channel',
+            origin: PLUGIN_TARGET.origin,
+        });
     });
 });

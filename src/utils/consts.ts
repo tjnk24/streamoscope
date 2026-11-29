@@ -1,3 +1,5 @@
+import type {ParseKeys} from 'i18next';
+
 import {
     MigratedSettingsDto,
     SettingsDto,
@@ -7,6 +9,7 @@ import {LanguageEnum, ObsLanguagePrefixDto} from '__types/i18n/language';
 import {ProfileParameterKeyDto} from '__types/obs/requests';
 import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
 import {
+    OutputOriginEnum,
     PlatformRuleDto,
     PlatformSourceEnum,
     SharedPlatformRuleDto,
@@ -87,6 +90,7 @@ export const DEFAULT_SETTINGS: SettingsDto = {
     cardPlatforms: {},
     hiddenOutputStats: [],
     hiddenGeneralStats: [],
+    hiddenCards: [],
 };
 
 export const OBS_LANGUAGE_PREFIXES: ObsLanguagePrefixDto[] = [
@@ -361,6 +365,11 @@ export const SHARED_PLATFORM_RULE: SharedPlatformRuleDto = {
 export const PLATFORM_SOURCE_LABELS: Record<PlatformSourceEnum, string> = {
     [User]: 'platform chosen by user',
     [TargetTitle]: 'platform from target name',
+};
+
+export const FALLBACK_TITLE_KEYS: Record<OutputOriginEnum, ParseKeys> = {
+    [OutputOriginEnum.Main]: 'stats.mainFallbackTitle',
+    [OutputOriginEnum.Plugin]: 'stats.unknownPlatform',
 };
 
 export const OFF_OUTPUT_VIEW: OutputViewDto = {

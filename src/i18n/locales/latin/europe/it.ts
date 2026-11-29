@@ -53,6 +53,7 @@ export const it: TranslationDto = {
         displayTitle: 'Aspetto',
         outputCards: 'Mostra le schede delle piattaforme',
         generalCard: 'Mostra la scheda «$t(general.title)»',
+        hiddenCards: 'Schede nascoste',
         mockMode: 'Attiva i dati finti (per sviluppatori)',
         dockAddress: 'Indirizzo del pannello',
         dockAddressHint: 'Puoi aprire questo indirizzo in un normale browser. Lì dovrai inserire di nuovo la password, e non viene tenuto alcun registro.',
@@ -123,6 +124,9 @@ export const it: TranslationDto = {
         unknownPlatform: 'Piattaforma sconosciuta',
         choosePlatform: 'Quale piattaforma?',
         sharedServersHint: 'Clicca e scegli la piattaforma dalla lista. VK Video, OK e Boosty ricevono le dirette sugli stessi server, quindi dall\'indirizzo del server non si distinguono.',
+        hideCard: 'Nascondi la scheda',
+        cardHidden: 'Scheda nascosta',
+        restoreCard: 'Ripristina',
     },
     general: {
         title: 'OBS e PC',

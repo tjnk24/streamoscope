@@ -53,6 +53,7 @@ export const id: TranslationDto = {
         displayTitle: 'Tampilan',
         outputCards: 'Tampilkan kartu platform',
         generalCard: 'Tampilkan kartu “$t(general.title)”',
+        hiddenCards: 'Kartu tersembunyi',
         mockMode: 'Aktifkan data tiruan (untuk pengembang)',
         dockAddress: 'Alamat panel',
         dockAddressHint: 'Alamat ini bisa dibuka di browser biasa. Di sana kata sandi harus dimasukkan lagi, dan log tidak dicatat.',
@@ -123,6 +124,9 @@ export const id: TranslationDto = {
         unknownPlatform: 'Platform tidak dikenal',
         choosePlatform: 'Platform yang mana?',
         sharedServersHint: 'Klik dan pilih platform dari daftar. VK Video, OK, dan Boosty menerima siaran di server yang sama, jadi tidak bisa dibedakan dari alamat server.',
+        hideCard: 'Sembunyikan kartu',
+        cardHidden: 'Kartu disembunyikan',
+        restoreCard: 'Kembalikan',
     },
     general: {
         title: 'OBS dan PC',

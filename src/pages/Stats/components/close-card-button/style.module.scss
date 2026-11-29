@@ -1,0 +1,9 @@
+.close {
+    opacity: 0;
+    transition: opacity var(--ant-motion-duration-mid);
+}
+
+:global(.ant-card):hover .close,
+.close:focus-visible {
+    opacity: 1;
+}

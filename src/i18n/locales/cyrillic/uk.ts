@@ -53,6 +53,7 @@ export const uk: TranslationDto = {
         displayTitle: 'Відображення',
         outputCards: 'Показувати картки платформ',
         generalCard: 'Показувати картку «$t(general.title)»',
+        hiddenCards: 'Сховані картки',
         mockMode: 'Увімкнути моки (для розробників)',
         dockAddress: 'Адреса панелі',
         dockAddressHint: 'Цю адресу можна відкрити у звичайному браузері. Тільки пароль там доведеться ввести знову, а журнал не вестиметься.',
@@ -123,6 +124,9 @@ export const uk: TranslationDto = {
         unknownPlatform: 'Невідома платформа',
         choosePlatform: 'Яка платформа?',
         sharedServersHint: 'Натисніть і виберіть платформу зі списку. VK Video, OK і Boosty приймають ефір на тих самих серверах, і за адресою сервера їх не розрізнити.',
+        hideCard: 'Сховати картку',
+        cardHidden: 'Картку сховано',
+        restoreCard: 'Повернути',
     },
     general: {
         title: 'OBS і комп\'ютер',

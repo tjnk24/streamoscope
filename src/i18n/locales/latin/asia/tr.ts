@@ -53,6 +53,7 @@ export const tr: TranslationDto = {
         displayTitle: 'Görünüm',
         outputCards: 'Platform kartlarını göster',
         generalCard: '“$t(general.title)” kartını göster',
+        hiddenCards: 'Gizli kartlar',
         mockMode: 'Sahte verileri aç (geliştiriciler için)',
         dockAddress: 'Panel adresi',
         dockAddressHint: 'Bu adresi normal bir tarayıcıda açabilirsiniz. Orada parolayı yeniden girmeniz gerekir ve günlük tutulmaz.',
@@ -123,6 +124,9 @@ export const tr: TranslationDto = {
         unknownPlatform: 'Bilinmeyen platform',
         choosePlatform: 'Hangi platform?',
         sharedServersHint: 'Tıklayın ve listeden platformu seçin. VK Video, OK ve Boosty yayınları aynı sunucularda alır, bu yüzden sunucu adresinden ayırt edilemezler.',
+        hideCard: 'Kartı gizle',
+        cardHidden: 'Kart gizlendi',
+        restoreCard: 'Geri getir',
     },
     general: {
         title: 'OBS ve bilgisayar',

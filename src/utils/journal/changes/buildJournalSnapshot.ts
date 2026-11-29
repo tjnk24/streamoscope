@@ -26,6 +26,7 @@ export const buildJournalSnapshot = (state: BaseStore): JournalSnapshotDto => {
         isShowGeneralCard,
         isAutoUpdateEnabled,
         cardPlatforms,
+        hiddenCards,
     } = settingsSelector(state);
 
     return {
@@ -59,6 +60,7 @@ export const buildJournalSnapshot = (state: BaseStore): JournalSnapshotDto => {
         themeMode,
         isShowOutputCards,
         isShowGeneralCard,
+        hiddenCardKeys: hiddenCards.map(({key}) => key).join(','),
         isAutoUpdateEnabled,
     };
 };
