@@ -53,7 +53,13 @@ Describe 'Invoke-UpdateWidget' {
         Test-Path -LiteralPath (Join-Path $release.Install 'versions\0.1.0') | Should -BeTrue
         Test-Path -LiteralPath (Join-Path $release.Install 'versions\staging-0.2.0') | Should -BeFalse
         Should -Invoke Set-UninstallDisplayVersion -Times 1 -ParameterFilter { $Version -eq '0.2.0' }
-        Get-Content -LiteralPath (Join-Path $release.Install 'update-trial.txt') | Should -Be @('version=0.2.0', 'previous=0.1.0', 'panel=0', 'process=123', 'launches=0')
+        Get-Content -LiteralPath (Join-Path $release.Install 'update-trial.txt') | Should -Be @(
+            'version=0.2.0',
+            'previous=0.1.0',
+            'panel=0',
+            'process=123',
+            'launches=0'
+        )
         Test-Path -LiteralPath (Join-Path ([System.IO.Path]::GetTempPath()) 'streamoscope-update-0.2.0') | Should -BeFalse
     }
 
@@ -226,7 +232,10 @@ Describe 'Get-AutoUpdateAction' {
         param($Version, $Installed, $AgeHours, $RolledBack, $Expected)
 
         $now = [DateTimeOffset]::UtcNow
-        $release = [pscustomobject]@{Version = $Version; PublishedAt = $now.AddHours(-$AgeHours)}
+        $release = [pscustomobject]@{
+            Version = $Version
+            PublishedAt = $now.AddHours(-$AgeHours)
+        }
 
         Get-AutoUpdateAction -Release $release -InstalledVersion $Installed -RolledBackVersion $RolledBack -Now $now | Should -Be $Expected
     }
@@ -296,19 +305,37 @@ Describe 'Remove-OldVersions' {
     It 'keeps the three newest versions and nothing else is touched' {
         $versions = Join-Path $TestDrive 'old-versions'
 
-        foreach ($name in @('0.9.0', '0.10.0', '0.10.1', '0.11.0', '1.0.0', 'keep-me')) {
+        foreach ($name in @(
+            '0.9.0',
+            '0.10.0',
+            '0.10.1',
+            '0.11.0',
+            '1.0.0',
+            'keep-me'
+        )) {
             New-Item -ItemType Directory -Path (Join-Path $versions $name) -Force | Out-Null
         }
 
         Remove-OldVersions -VersionsDirectory $versions -ProtectedVersions @('1.0.0')
 
-        (Get-ChildItem -LiteralPath $versions -Directory).Name | Sort-Object | Should -Be @('0.10.1', '0.11.0', '1.0.0', 'keep-me')
+        (Get-ChildItem -LiteralPath $versions -Directory).Name | Sort-Object | Should -Be @(
+            '0.10.1',
+            '0.11.0',
+            '1.0.0',
+            'keep-me'
+        )
     }
 
     It 'keeps the version to roll back to, however old it is' {
         $versions = Join-Path $TestDrive 'protected-versions'
 
-        foreach ($name in @('0.5.0', '0.6.0', '0.6.1', '0.6.2', '0.6.3')) {
+        foreach ($name in @(
+            '0.5.0',
+            '0.6.0',
+            '0.6.1',
+            '0.6.2',
+            '0.6.3'
+        )) {
             New-Item -ItemType Directory -Path (Join-Path $versions $name) -Force | Out-Null
         }
 
@@ -367,7 +394,14 @@ Describe 'Update-Widget.ps1' {
     It 'exits with 1 and writes a failed status for a bad version' {
         $status = Join-Path $TestDrive 'entry\update-status.json'
 
-        Invoke-TestEntry -EntryPath $entry -EntryArguments @('-Version', 'bad', '-InstallDirectory', "`"$installerDirectory`"", '-StatusPath', "`"$status`"") | Should -Be 1
+        Invoke-TestEntry -EntryPath $entry -EntryArguments @(
+            '-Version',
+            'bad',
+            '-InstallDirectory',
+            "`"$installerDirectory`"",
+            '-StatusPath',
+            "`"$status`""
+        ) | Should -Be 1
         (Get-Content -LiteralPath $status -Raw | ConvertFrom-Json).error | Should -Be 'invalidVersion'
     }
 
@@ -375,7 +409,15 @@ Describe 'Update-Widget.ps1' {
         $status = Join-Path $TestDrive 'entry-auto\update-status.json'
         $missing = [System.Uri]::new((Join-Path $TestDrive 'missing.json')).AbsoluteUri
 
-        Invoke-TestEntry -EntryPath $entry -EntryArguments @('-Auto', '-InstallDirectory', "`"$installerDirectory`"", '-StatusPath', "`"$status`"", '-LatestReleaseUrl', $missing) | Should -Be 1
+        Invoke-TestEntry -EntryPath $entry -EntryArguments @(
+            '-Auto',
+            '-InstallDirectory',
+            "`"$installerDirectory`"",
+            '-StatusPath',
+            "`"$status`"",
+            '-LatestReleaseUrl',
+            $missing
+        ) | Should -Be 1
         Test-Path -LiteralPath $status | Should -BeFalse
     }
 
@@ -384,7 +426,13 @@ Describe 'Update-Widget.ps1' {
         New-Item -ItemType Directory -Path (Split-Path -Parent $status) -Force | Out-Null
         Set-Content -LiteralPath (Join-Path (Split-Path -Parent $status) 'update-check.stamp') -Value ''
 
-        Invoke-TestEntry -EntryPath $entry -EntryArguments @('-Auto', '-InstallDirectory', "`"$installerDirectory`"", '-StatusPath', "`"$status`"") | Should -Be 0
+        Invoke-TestEntry -EntryPath $entry -EntryArguments @(
+            '-Auto',
+            '-InstallDirectory',
+            "`"$installerDirectory`"",
+            '-StatusPath',
+            "`"$status`""
+        ) | Should -Be 0
     }
 
     It 'finds OBS with the functions in the install folder when its version has none' {

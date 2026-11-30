@@ -12,7 +12,10 @@ function Hide-UserPath {
             continue
         }
 
-        foreach ($spelling in @($folder.TrimEnd('\'), $folder.TrimEnd('\').Replace('\', '/'))) {
+        foreach ($spelling in @(
+            $folder.TrimEnd('\'),
+            $folder.TrimEnd('\').Replace('\', '/')
+        )) {
             $hidden = [regex]::Replace($hidden, [regex]::Escape($spelling), "%$variableName%", 'IgnoreCase')
         }
     }

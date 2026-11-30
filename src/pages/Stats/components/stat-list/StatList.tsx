@@ -11,7 +11,10 @@ import style from './style.module.scss';
 const StatList = ({items, secondColumnStart}: Props) => {
     const firstColumnSize = secondColumnStart ?? items.length;
 
-    const columns = [items.slice(0, firstColumnSize), items.slice(firstColumnSize)].filter(column => column.length > 0);
+    const columns = [
+        items.slice(0, firstColumnSize),
+        items.slice(firstColumnSize),
+    ].filter(column => column.length > 0);
 
     return (
         <div className={cn(style.list, {[style.split]: columns.length > 1})}>

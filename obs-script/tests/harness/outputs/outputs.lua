@@ -21,7 +21,10 @@ stub_outputs[1] = {
     is_reconnecting = false,
 }
 
-stub_outputs[2] = {name = 'fallback-output', server = 'rtmp://fallback.example.com/app'}
+stub_outputs[2] = {
+    name = 'fallback-output',
+    server = 'rtmp://fallback.example.com/app',
+}
 stub_main_key_id = 'c4d8e2f1'
 
 timers[1000]()
@@ -37,16 +40,32 @@ record('secretsHidden', string.find(payload, 'secret', 1, true) == nil)
 local fingerprint = OutputFingerprint.new()
 local key_pointer = ffi.new('char[?]', #'live_key' + 1, 'live_key')
 
-record('fingerprint', fingerprint:compute({'rtmp://live.example.com/app', 'live_key', ''}))
-record('pointerFingerprint', fingerprint:compute({'rtmp://live.example.com/app', key_pointer, ''}))
-record('otherKeyFingerprint', fingerprint:compute({'rtmp://live.example.com/app', 'other_key', ''}))
+record('fingerprint', fingerprint:compute({
+    'rtmp://live.example.com/app',
+    'live_key',
+    '',
+}))
+record('pointerFingerprint', fingerprint:compute({
+    'rtmp://live.example.com/app',
+    key_pointer,
+    '',
+}))
+record('otherKeyFingerprint', fingerprint:compute({
+    'rtmp://live.example.com/app',
+    'other_key',
+    '',
+}))
 record('keyFingerprint', fingerprint:compute_key('live_key', ''))
 record('pointerKeyFingerprint', fingerprint:compute_key(key_pointer, ''))
 record('emptyKeyFingerprint', fingerprint:compute_key('', ''))
 
 fingerprint:close()
 
-record('closedFingerprint', fingerprint:compute({'rtmp://live.example.com/app', 'live_key', ''}))
+record('closedFingerprint', fingerprint:compute({
+    'rtmp://live.example.com/app',
+    'live_key',
+    '',
+}))
 
 script_unload()
 

@@ -1,9 +1,17 @@
 import type {Nullable} from 'infrastructure/common';
 
-import {BridgeDataDto} from '__types/bridge';
+import {BridgeDataDto, BridgeOutputDto} from '__types/bridge';
 import {MockOutputStateDto} from '__types/mock';
 import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
 import {ObsRequestDto, ObsRequestResultDto} from '__types/obs/requests';
+import {
+    ObsOutputListItemDto,
+    ObsSceneCollectionListDto,
+    ObsStatsDto,
+    ObsStreamServiceDto,
+    ObsVersionDto,
+    ObsVideoSettingsDto,
+} from '__types/obs/responses';
 import {OBS_RPC_VERSION} from '__utils/consts';
 
 import {
@@ -111,7 +119,6 @@ export class MockObsSimulator {
         }
 
         const mainKbps = this.isMainDipping(streamSeconds) ? 6500 : randomBetween(17700, 18300);
-
         growMockOutput(this.mainOutput, elapsedSeconds, mainKbps, 0);
 
         if (streamSeconds >= MOCK_TWITCH_DELAY_SEC && !this.twitchOutput) {
@@ -120,13 +127,11 @@ export class MockObsSimulator {
 
         if (this.twitchOutput && !this.isTwitchReconnecting(streamSeconds)) {
             const twitchDroppedFrames = this.isTwitchDropping(streamSeconds) ? 5 : 0;
-
             growMockOutput(this.twitchOutput, elapsedSeconds, randomBetween(5800, 6200), twitchDroppedFrames);
         }
 
         MOCK_EXTRA_TARGETS.forEach(({outputId, minKbps, maxKbps}) => {
             const output = this.extraOutputs.get(outputId);
-
             output && growMockOutput(output, elapsedSeconds, randomBetween(minKbps, maxKbps), 0);
         });
 
@@ -142,7 +147,7 @@ export class MockObsSimulator {
 
         switch (requestType) {
             case GetStats: {
-                const stats = {
+                const stats: ObsStatsDto = {
                     activeFps: this.getFps(streamSeconds),
                     averageFrameRenderTime: randomBetween(0.8, 1.1),
                     cpuUsage: randomBetween(3, 6),
@@ -160,7 +165,9 @@ export class MockObsSimulator {
             case GetStreamStatus: {
                 const congestion = this.isMainDipping(streamSeconds) ? 0.6 : 0.02;
 
-                const streamStatus = this.mainOutput ? buildMockOutputStatus(this.mainOutput, now, congestion, false) : MOCK_OFF_STREAM_STATUS;
+                const streamStatus = this.mainOutput
+                    ? buildMockOutputStatus(this.mainOutput, now, congestion, false)
+                    : MOCK_OFF_STREAM_STATUS;
 
                 return successResult(requestType, streamStatus);
             }
@@ -169,9 +176,12 @@ export class MockObsSimulator {
                 return this.answerOutputStatus(requestType, String(request.requestData?.outputName), now, streamSeconds);
 
             case GetStreamServiceSettings: {
-                const serviceSettings = {
+                const serviceSettings: ObsStreamServiceDto = {
                     streamServiceType: 'rtmp_common',
-                    streamServiceSettings: {service: 'YouTube - RTMPS', server: 'rtmps://a.rtmps.youtube.com:443/live2'},
+                    streamServiceSettings: {
+                        service: 'YouTube - RTMPS',
+                        server: 'rtmps://a.rtmps.youtube.com:443/live2',
+                    },
                 };
 
                 return successResult(requestType, serviceSettings);
@@ -186,27 +196,48 @@ export class MockObsSimulator {
                     .filter(({outputId}) => this.extraOutputs.has(outputId))
                     .map(({outputName}) => buildMockOutputListItem(outputName, true));
 
-                const mainOutputs = this.mainOutput ? [buildMockOutputListItem(MOCK_MAIN_OUTPUT_NAME, true)] : [];
+                const mainOutputs = this.mainOutput
+                    ? [buildMockOutputListItem(MOCK_MAIN_OUTPUT_NAME, true)]
+                    : [];
 
-                const outputs = [...mainOutputs, ...twitchOutputs, ...extraOutputs];
+                const outputs: ObsOutputListItemDto[] = [
+                    ...mainOutputs,
+                    ...twitchOutputs,
+                    ...extraOutputs,
+                ];
 
                 return successResult(requestType, {outputs});
             }
 
-            case GetProfileParameter:
-                return successResult(requestType, {parameterValue: JSON.stringify(this.buildBridgeData(now, streamSeconds))});
+            case GetProfileParameter: {
+                const parameterValue = JSON.stringify(this.buildBridgeData(now, streamSeconds));
 
-            case GetVideoSettings:
-                return successResult(requestType, {fpsNumerator: MOCK_FPS, fpsDenominator: 1});
+                return successResult(requestType, {parameterValue});
+            }
 
-            case GetSceneCollectionList:
-                return successResult(requestType, {currentSceneCollectionName: MOCK_SCENE_COLLECTION, sceneCollections: [MOCK_SCENE_COLLECTION]});
+            case GetVideoSettings: {
+                const videoSettings: ObsVideoSettingsDto = {
+                    fpsNumerator: MOCK_FPS,
+                    fpsDenominator: 1,
+                };
+
+                return successResult(requestType, videoSettings);
+            }
+
+            case GetSceneCollectionList: {
+                const sceneCollectionList: ObsSceneCollectionListDto = {
+                    currentSceneCollectionName: MOCK_SCENE_COLLECTION,
+                    sceneCollections: [MOCK_SCENE_COLLECTION],
+                };
+
+                return successResult(requestType, sceneCollectionList);
+            }
 
             case SetProfileParameter:
                 return successResult(requestType, {});
 
             case GetVersion: {
-                const version = {
+                const version: ObsVersionDto = {
                     obsVersion: 'mock',
                     obsWebSocketVersion: 'mock',
                     platformDescription: 'mock data',
@@ -243,18 +274,45 @@ export class MockObsSimulator {
     private buildBridgeOutputs = (now: number, streamSeconds: number) => {
         const extraOutputs = MOCK_EXTRA_TARGETS.flatMap(({outputName, outputId, server}) => {
             const output = this.extraOutputs.get(outputId);
-            const target = {name: outputName, server, id: outputId};
 
-            return output ? [buildMockBridgeOutput(target, output, now, randomBetween(0.01, 0.05), false)] : [];
+            const target: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
+                name: outputName,
+                server,
+                id: outputId,
+            };
+
+            return output
+                ? [
+                    buildMockBridgeOutput(
+                        target,
+                        output,
+                        now,
+                        randomBetween(0.01, 0.05),
+                        false,
+                    ),
+                ]
+                : [];
         });
 
         if (!this.twitchOutput) {
             return extraOutputs;
         }
 
-        const twitchTarget = {name: MOCK_TWITCH_OUTPUT_NAME, server: MOCK_TWITCH_SERVER, id: MOCK_TWITCH_OUTPUT_ID};
+        const twitchTarget: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
+            name: MOCK_TWITCH_OUTPUT_NAME,
+            server: MOCK_TWITCH_SERVER,
+            id: MOCK_TWITCH_OUTPUT_ID,
+        };
+
         const twitchCongestion = this.getTwitchCongestion(streamSeconds);
-        const twitchOutput = buildMockBridgeOutput(twitchTarget, this.twitchOutput, now, twitchCongestion, this.isTwitchReconnecting(streamSeconds));
+
+        const twitchOutput = buildMockBridgeOutput(
+            twitchTarget,
+            this.twitchOutput,
+            now,
+            twitchCongestion,
+            this.isTwitchReconnecting(streamSeconds),
+        );
 
         return [twitchOutput, ...extraOutputs];
     };

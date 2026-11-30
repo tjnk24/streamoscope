@@ -34,5 +34,7 @@ export const buildIdentifiedTargets = (outputs: BridgeConfiguredTargetDto[], tit
         };
     });
 
-    return sortBy(targets, [({platform}) => platform.title?.toLowerCase() ?? '', 'outputId']);
+    const byPlatformTitle = ({platform}: StreamTargetDto) => platform.title?.toLowerCase() ?? '';
+
+    return sortBy(targets, [byPlatformTitle, 'outputId']);
 };

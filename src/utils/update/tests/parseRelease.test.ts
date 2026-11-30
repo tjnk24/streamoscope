@@ -4,6 +4,8 @@ import {
     it,
 } from 'vitest';
 
+import {CompatibilityDto} from '__types/update/compatibility';
+
 import {parseRelease} from '../parseRelease';
 
 import {
@@ -24,16 +26,31 @@ describe('parseRelease', () => {
     });
 
     it('keeps fields a newer release adds to the compatibility data out of the way', () => {
-        const body = `Notes\n<!-- compatibility: ${JSON.stringify({...COMPATIBILITY, minWindowsVersion: '10.0.19041'})} -->`;
+        const newerCompatibility: Record<string, unknown> = {
+            ...COMPATIBILITY,
+            minWindowsVersion: '10.0.19041',
+        };
+
+        const body = `Notes\n<!-- compatibility: ${JSON.stringify(newerCompatibility)} -->`;
 
         expect(parseRelease({...GITHUB_RELEASE, body})?.compatibility).toEqual(COMPATIBILITY);
     });
 
+    const missingFieldCompatibility: Partial<CompatibilityDto> = {
+        ...COMPATIBILITY,
+        minObsVersion: undefined,
+    };
+
+    const wrongTypeCompatibility: Record<string, unknown> = {
+        ...COMPATIBILITY,
+        requiredRequests: 'GetStats',
+    };
+
     it.each([
         ['without the compatibility line', 'Just notes'],
         ['with broken JSON', 'Notes <!-- compatibility: {"version": -->'],
-        ['with a missing field', `Notes <!-- compatibility: ${JSON.stringify({...COMPATIBILITY, minObsVersion: undefined})} -->`],
-        ['with a wrong type', `Notes <!-- compatibility: ${JSON.stringify({...COMPATIBILITY, requiredRequests: 'GetStats'})} -->`],
+        ['with a missing field', `Notes <!-- compatibility: ${JSON.stringify(missingFieldCompatibility)} -->`],
+        ['with a wrong type', `Notes <!-- compatibility: ${JSON.stringify(wrongTypeCompatibility)} -->`],
     ])('gives no compatibility data for a release %s', (_name, body) => {
         expect(parseRelease({...GITHUB_RELEASE, body})?.compatibility).toBeNull();
     });

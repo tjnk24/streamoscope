@@ -19,7 +19,13 @@ describe('getOutputAdvices', () => {
         ['1% of frames dropped in a minute', false, Bad, 0.1, [DroppedFrames]],
         ['a congested send buffer', false, Ok, 0.5, [Congestion]],
         ['a reconnect with drops and congestion', true, Bad, 0.9, [Reconnecting, DroppedFrames, Congestion]],
-    ])('gives the right advices for %s', (_name, isReconnecting, level, congestion, advices) => {
+    ])('gives the right advices for %s', (
+        _name,
+        isReconnecting,
+        level,
+        congestion,
+        advices,
+    ) => {
         expect(getOutputAdvices(isReconnecting, level, congestion)).toEqual(advices);
     });
 });

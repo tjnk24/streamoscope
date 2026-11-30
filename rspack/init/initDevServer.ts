@@ -1,7 +1,12 @@
-import type {Configuration, DevServer} from '@rspack/core';
+import type {
+    Configuration,
+    DevServer,
+    DevServerMiddlewareHandler,
+} from '@rspack/core';
 import dotenv from 'dotenv';
 
 import {DEFAULT_PORT} from '../consts.ts';
+import type {DevRouteOptions} from '../types.ts';
 
 import {createDevRoute} from './devServer/createDevRoute.ts';
 import {clearDevJournal} from './devServer/devJournal/clearDevJournal.ts';
@@ -23,10 +28,28 @@ export const initDevServer = () => (rspackConfig: Configuration): Configuration 
         setupMiddlewares: middlewares => {
             clearDevJournal();
 
-            const devRoutes = [
-                createDevRoute({method: 'GET', path: '/dev/obs-connection', handler: serveObsConnection}),
-                createDevRoute({method: 'POST', path: '/dev/journal', handler: writeDevJournal}),
-                createDevRoute({method: 'POST', path: '/dev/journal/open-folder', handler: openDevJournalFolder}),
+            const obsConnectionRoute: DevRouteOptions = {
+                method: 'GET',
+                path: '/dev/obs-connection',
+                handler: serveObsConnection,
+            };
+
+            const journalRoute: DevRouteOptions = {
+                method: 'POST',
+                path: '/dev/journal',
+                handler: writeDevJournal,
+            };
+
+            const journalFolderRoute: DevRouteOptions = {
+                method: 'POST',
+                path: '/dev/journal/open-folder',
+                handler: openDevJournalFolder,
+            };
+
+            const devRoutes: DevServerMiddlewareHandler[] = [
+                createDevRoute(obsConnectionRoute),
+                createDevRoute(journalRoute),
+                createDevRoute(journalFolderRoute),
             ];
 
             return [...devRoutes, ...middlewares];

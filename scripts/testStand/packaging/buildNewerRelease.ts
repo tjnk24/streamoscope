@@ -27,14 +27,23 @@ export const buildNewerRelease = async (version: string, brokenPart?: BrokenPart
 
     if (brokenPart) {
         const {relativePath, content} = BROKEN_PART_FILES[brokenPart];
-
         fs.writeFileSync(path.join(packageDirectory, relativePath), content);
     }
 
     fs.rmSync(SERVED_DIRECTORY, {recursive: true, force: true});
     fs.mkdirSync(SERVED_DIRECTORY, {recursive: true});
 
-    const archiving = spawnSync(WINDOWS_TAR, ['-a', '-c', '-f', archivePath, '-C', releaseDirectory, path.basename(packageDirectory)], {stdio: 'inherit'});
+    const tarArguments: string[] = [
+        '-a',
+        '-c',
+        '-f',
+        archivePath,
+        '-C',
+        releaseDirectory,
+        path.basename(packageDirectory),
+    ];
+
+    const archiving = spawnSync(WINDOWS_TAR, tarArguments, {stdio: 'inherit'});
 
     if (archiving.status !== 0) {
         throw new Error('Creating the release archive failed');
@@ -46,7 +55,15 @@ export const buildNewerRelease = async (version: string, brokenPart?: BrokenPart
     const minisign = await ensureMinisign();
 
     [archivePath, compatibilityPath].forEach(filePath => {
-        const signing = spawnSync(minisign, ['-S', '-s', TEST_SECRET_KEY_PATH, '-m', filePath], {stdio: 'ignore'});
+        const signArguments: string[] = [
+            '-S',
+            '-s',
+            TEST_SECRET_KEY_PATH,
+            '-m',
+            filePath,
+        ];
+
+        const signing = spawnSync(minisign, signArguments, {stdio: 'ignore'});
 
         if (signing.status !== 0) {
             throw new Error(`Signing ${filePath} failed`);

@@ -14,7 +14,10 @@ function Enable-WebSocketServer {
     if ($null -eq $enabled) {
         $separator = if ($root.Members.Count -gt 0) { ', ' } else { '' }
 
-        return [pscustomobject]@{Text = $ConfigText.Insert($root.Start + 1, '"server_enabled": true' + $separator); Changed = $true}
+        return [pscustomobject]@{
+            Text = $ConfigText.Insert($root.Start + 1, '"server_enabled": true' + $separator)
+            Changed = $true
+        }
     }
 
     if ($enabled.Value -eq 'true') {

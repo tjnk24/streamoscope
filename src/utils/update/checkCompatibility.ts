@@ -14,6 +14,7 @@ const {ObsTooOld, RpcMismatch, RequestsMissing, ChromiumTooOld} = CompatibilityP
 export const checkCompatibility = (compatibility: CompatibilityDto, environment: UpdateEnvironmentDto): CompatibilityResultDto => {
     const problems: CompatibilityProblemEnum[] = [];
     const warnings: CompatibilityWarningEnum[] = [];
+
     const {
         obsVersion,
         rpcVersion,

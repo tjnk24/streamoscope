@@ -10,7 +10,6 @@ import {isRequestOfType} from './isRequestOfType';
 
 export const getSceneCollection = (pairs: RequestResultPairDto[]): Nullable<string> => {
     const list = findResultData<ObsSceneCollectionListDto>(pairs, isRequestOfType(ObsRequestTypeEnum.GetSceneCollectionList));
-
     const sceneCollectionName = list?.currentSceneCollectionName;
 
     return isString(sceneCollectionName) ? sceneCollectionName : null;

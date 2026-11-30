@@ -15,7 +15,16 @@ export const ensureTestKey = async () => {
 
     fs.mkdirSync(TEST_KEY_DIRECTORY, {recursive: true});
 
-    const generation = spawnSync(await ensureMinisign(), ['-G', '-W', '-p', TEST_PUBLIC_KEY_PATH, '-s', TEST_SECRET_KEY_PATH], {stdio: 'ignore'});
+    const generateArguments: string[] = [
+        '-G',
+        '-W',
+        '-p',
+        TEST_PUBLIC_KEY_PATH,
+        '-s',
+        TEST_SECRET_KEY_PATH,
+    ];
+
+    const generation = spawnSync(await ensureMinisign(), generateArguments, {stdio: 'ignore'});
 
     if (generation.status !== 0) {
         throw new Error('Generating the test signing key failed');

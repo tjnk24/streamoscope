@@ -13,6 +13,7 @@ export const parseCompatibility = (value: unknown): Nullable<CompatibilityDto> =
     }
 
     const data = value as Partial<Record<keyof CompatibilityDto, unknown>>;
+
     const {
         version,
         minObsVersion,

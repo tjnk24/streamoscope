@@ -27,13 +27,34 @@ const {
 } = GeneralStatKeyEnum;
 
 export const OUTPUT_STAT_OPTIONS: StatOptionDto<OutputStatKeyEnum>[] = [
-    {value: Status, labelKey: 'stats.status'},
-    {value: Bitrate, labelKey: 'stats.bitrate'},
-    {value: Source, labelKey: 'stats.source'},
-    {value: Timecode, labelKey: 'stats.onAir'},
-    {value: Dropped, labelKey: 'stats.dropped'},
-    {value: Recent, labelKey: 'stats.recent'},
-    {value: Congestion, labelKey: 'stats.congestion'},
+    {
+        value: Status,
+        labelKey: 'stats.status',
+    },
+    {
+        value: Bitrate,
+        labelKey: 'stats.bitrate',
+    },
+    {
+        value: Source,
+        labelKey: 'stats.source',
+    },
+    {
+        value: Timecode,
+        labelKey: 'stats.onAir',
+    },
+    {
+        value: Dropped,
+        labelKey: 'stats.dropped',
+    },
+    {
+        value: Recent,
+        labelKey: 'stats.recent',
+    },
+    {
+        value: Congestion,
+        labelKey: 'stats.congestion',
+    },
 ];
 
 export const GENERAL_STAT_OPTIONS: StatOptionDto<GeneralStatKeyEnum>[] = [

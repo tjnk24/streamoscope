@@ -23,7 +23,6 @@ export const test = base.extend<DockOptionsDto & DockFixturesDto>({
 
         page.on('console', message => {
             const text = `${message.text()} (${message.location().url})`;
-
             const isExpected = MISSING_OBS_THEME_ERROR.test(text) || expectedConsoleError?.test(text) === true;
 
             if (message.type() === 'error' && !isExpected) {
@@ -40,13 +39,9 @@ export const test = base.extend<DockOptionsDto & DockFixturesDto>({
         });
 
         await page.addInitScript(installSeededRandom, RANDOM_SEED);
-
         await page.addInitScript(storeSettings, SETTINGS_INIT);
-
         await page.clock.install({time: CLOCK_INSTALL_TIME});
-
         await page.clock.pauseAt(START_TIME);
-
         await use(page);
 
         expect(problems, 'the dock logged errors or went to the network').toEqual([]);

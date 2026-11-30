@@ -19,6 +19,7 @@ import {HealthLevelEnum} from '__types/stats/views';
 
 import type {Props as CongestionProgressProps} from '../../../../components/congestion-progress/types';
 import {HEALTH_TAGS} from '../../consts';
+import {OutputCardViewDto} from '../../types';
 import {useOutputCardView} from '../useOutputCardView';
 
 import {
@@ -69,9 +70,13 @@ vi.mock('antd', () => ({
     },
 }));
 
-vi.mock('../../../advice-hint', () => ({default: ({children}: PropsWithChildren) => children}));
+vi.mock('../../../advice-hint', () => ({
+    default: ({children}: PropsWithChildren) => children,
+}));
 
-vi.mock('../../../../components/congestion-progress', () => ({default: ({value}: CongestionProgressProps) => `congestion ${value}`}));
+vi.mock('../../../../components/congestion-progress', () => ({
+    default: ({value}: CongestionProgressProps) => `congestion ${value}`,
+}));
 
 describe('useOutputCardView', () => {
     it('shows the bitrate, time on air, dropped frames, recent drops and congestion of a live output', () => {
@@ -79,7 +84,12 @@ describe('useOutputCardView', () => {
 
         const view = useOutputCardView(MAIN_TARGET);
 
-        const values = Object.fromEntries(view.items.map(({key, value}) => [key, renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, '')]));
+        const valueEntries = view.items.map(({key, value}) => [
+            key,
+            renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, ''),
+        ]);
+
+        const values = Object.fromEntries(valueEntries);
 
         expect(view).toMatchObject({
             isActive: true,
@@ -100,7 +110,7 @@ describe('useOutputCardView', () => {
     });
 
     it('shows a plain zero when nothing dropped in the last minute', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -120,16 +130,14 @@ describe('useOutputCardView', () => {
         vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
 
         const view = useOutputCardView(MAIN_TARGET);
-
         const recentItem = view.items.find(({key}) => key === Recent);
 
         expect(renderToStaticMarkup(createElement(Fragment, null, recentItem?.value))).toBe('0');
-
         expect(view.statusKey).toBe('stats.statuses.ok');
     });
 
     it('shows the bitrate as loading until the second sample', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -153,7 +161,7 @@ describe('useOutputCardView', () => {
     });
 
     it('says reconnecting in the warning colour while the output reconnects', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -174,7 +182,12 @@ describe('useOutputCardView', () => {
 
         const view = useOutputCardView(MAIN_TARGET);
 
-        expect(view).toMatchObject({statusKey: 'stats.statuses.reconnecting', healthTag: HEALTH_TAGS[Warn]});
+        const expectedView: Partial<OutputCardViewDto> = {
+            statusKey: 'stats.statuses.reconnecting',
+            healthTag: HEALTH_TAGS[Warn],
+        };
+
+        expect(view).toMatchObject(expectedView);
     });
 
     it('shows only the source of a plugin stream before its first stream', () => {
@@ -182,7 +195,12 @@ describe('useOutputCardView', () => {
 
         const view = useOutputCardView(PLUGIN_TARGET);
 
-        const values = Object.fromEntries(view.items.map(({key, value}) => [key, renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, '')]));
+        const valueEntries = view.items.map(({key, value}) => [
+            key,
+            renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, ''),
+        ]);
+
+        const values = Object.fromEntries(valueEntries);
 
         expect(view).toMatchObject({
             isActive: false,
@@ -196,7 +214,7 @@ describe('useOutputCardView', () => {
     });
 
     it('leaves out the rows and the status the streamer hid', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             settings: {
                 ...STATE.settings,
@@ -210,7 +228,12 @@ describe('useOutputCardView', () => {
 
         expect(view.items.map(({key}) => key)).toEqual([Source, Timecode, Recent, Congestion]);
 
-        expect(view).toMatchObject({isStatusShown: false, isBitrateShown: true});
+        const expectedView: Partial<OutputCardViewDto> = {
+            isStatusShown: false,
+            isBitrateShown: true,
+        };
+
+        expect(view).toMatchObject(expectedView);
     });
 
     it('drops the drag handle when the only other card is hidden', () => {
@@ -221,7 +244,7 @@ describe('useOutputCardView', () => {
             origin: PLUGIN_TARGET.origin,
         };
 
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             settings: {
                 ...STATE.settings,

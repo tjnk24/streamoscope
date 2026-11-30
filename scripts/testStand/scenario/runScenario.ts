@@ -44,7 +44,6 @@ export const runScenario = async (isFakeMultiRtmp: boolean) => {
 
         console.log('--- obs-multi-rtmp targets before the first stream');
         await checkWaitingTargets();
-
         await checkDockAndStream();
 
         console.log('--- the journal');
@@ -73,7 +72,11 @@ export const runScenario = async (isFakeMultiRtmp: boolean) => {
         await restartAll();
         await checkBrokenLoader(brokenLoader, background);
 
-        console.log(fs.existsSync(MULTI_RTMP_PLUGIN_LIBRARY) ? 'ALL PASSED' : 'ALL PASSED with the imitation of obs-multi-rtmp');
+        const summary = fs.existsSync(MULTI_RTMP_PLUGIN_LIBRARY)
+            ? 'ALL PASSED'
+            : 'ALL PASSED with the imitation of obs-multi-rtmp';
+
+        console.log(summary);
     } finally {
         await stopStand();
     }

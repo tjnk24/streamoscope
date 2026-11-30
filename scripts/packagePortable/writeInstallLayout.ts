@@ -16,7 +16,12 @@ export const writeInstallLayout = ({packageDirectory, installDirectory, version,
     fs.mkdirSync(path.join(installDirectory, 'dock'), {recursive: true});
     fs.mkdirSync(updaterDirectory, {recursive: true});
 
-    fs.cpSync(packageDirectory, versionDirectory, {recursive: true, filter: source => source !== packageReadme});
+    const copyOptions: fs.CopySyncOptions = {
+        recursive: true,
+        filter: source => source !== packageReadme,
+    };
+
+    fs.cpSync(packageDirectory, versionDirectory, copyOptions);
     fs.copyFileSync(path.join(LOADER_DIRECTORY, 'streamoscope-bridge.lua'), path.join(installDirectory, 'streamoscope-bridge.lua'));
     fs.copyFileSync(path.join(LOADER_DIRECTORY, 'index.html'), path.join(installDirectory, 'dock', 'index.html'));
     fs.copyFileSync(minisignPath, path.join(updaterDirectory, 'minisign.exe'));

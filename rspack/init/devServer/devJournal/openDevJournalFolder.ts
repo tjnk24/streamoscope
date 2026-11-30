@@ -13,7 +13,6 @@ export const openDevJournalFolder = (request: IncomingMessage, response: ServerR
     }
 
     const folderOpener = spawn(FOLDER_OPENERS[process.platform] ?? 'xdg-open', [DEV_JOURNAL_DIRECTORY], {detached: true, stdio: 'ignore'});
-
     folderOpener.once('spawn', () => endWithStatus(response, 204));
     folderOpener.once('error', () => endWithStatus(response, 500));
     folderOpener.unref();

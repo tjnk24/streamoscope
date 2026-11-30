@@ -56,7 +56,11 @@ const OTHER_PLUGIN_TARGET: StreamTargetDto = {
     notes: [],
 };
 
-export const TARGETS = [MAIN_TARGET, MULTI_RTMP_TARGET, OTHER_PLUGIN_TARGET];
+export const TARGETS: StreamTargetDto[] = [
+    MAIN_TARGET,
+    MULTI_RTMP_TARGET,
+    OTHER_PLUGIN_TARGET,
+];
 
 const GOODGAME_TARGET: StreamTargetDto = {
     ...MULTI_RTMP_TARGET,
@@ -70,4 +74,9 @@ const TWITCH_TARGET: StreamTargetDto = {
     outputId: 'b7c20e11',
 };
 
-export const MEASURED_TARGETS = [MAIN_TARGET, GOODGAME_TARGET, TWITCH_TARGET, OTHER_PLUGIN_TARGET];
+export const MEASURED_TARGETS: StreamTargetDto[] = [
+    MAIN_TARGET,
+    GOODGAME_TARGET,
+    TWITCH_TARGET,
+    OTHER_PLUGIN_TARGET,
+];

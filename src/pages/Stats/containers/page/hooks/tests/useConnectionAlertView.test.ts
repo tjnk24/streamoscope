@@ -11,13 +11,21 @@ import {
 import {BaseStore} from '__reducers';
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 
+import {ConnectionAlertViewDto} from '../../types';
 import {useConnectionAlertView} from '../useConnectionAlertView';
 
 import {NOW, STATE} from './consts';
 
-vi.mock('react', () => ({useState: (initial: () => number) => [initial(), vi.fn()], useEffect: vi.fn()}));
+vi.mock('react', () => ({
+    useState: (initial: () => number) => [initial(), vi.fn()],
+    useEffect: vi.fn(),
+}));
 vi.mock('react-redux', () => ({useSelector: vi.fn()}));
-vi.mock('react-i18next', () => ({useTranslation: () => ({t: (key: string, values?: object) => (values ? `${key} ${JSON.stringify(values)}` : key)})}));
+vi.mock('react-i18next', () => ({
+    useTranslation: () => ({
+        t: (key: string, values?: object) => (values ? `${key} ${JSON.stringify(values)}` : key),
+    }),
+}));
 
 describe('useConnectionAlertView', () => {
     beforeAll(() => {
@@ -37,7 +45,7 @@ describe('useConnectionAlertView', () => {
     });
 
     it('says it is retrying once the attempt is running', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             connection: {
                 ...STATE.connection,
@@ -51,7 +59,7 @@ describe('useConnectionAlertView', () => {
     });
 
     it('shows the connecting text before the first failure', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             connection: {
                 ...STATE.connection,
@@ -62,6 +70,12 @@ describe('useConnectionAlertView', () => {
 
         vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
 
-        expect(useConnectionAlertView()).toEqual({isClosed: false, title: 'connection.connecting', description: null});
+        const expectedAlert: ConnectionAlertViewDto = {
+            isClosed: false,
+            title: 'connection.connecting',
+            description: null,
+        };
+
+        expect(useConnectionAlertView()).toEqual(expectedAlert);
     });
 });

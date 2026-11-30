@@ -23,7 +23,11 @@ export const migrateSettings = (
     currentVersion: number = SETTINGS_VERSION,
 ): MigratedSettingsDto => {
     if (isNil(stored)) {
-        return {settings: DEFAULT_SETTINGS, isDiscarded: false, isChanged: false};
+        return {
+            settings: DEFAULT_SETTINGS,
+            isDiscarded: false,
+            isChanged: false,
+        };
     }
 
     if (!isPlainObject(stored)) {
@@ -50,7 +54,11 @@ export const migrateSettings = (
     }
 
     return {
-        settings: {...DEFAULT_SETTINGS, ...settings as Partial<SettingsDto>, settingsVersion: currentVersion},
+        settings: {
+            ...DEFAULT_SETTINGS,
+            ...settings as Partial<SettingsDto>,
+            settingsVersion: currentVersion,
+        },
         isDiscarded: false,
         isChanged: storedSettings.settingsVersion !== currentVersion,
     };

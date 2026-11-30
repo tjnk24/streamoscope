@@ -26,7 +26,10 @@ export const initBaseConfig = ({context}: InitBaseConfigOptions) => (rspackConfi
         rules: [],
     },
     resolve: {
-        modules: ['node_modules', path.resolve(context, 'src')],
+        modules: [
+            'node_modules',
+            path.resolve(context, 'src'),
+        ],
         extensions: RESOLVE_EXTENSIONS,
         tsConfig: path.resolve(context, 'tsconfig.app.json'),
     },

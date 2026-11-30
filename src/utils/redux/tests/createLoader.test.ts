@@ -16,8 +16,8 @@ describe('createLoader', () => {
             success: vi.fn(),
             failed: vi.fn(),
         };
-        const request = vi.fn<(params: Record<string, number>) => Promise<string[]>>().mockResolvedValue(DATA);
 
+        const request = vi.fn<(params: Record<string, number>) => Promise<string[]>>().mockResolvedValue(DATA);
         await createLoader(actions, request)(PARAMS);
 
         expect(request).toHaveBeenCalledWith(PARAMS);

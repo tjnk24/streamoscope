@@ -22,10 +22,7 @@ export const checkMultiRtmpRelease = async () => {
 
     const archiveName = MULTI_RTMP_ARCHIVE.name.replaceAll(MULTI_RTMP_VERSION, latestVersion);
     const archive = assets.find(({name}) => name === archiveName);
-
-    const archiveText = archive
-        ? `${archive.size} bytes, ${archive.digest ?? 'no digest'}`
-        : 'not in the release';
+    const archiveText = archive ? `${archive.size} bytes, ${archive.digest ?? 'no digest'}` : 'not in the release';
 
     console.log(`WARNING obs-multi-rtmp ${latestVersion} is out, the stand pins ${MULTI_RTMP_VERSION}: ${releaseUrl}`);
     console.log(`        ${archiveName}: ${archiveText}`);

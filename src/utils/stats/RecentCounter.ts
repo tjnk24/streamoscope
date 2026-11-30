@@ -18,7 +18,13 @@ export class RecentCounter {
             this.samples = [];
         }
 
-        this.samples.push({time, count, total});
+        const sample: RecentSampleDto = {
+            time,
+            count,
+            total,
+        };
+
+        this.samples.push(sample);
 
         while (this.samples.length > 2 && this.samples[1].time <= time - (this.windowSec * 1000)) {
             this.samples.shift();
@@ -26,6 +32,9 @@ export class RecentCounter {
 
         const first = this.samples[0];
 
-        return {count: count - first.count, total: total - first.total};
+        return {
+            count: count - first.count,
+            total: total - first.total,
+        };
     }
 }

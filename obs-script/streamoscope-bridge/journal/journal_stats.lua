@@ -130,7 +130,10 @@ function JournalStats:read(sources, gpu, now)
     self.last_read_at = now
 
     if self.libobs ~= nil and (#lines > 0 or is_recording()) then
-        lines[#lines + 1] = {source = 'OBS', message = describe_obs(self, gpu)}
+        lines[#lines + 1] = {
+            source = 'OBS',
+            message = describe_obs(self, gpu),
+        }
     end
 
     return lines

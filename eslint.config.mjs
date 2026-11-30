@@ -8,7 +8,11 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const importColumnRule = {
-    meta: {type: 'layout', fixable: 'whitespace', schema: []},
+    meta: {
+        type: 'layout',
+        fixable: 'whitespace',
+        schema: [],
+    },
     create: context => ({
         ImportDeclaration: node => {
             const specifiers = node.specifiers.filter(specifier => specifier.type === 'ImportSpecifier');
@@ -21,10 +25,15 @@ const importColumnRule = {
                 const previous = specifiers[index];
 
                 if (previous.loc.end.line === specifier.loc.start.line) {
+                    const gapRange = [
+                        previous.range[1] + 1,
+                        specifier.range[0],
+                    ];
+
                     context.report({
                         node: specifier,
                         message: 'Put each of 3 or more imported names on its own line',
-                        fix: fixer => fixer.replaceTextRange([previous.range[1] + 1, specifier.range[0]], '\n    '),
+                        fix: fixer => fixer.replaceTextRange(gapRange, '\n    '),
                     });
                 }
             });
@@ -74,7 +83,11 @@ export default [
                 },
 
                 warnOnUnsupportedTypeScriptVersion: false,
-                project: ["./tsconfig.app.json", "./tsconfig.node.json", "./e2e/tsconfig.json"],
+                project: [
+                    "./tsconfig.app.json",
+                    "./tsconfig.node.json",
+                    "./e2e/tsconfig.json",
+                ],
             },
         },
 
@@ -288,7 +301,13 @@ export default [
             "react-hooks/exhaustive-deps": 2,
 
             "import-x/order": ["warn", {
-                groups: [["builtin", "external"], "internal", "parent", "sibling", "index"],
+                groups: [
+                    ["builtin", "external"],
+                    "internal",
+                    "parent",
+                    "sibling",
+                    "index",
+                ],
 
                 pathGroups: [{
                     pattern: "*__*",

@@ -5,16 +5,20 @@ import {
     BridgeOutputDto,
     BridgeOutputStatsDto,
 } from '__types/bridge';
-import {RequestResultPairDto} from '__types/obs/requests';
+import {
+    ObsRequestDto,
+    ObsRequestStatusDto,
+    RequestResultPairDto,
+} from '__types/obs/requests';
 import {ObsOutputListItemDto} from '__types/obs/responses';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 
-const SUCCESS_STATUS = {
+const SUCCESS_STATUS: ObsRequestStatusDto = {
     result: true,
     code: 100,
 };
 
-const OUTPUT_LIST_REQUEST = {requestType: 'GetOutputList'};
+const OUTPUT_LIST_REQUEST: ObsRequestDto = {requestType: 'GetOutputList'};
 
 const RECORDING_OUTPUT: ObsOutputListItemDto = {
     outputName: 'adv_file_output',
@@ -87,7 +91,10 @@ export const OFFLINE_OUTPUTS_PAIR: RequestResultPairDto = {
         requestType: 'GetOutputList',
         requestStatus: SUCCESS_STATUS,
         responseData: {
-            outputs: [RECORDING_OUTPUT, VIRTUAL_CAMERA_OUTPUT],
+            outputs: [
+                RECORDING_OUTPUT,
+                VIRTUAL_CAMERA_OUTPUT,
+            ],
         },
     },
 };
@@ -114,7 +121,11 @@ export const STARTED_PLUGINS_PAIR: RequestResultPairDto = {
         requestType: 'GetOutputList',
         requestStatus: SUCCESS_STATUS,
         responseData: {
-            outputs: [MAIN_STREAM_OUTPUT, PLUGIN_STREAM_OUTPUT, KICK_STREAM_OUTPUT],
+            outputs: [
+                MAIN_STREAM_OUTPUT,
+                PLUGIN_STREAM_OUTPUT,
+                KICK_STREAM_OUTPUT,
+            ],
         },
     },
 };
@@ -125,7 +136,10 @@ export const PLUGIN_STREAM_PAIR: RequestResultPairDto = {
         requestType: 'GetOutputList',
         requestStatus: SUCCESS_STATUS,
         responseData: {
-            outputs: [VIRTUAL_CAMERA_OUTPUT, PLUGIN_STREAM_OUTPUT],
+            outputs: [
+                VIRTUAL_CAMERA_OUTPUT,
+                PLUGIN_STREAM_OUTPUT,
+            ],
         },
     },
 };
@@ -166,7 +180,11 @@ const BRIDGE_DATA: BridgeDataDto = {
     bridgeVersion: 7,
     updated: BRIDGE_UPDATED_AT,
     sampledAtMs: 5000,
-    outputs: [TWITCH_OUTPUT, GOODGAME_OUTPUT, SECOND_TWITCH_OUTPUT],
+    outputs: [
+        TWITCH_OUTPUT,
+        GOODGAME_OUTPUT,
+        SECOND_TWITCH_OUTPUT,
+    ],
 };
 
 const KICK_OUTPUT: BridgeOutputDto = {
@@ -246,7 +264,12 @@ const SHORT_CONFIGURED_BRIDGE_DATA: BridgeDataDto = {
 const OLD_BRIDGE_DATA: BridgeDataDto = {
     bridgeVersion: 6,
     updated: BRIDGE_UPDATED_AT,
-    outputs: [{name: 'multi-output', server: 'rtmp://live.twitch.tv'}],
+    outputs: [
+        {
+            name: 'multi-output',
+            server: 'rtmp://live.twitch.tv',
+        },
+    ],
 };
 
 const SHORT_BRIDGE_DATA: BridgeDataDto = {
@@ -255,7 +278,9 @@ const SHORT_BRIDGE_DATA: BridgeDataDto = {
 };
 
 export const SERVICE_PAIR: RequestResultPairDto = {
-    request: {requestType: 'GetStreamServiceSettings'},
+    request: {
+        requestType: 'GetStreamServiceSettings',
+    },
     result: {
         requestType: 'GetStreamServiceSettings',
         requestStatus: SUCCESS_STATUS,
@@ -275,7 +300,12 @@ export const THREE_PLUGIN_OUTPUTS_PAIR: RequestResultPairDto = {
         requestType: 'GetOutputList',
         requestStatus: SUCCESS_STATUS,
         responseData: {
-            outputs: [MAIN_STREAM_OUTPUT, PLUGIN_STREAM_OUTPUT, PLUGIN_STREAM_OUTPUT, PLUGIN_STREAM_OUTPUT],
+            outputs: [
+                MAIN_STREAM_OUTPUT,
+                PLUGIN_STREAM_OUTPUT,
+                PLUGIN_STREAM_OUTPUT,
+                PLUGIN_STREAM_OUTPUT,
+            ],
         },
     },
 };
@@ -379,7 +409,7 @@ export const SHORT_CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const SHARED_PLATFORM_CHOICES = ['VK Видео', 'OK', 'Boosty'];
+export const SHARED_PLATFORM_CHOICES: string[] = ['VK Видео', 'OK', 'Boosty'];
 
 export const SHARED_TARGET: StreamTargetDto = {
     key: 'plugin:a3f91c07',

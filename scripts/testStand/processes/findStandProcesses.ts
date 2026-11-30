@@ -8,7 +8,13 @@ import {
 import type {StandProcessDto} from '../types/StandProcessDto.ts';
 
 export const findStandProcesses = (): StandProcessDto[] => {
-    const search = spawnSync('powershell.exe', [...POWERSHELL_ARGUMENTS, '-Command', FIND_STAND_PROCESSES_SCRIPT], {
+    const searchArguments: string[] = [
+        ...POWERSHELL_ARGUMENTS,
+        '-Command',
+        FIND_STAND_PROCESSES_SCRIPT,
+    ];
+
+    const search = spawnSync('powershell.exe', searchArguments, {
         env: {...process.env, STAND_DIRECTORY},
         encoding: 'utf8',
     });

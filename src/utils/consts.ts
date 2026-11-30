@@ -17,6 +17,8 @@ import {
 import {ThemeModeEnum} from '__types/theme';
 import {UpdateStageEnum} from '__types/update/bridgeUpdate';
 
+const {Main, Plugin} = OutputOriginEnum;
+
 const {
     Ru,
     Uk,
@@ -125,7 +127,7 @@ export const OBS_LANGUAGE_PREFIXES: ObsLanguagePrefixDto[] = [
 ];
 
 export const MAIN_TARGET_KEY = 'main';
-export const MAIN_OUTPUT_NAMES = ['adv_stream', 'simple_stream'];
+export const MAIN_OUTPUT_NAMES: string[] = ['adv_stream', 'simple_stream'];
 export const PLUGIN_OUTPUT_NAMES: Record<string, string> = {
     'multi-output': 'multi-rtmp',
 };
@@ -187,25 +189,38 @@ export const PLATFORM_RULES: PlatformRuleDto[] = [
         title: 'YouTube',
         color: '#ff4e45',
         services: /youtube/i,
-        hosts: [/(^|\.)youtube\.com$/, /(^|\.)youtu\.be$/],
+        hosts: [
+            /(^|\.)youtube\.com$/,
+            /(^|\.)youtu\.be$/,
+        ],
     },
     {
         title: 'Twitch',
         color: '#a970ff',
         services: /twitch/i,
-        hosts: [/(^|\.)twitch\.tv$/, /^ingest\.global-contribute\.live-video\.net$/, /^[a-z]{3}\d{2}\.contribute\.live-video\.net$/],
+        hosts: [
+            /(^|\.)twitch\.tv$/,
+            /^ingest\.global-contribute\.live-video\.net$/,
+            /^[a-z]{3}\d{2}\.contribute\.live-video\.net$/,
+        ],
     },
     {
         title: 'Kick',
         color: '#53fc18',
         services: /kick/i,
-        hosts: [/(^|\.)kick\.com$/, /^fa723fc1b171\.global-contribute\.live-video\.net$/],
+        hosts: [
+            /(^|\.)kick\.com$/,
+            /^fa723fc1b171\.global-contribute\.live-video\.net$/,
+        ],
     },
     {
         title: 'W.TV',
         color: '#ffffff',
         services: /\bw\.tv\b/i,
-        hosts: [/(^|\.)w\.tv$/, /^ab2262fdd9c5\.global-contribute\.live-video\.net$/],
+        hosts: [
+            /(^|\.)w\.tv$/,
+            /^ab2262fdd9c5\.global-contribute\.live-video\.net$/,
+        ],
     },
     {
         title: 'VK Video Live',
@@ -259,7 +274,10 @@ export const PLATFORM_RULES: PlatformRuleDto[] = [
         title: 'TikTok',
         color: '#25f4ee',
         services: /tiktok/i,
-        hosts: [/(^|\.)tiktok\.com$/, /(^|\.)tiktokcdn(-[a-z]+)?\.com$/],
+        hosts: [
+            /(^|\.)tiktok\.com$/,
+            /(^|\.)tiktokcdn(-[a-z]+)?\.com$/,
+        ],
     },
     {
         title: 'Instagram',
@@ -376,8 +394,8 @@ export const PLATFORM_SOURCE_LABELS: Record<PlatformSourceEnum, string> = {
 };
 
 export const FALLBACK_TITLE_KEYS: Record<OutputOriginEnum, ParseKeys> = {
-    [OutputOriginEnum.Main]: 'stats.mainFallbackTitle',
-    [OutputOriginEnum.Plugin]: 'stats.unknownPlatform',
+    [Main]: 'stats.mainFallbackTitle',
+    [Plugin]: 'stats.unknownPlatform',
 };
 
 export const OFF_OUTPUT_VIEW: OutputViewDto = {
@@ -397,7 +415,11 @@ export const OFF_OUTPUT_VIEW: OutputViewDto = {
 
 export const FIRST_SETTINGS_VERSION = 1;
 
-export const DISCARDED_SETTINGS: MigratedSettingsDto = {settings: DEFAULT_SETTINGS, isDiscarded: true, isChanged: true};
+export const DISCARDED_SETTINGS: MigratedSettingsDto = {
+    settings: DEFAULT_SETTINGS,
+    isDiscarded: true,
+    isChanged: true,
+};
 
 export const SETTINGS_MIGRATIONS: SettingsMigrationDto[] = [
     {
@@ -408,7 +430,10 @@ export const SETTINGS_MIGRATIONS: SettingsMigrationDto[] = [
             updateRemindAt: _updateRemindAt,
             lastSeenVersion: _lastSeenVersion,
             ...settings
-        }) => ({...settings, isAutoUpdateEnabled: isAutoUpdateCheckEnabled !== false}),
+        }) => ({
+            ...settings,
+            isAutoUpdateEnabled: isAutoUpdateCheckEnabled !== false,
+        }),
     },
 ];
 
@@ -418,7 +443,7 @@ export const COMPATIBILITY_PATTERN = /<!--\s*compatibility:\s*([\s\S]*?)\s*-->/;
 export const CHROMIUM_PATTERN = /Chrome\/(\d+)\./;
 export const OBS_USER_AGENT_PATTERN = /\bOBS\/\d/;
 
-export const RUNNING_UPDATE_STAGES = [
+export const RUNNING_UPDATE_STAGES: UpdateStageEnum[] = [
     Preparing,
     Downloading,
     Verifying,
@@ -435,7 +460,7 @@ export const HEX_COLOR_PATTERN = /^#[\da-f]{6}$/i;
 export const WHITE_COLOR = '#ffffff';
 export const BLACK_COLOR = '#000000';
 export const RGB_CHANNEL_MAX = 255;
-export const LUMINANCE_CHANNEL_WEIGHTS = [0.2126, 0.7152, 0.0722];
+export const LUMINANCE_CHANNEL_WEIGHTS: number[] = [0.2126, 0.7152, 0.0722];
 export const LUMINANCE_LINEAR_LIMIT = 0.03928;
 export const LUMINANCE_LINEAR_DIVISOR = 12.92;
 export const LUMINANCE_GAMMA_OFFSET = 0.055;

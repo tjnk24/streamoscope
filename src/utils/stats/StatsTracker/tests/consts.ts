@@ -1,8 +1,15 @@
 import {BridgeDataDto, BridgeOutputStatsDto} from '__types/bridge';
-import {RequestResultPairDto} from '__types/obs/requests';
+import {
+    ObsRequestDto,
+    ObsRequestResultDto,
+    ObsRequestStatusDto,
+    RequestResultPairDto,
+} from '__types/obs/requests';
 import {ObsOutputStatusDto, ObsStatsDto} from '__types/obs/responses';
 import {LagViewDto} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
+
+const {Main, Plugin} = OutputOriginEnum;
 
 export const LAG: LagViewDto = {
     skipped: 0,
@@ -13,7 +20,7 @@ export const LAG: LagViewDto = {
 
 export const MAIN_TARGET: StreamTargetDto = {
     key: 'main',
-    origin: OutputOriginEnum.Main,
+    origin: Main,
     outputName: null,
     outputId: null,
     keyId: null,
@@ -41,14 +48,14 @@ export const STATS: ObsStatsDto = {
     outputTotalFrames: 0,
 };
 
-export const STATS_REQUEST = {requestType: 'GetStats'};
+export const STATS_REQUEST: ObsRequestDto = {requestType: 'GetStats'};
 
-const SUCCESS_STATUS = {
+const SUCCESS_STATUS: ObsRequestStatusDto = {
     result: true,
     code: 100,
 };
 
-export const STATS_RESULT = {
+export const STATS_RESULT: ObsRequestResultDto<ObsStatsDto> = {
     requestType: 'GetStats',
     requestStatus: SUCCESS_STATUS,
     responseData: STATS,
@@ -65,7 +72,7 @@ const STREAM_STATUS: ObsOutputStatusDto = {
     outputTotalFrames: 0,
 };
 
-const STREAM_STATUS_REQUEST = {requestType: 'GetStreamStatus'};
+const STREAM_STATUS_REQUEST: ObsRequestDto = {requestType: 'GetStreamStatus'};
 
 export const LIVE_PAIR: RequestResultPairDto = {
     request: STREAM_STATUS_REQUEST,
@@ -128,7 +135,7 @@ export const VIDEO_SETTINGS_PAIR: RequestResultPairDto = {
 export const MEASURED_TARGET: StreamTargetDto = {
     ...MAIN_TARGET,
     key: 'plugin:b7c20e11',
-    origin: OutputOriginEnum.Plugin,
+    origin: Plugin,
     outputName: 'multi-output',
     outputId: 'b7c20e11',
 };
@@ -179,14 +186,16 @@ const SECOND_BRIDGE_DATA: BridgeDataDto = {
     ],
 };
 
-const BRIDGE_REQUEST = {requestType: 'GetProfileParameter'};
+const BRIDGE_REQUEST: ObsRequestDto = {requestType: 'GetProfileParameter'};
 
 export const FIRST_BRIDGE_PAIR: RequestResultPairDto = {
     request: BRIDGE_REQUEST,
     result: {
         requestType: 'GetProfileParameter',
         requestStatus: SUCCESS_STATUS,
-        responseData: {parameterValue: JSON.stringify(FIRST_BRIDGE_DATA)},
+        responseData: {
+            parameterValue: JSON.stringify(FIRST_BRIDGE_DATA),
+        },
     },
 };
 
@@ -195,7 +204,9 @@ export const SECOND_BRIDGE_PAIR: RequestResultPairDto = {
     result: {
         requestType: 'GetProfileParameter',
         requestStatus: SUCCESS_STATUS,
-        responseData: {parameterValue: JSON.stringify(SECOND_BRIDGE_DATA)},
+        responseData: {
+            parameterValue: JSON.stringify(SECOND_BRIDGE_DATA),
+        },
     },
 };
 

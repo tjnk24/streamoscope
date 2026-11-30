@@ -29,7 +29,6 @@ import {mixColors} from './colors/mixColors';
 
 export const buildTheme = (obsTheme: Nullable<ObsThemeDto>): ThemeConfig => {
     const isDark = obsTheme?.isDark ?? true;
-
     const colorAlgorithm = isDark ? theme.darkAlgorithm : theme.defaultAlgorithm;
 
     const {
@@ -53,9 +52,15 @@ export const buildTheme = (obsTheme: Nullable<ObsThemeDto>): ThemeConfig => {
     const shadowOpacity = isDark ? DARK_SHADOW_OPACITY : LIGHT_SHADOW_OPACITY;
     const fontRatio = (obsTheme?.fontScale ?? OBS_DEFAULT_FONT_SCALE) / OBS_DEFAULT_FONT_SCALE;
     const darkerBackground = getRelativeLuminance(layout) <= getRelativeLuminance(base) ? layout : base;
-    const spotlight = colorAlgorithm({...theme.defaultSeed, colorBgBase: darkerBackground}).colorBgSpotlight;
 
-    const fieldColors = {
+    const spotlightSeed: Parameters<typeof theme.darkAlgorithm>[0] = {
+        ...theme.defaultSeed,
+        colorBgBase: darkerBackground,
+    };
+
+    const spotlight = colorAlgorithm(spotlightSeed).colorBgSpotlight;
+
+    const fieldColors: NonNullable<ThemeConfig['components']>['Input'] = {
         colorBgContainer: input,
         colorBorder: inputBorder,
         hoverBg: fieldHover,

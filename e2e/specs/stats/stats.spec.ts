@@ -8,9 +8,7 @@ test('a streamer opens the dock with mocks and goes live', async ({page, mainLay
         await mainLayout.open();
 
         await expect(mainLayout.connectedStatus).toBeVisible();
-
         await expect(mainLayout.mockBanner).toBeVisible();
-
         await expect(mainLayout.updatedToast).toBeVisible();
 
         await mainLayout.closeUpdatedToast();
@@ -26,9 +24,7 @@ test('a streamer opens the dock with mocks and goes live', async ({page, mainLay
         }
 
         await expect(statsPage.sameKeyWarning).toBeVisible();
-
         await expect(statsPage.generalCard).toBeVisible();
-
         await expect(page).toHaveScreenshot('before-streams.png', {fullPage: true});
     });
 
@@ -42,9 +38,7 @@ test('a streamer opens the dock with mocks and goes live', async ({page, mainLay
         }
 
         await expect(statsPage.outputCard('Copy of main')).toContainText('Offline');
-
         await expect(page).toHaveScreenshot('live.png', {fullPage: true});
-
         await expect(page.locator('body')).toMatchAriaSnapshot({name: 'live.aria.yml'});
     });
 });

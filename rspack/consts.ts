@@ -15,7 +15,7 @@ export const CONTENT_HASH = IS_DEVELOPMENT ? '' : '.[contenthash:8]';
 
 export const LICENSE_COMMENT_PATTERN = /^!|@license|@preserve/;
 
-export const RESOLVE_EXTENSIONS = ['.js', '.ts', '.tsx', '.json'];
+export const RESOLVE_EXTENSIONS: string[] = ['.js', '.ts', '.tsx', '.json'];
 
 export const DEFAULT_PORT = 3062;
 

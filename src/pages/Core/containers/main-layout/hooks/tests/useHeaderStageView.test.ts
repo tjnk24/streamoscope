@@ -23,7 +23,7 @@ describe('useHeaderStageView', () => {
     });
 
     it('shows nothing while OBS is not connected', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             connection: {
                 ...STATE.connection,
@@ -37,7 +37,7 @@ describe('useHeaderStageView', () => {
     });
 
     it('puts the scene collection switch first', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             connection: {
                 ...STATE.connection,
@@ -59,7 +59,7 @@ describe('useHeaderStageView', () => {
     });
 
     it('waits for the first data before looking for the bridge', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -77,7 +77,7 @@ describe('useHeaderStageView', () => {
     });
 
     it('looks for the bridge until the missing checks run out', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             update: {
                 ...STATE.update,
@@ -92,7 +92,7 @@ describe('useHeaderStageView', () => {
     });
 
     it('stops looking once the notice is shown', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             update: {
                 ...STATE.update,

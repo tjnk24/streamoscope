@@ -17,6 +17,5 @@ export const copyProject = (version: string) => {
 
     const packagePath = path.join(PROJECT_COPY_DIRECTORY, 'package.json');
     const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8')) as Record<string, unknown>;
-
     fs.writeFileSync(packagePath, `${JSON.stringify({...packageJson, version}, null, 2)}\n`);
 };

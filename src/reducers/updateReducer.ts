@@ -34,6 +34,7 @@ const slice = createSlice({
         },
         setBridge: (state, {payload}: PayloadAction<Nullable<BridgeUpdateStateDto>>) => {
             state.bridge = payload;
+
             state.bridgeMissingChecks = payload ? 0 : state.bridgeMissingChecks + 1;
         },
         resetBridge: state => {

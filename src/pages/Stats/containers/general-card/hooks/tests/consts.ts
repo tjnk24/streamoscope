@@ -48,7 +48,10 @@ export const HARDWARE: HardwareDto = {
 
 export const STATE = {
     stats: {
-        targets: [{key: 'main'}, {key: 'plugin:5be0c1d2'}],
+        targets: [
+            {key: 'main'},
+            {key: 'plugin:5be0c1d2'},
+        ],
         view: {
             outputs: {
                 'main': LIVE_VIEW,

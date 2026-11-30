@@ -4,7 +4,7 @@ import {
     it,
 } from 'vitest';
 
-import {ThemeModeEnum} from '__types/theme';
+import {ObsThemeDto, ThemeModeEnum} from '__types/theme';
 import {DARK_THEME_COLORS, LIGHT_THEME_COLORS} from '__utils/theme';
 
 import {applyThemeMode} from '../applyThemeMode';
@@ -23,7 +23,20 @@ describe('applyThemeMode', () => {
         [Dark, true, DARK_THEME_COLORS],
         [Light, false, LIGHT_THEME_COLORS],
     ])('puts its own %s colors over the OBS theme and keeps the OBS font size', (themeMode, isDark, colors) => {
-        expect(applyThemeMode({...ACRI_THEME, fontScale: 12}, themeMode)).toEqual({isDark, colors, fontScale: 12});
-        expect(applyThemeMode(null, themeMode)).toEqual({isDark, colors, fontScale: null});
+        const themeWithObsFont: ObsThemeDto = {
+            isDark,
+            colors,
+            fontScale: 12,
+        };
+
+        expect(applyThemeMode({...ACRI_THEME, fontScale: 12}, themeMode)).toEqual(themeWithObsFont);
+
+        const themeWithoutFont: ObsThemeDto = {
+            isDark,
+            colors,
+            fontScale: null,
+        };
+
+        expect(applyThemeMode(null, themeMode)).toEqual(themeWithoutFont);
     });
 });

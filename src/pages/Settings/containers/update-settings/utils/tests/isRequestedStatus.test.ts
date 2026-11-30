@@ -4,6 +4,8 @@ import {
     it,
 } from 'vitest';
 
+import {UpdateStatusDto} from '__types/update/bridgeUpdate';
+
 import {isRequestedStatus} from '../isRequestedStatus';
 
 import {
@@ -18,11 +20,21 @@ describe('isRequestedStatus', () => {
     });
 
     it('accepts a status written a moment before the request because of second rounding', () => {
-        expect(isRequestedStatus({...FRESH_DONE_STATUS, updated: (REQUESTED_AT - 1_000) / 1000}, REQUEST)).toBe(true);
+        const momentEarlierStatus: UpdateStatusDto = {
+            ...FRESH_DONE_STATUS,
+            updated: (REQUESTED_AT - 1_000) / 1000,
+        };
+
+        expect(isRequestedStatus(momentEarlierStatus, REQUEST)).toBe(true);
     });
 
     it('rejects a status left from an earlier update of the same version', () => {
-        expect(isRequestedStatus({...FRESH_DONE_STATUS, updated: (REQUESTED_AT - 3_600_000) / 1000}, REQUEST)).toBe(false);
+        const earlierUpdateStatus: UpdateStatusDto = {
+            ...FRESH_DONE_STATUS,
+            updated: (REQUESTED_AT - 3_600_000) / 1000,
+        };
+
+        expect(isRequestedStatus(earlierUpdateStatus, REQUEST)).toBe(false);
     });
 
     it('rejects a status of another version', () => {

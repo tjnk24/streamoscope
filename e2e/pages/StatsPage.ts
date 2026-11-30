@@ -25,19 +25,22 @@ export class StatsPage {
 
     constructor(page: Page) {
         this.page = page;
-
         this.outputCards = page.getByTestId('output-card');
 
-        this.mainCard = this.outputCards.filter({has: page.getByText('Main', {exact: true})});
+        const mainCardFilter: Parameters<Locator['filter']>[0] = {
+            has: page.getByText('Main', {exact: true}),
+        };
 
+        this.mainCard = this.outputCards.filter(mainCardFilter);
         this.sharedServerCard = this.outputCards.filter({has: page.getByRole('combobox')});
-
         this.generalCard = page.getByTestId('general-card');
 
-        this.sameKeyWarning = page.getByRole('alert').filter({hasText: 'already taken by the main OBS stream'});
+        const sameKeyFilter: Parameters<Locator['filter']>[0] = {
+            hasText: 'already taken by the main OBS stream',
+        };
 
+        this.sameKeyWarning = page.getByRole('alert').filter(sameKeyFilter);
         this.hiddenCardToast = page.getByRole('alert').filter({hasText: 'Card hidden'});
-
         this.toastRestoreButton = this.hiddenCardToast.getByRole('button', {name: 'Bring back'});
     }
 
@@ -49,13 +52,11 @@ export class StatsPage {
 
     choosePlatform = async (platform: string) => {
         await this.sharedServerCard.getByRole('combobox').click();
-
         await this.page.getByTitle(platform, {exact: true}).click();
     };
 
     dragCard = async (card: Locator, target: Locator) => {
         const handleBox = await card.getByRole('img', {name: 'holder'}).boundingBox();
-
         const targetBox = await target.boundingBox();
 
         if (!handleBox || !targetBox) {
@@ -63,19 +64,12 @@ export class StatsPage {
         }
 
         const handleX = handleBox.x + (handleBox.width / 2);
-
         const handleY = handleBox.y + (handleBox.height / 2);
-
         await this.page.mouse.move(handleX, handleY);
-
         await this.page.mouse.down();
-
         await this.page.mouse.move(handleX + CARD_DRAG_START_SHIFT, handleY, {steps: CARD_DRAG_STEPS});
-
         await this.page.mouse.move(targetBox.x + (targetBox.width / 2), targetBox.y + (targetBox.height / 2), {steps: CARD_DRAG_STEPS});
-
         await this.page.mouse.up();
-
         await this.page.clock.runFor(ANIMATION_WAIT_MS);
     };
 }

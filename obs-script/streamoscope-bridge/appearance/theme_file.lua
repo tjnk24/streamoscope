@@ -37,7 +37,11 @@ local function parse_rgb(value)
         return nil
     end
 
-    local channels = {tonumber(red), tonumber(green), tonumber(blue)}
+    local channels = {
+        tonumber(red),
+        tonumber(green),
+        tonumber(blue),
+    }
 
     for channel_index, channel in ipairs(channels) do
         if channel == nil then

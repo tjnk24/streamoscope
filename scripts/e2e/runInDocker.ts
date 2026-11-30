@@ -13,7 +13,7 @@ const {version} = createRequire(import.meta.url)(PLAYWRIGHT_PACKAGE) as {version
 
 const image = `${PLAYWRIGHT_IMAGE}:v${version}-${PLAYWRIGHT_IMAGE_SYSTEM}`;
 
-const dockerArguments = [
+const dockerArguments: string[] = [
     'run',
     '--rm',
     '--init',

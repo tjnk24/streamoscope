@@ -11,7 +11,8 @@ export const printStatus = async () => {
     console.log(`Processes: ${findStandProcesses().map(({name}) => name).join(', ') || 'none'}`);
 
     INSTALL_STATE_FILES.forEach(filePath => {
-        console.log(`${path.basename(filePath)}: ${fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8').trim() : '-'}`);
+        const fileState = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8').trim() : '-';
+        console.log(`${path.basename(filePath)}: ${fileState}`);
     });
 
     try {

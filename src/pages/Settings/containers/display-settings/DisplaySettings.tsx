@@ -28,7 +28,10 @@ const DisplaySettings = () => {
 
     const themeModeSelectId = useId();
 
-    const themeModeOptions = Object.values(ThemeModeEnum).map(mode => ({value: mode, label: t(THEME_MODE_TEXTS[mode])}));
+    const themeModeOptions = Object.values(ThemeModeEnum).map(mode => ({
+        value: mode,
+        label: t(THEME_MODE_TEXTS[mode]),
+    }));
 
     return (
         <Flex

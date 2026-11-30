@@ -16,7 +16,10 @@ function Save-ObsChanges {
         $backupPath = Join-Path $backupDirectory ('{0:D2}_{1}' -f $fileIndex, [System.IO.Path]::GetFileName($change.Path))
 
         Copy-Item -LiteralPath $change.Path -Destination $backupPath -Force
-        $backups += [pscustomobject]@{Original = $change.Path; Backup = $backupPath}
+        $backups += [pscustomobject]@{
+            Original = $change.Path
+            Backup = $backupPath
+        }
     }
 
     $backups | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $backupDirectory 'backup.json') -Encoding UTF8

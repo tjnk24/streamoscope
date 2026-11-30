@@ -42,6 +42,7 @@ const CardHeading = ({
 
     const hasPlatformChoices = platformChoices.length > 0;
     const platformOptions = platformChoices.map(choice => ({value: choice, label: choice}));
+
     const platformHint = selectedPlatform || isPlatformListOpen ? null : t('stats.sharedServersHint');
 
     const keepFromDragging = (event: PointerEvent) => event.stopPropagation();
@@ -51,10 +52,15 @@ const CardHeading = ({
         onPlatformChange(platform);
     };
 
+    const headingModifiers: Parameters<typeof cn>[number] = {
+        [style.draggable]: hasDragHandle,
+        [style.dragging]: isDragging,
+    };
+
     return (
         <Flex
             ref={setActivatorNodeRef}
-            className={cn(style.heading, {[style.draggable]: hasDragHandle, [style.dragging]: isDragging})}
+            className={cn(style.heading, headingModifiers)}
             align="center"
             gap={6}
             {...listeners}
@@ -79,7 +85,10 @@ const CardHeading = ({
                             placeholder={t('stats.choosePlatform')}
                             options={platformOptions}
                             popupMatchSelectWidth={false}
-                            classNames={{root: style.select, placeholder: style.selectPlaceholder}}
+                            classNames={{
+                                root: style.select,
+                                placeholder: style.selectPlaceholder,
+                            }}
                             onChange={handlePlatformChange}
                             onOpenChange={setIsPlatformListOpen}
                         />

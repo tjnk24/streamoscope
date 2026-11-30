@@ -34,7 +34,10 @@ function named_outputs.read()
     local outputs = {}
 
     for _index, name in ipairs(consts.FALLBACK_OUTPUT_NAMES) do
-        outputs[#outputs + 1] = {name = name, server = read_server(name)}
+        outputs[#outputs + 1] = {
+            name = name,
+            server = read_server(name),
+        }
     end
 
     return outputs

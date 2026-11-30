@@ -208,7 +208,11 @@ local function refresh(self)
 end
 
 function MultiRtmpTargets.new(journal)
-    local self = setmetatable({found = {}, is_unreadable = false, journal = journal}, MultiRtmpTargets)
+    local self = setmetatable({
+        found = {},
+        is_unreadable = false,
+        journal = journal,
+    }, MultiRtmpTargets)
 
     define_types()
 

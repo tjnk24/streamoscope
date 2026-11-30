@@ -6,7 +6,6 @@ import {HIDDEN_CARD_TITLE} from './consts';
 
 test.beforeEach(async ({mainLayout}) => {
     await mainLayout.open();
-
     await mainLayout.closeUpdatedToast();
 });
 
@@ -31,17 +30,12 @@ test('a closed card comes back from the toast', async ({page, statsPage}) => {
 test('a closed card stays hidden and comes back from the settings', async ({page, mainLayout, statsPage, settingsPage}) => {
     await test.step('the card is closed and the settings list it', async () => {
         await statsPage.hideCard(statsPage.outputCard(HIDDEN_CARD_TITLE));
-
         await page.clock.runFor(HIDDEN_CARD_TOAST_WAIT_MS);
-
         await advanceClockUntil(page, timeout => expect(statsPage.hiddenCardToast).toBeHidden({timeout}));
-
         await mainLayout.settingsButton.click();
 
         await expect(settingsPage.hiddenCardsTitle).toBeVisible();
-
         await expect(settingsPage.restoreCardButtons).toHaveCount(1);
-
         await expect(page.getByText(HIDDEN_CARD_TITLE, {exact: true})).toBeVisible();
     });
 
@@ -53,7 +47,6 @@ test('a closed card stays hidden and comes back from the settings', async ({page
 
     await test.step('Bring back in the settings returns the card and empties the list', async () => {
         await mainLayout.settingsButton.click();
-
         await settingsPage.restoreCardButtons.click();
 
         await expect(settingsPage.hiddenCardsTitle).toBeHidden();

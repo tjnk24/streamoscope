@@ -4,6 +4,7 @@ import {
     it,
 } from 'vitest';
 
+import {PlatformDto} from '__types/targets';
 import {PLATFORM_RULES, SHARED_PLATFORM_RULE} from '__utils/consts';
 
 import {detectPlatform} from '../detectPlatform';
@@ -52,7 +53,13 @@ describe('detectPlatform', () => {
         ['rtmp://stream.ok.ru/input/', 'OK'],
         ['rtmp://stream.vk.com/live', 'VK Видео'],
     ])('names the custom server %s', (server, title) => {
-        expect(detectPlatform(null, server, null)).toMatchObject({title, isKnown: true, choices: []});
+        const expectedPlatform: Partial<PlatformDto> = {
+            title,
+            isKnown: true,
+            choices: [],
+        };
+
+        expect(detectPlatform(null, server, null)).toMatchObject(expectedPlatform);
     });
 
     it.each([
@@ -101,7 +108,12 @@ describe('detectPlatform', () => {
         ['Бусти', 'Boosty'],
         ['Boosty Live', 'Boosty'],
     ])('guesses the platform of a shared server from the target name %s', (targetTitle, guess) => {
-        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject({choices: SHARED_PLATFORM_CHOICES, guess});
+        const expectedGuess: Partial<PlatformDto> = {
+            choices: SHARED_PLATFORM_CHOICES,
+            guess,
+        };
+
+        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject(expectedGuess);
     });
 
     it.each([
@@ -114,7 +126,12 @@ describe('detectPlatform', () => {
         'Book club',
         'Вкусный стрим',
     ])('does not guess from the target name %s', targetTitle => {
-        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject({choices: SHARED_PLATFORM_CHOICES, guess: null});
+        const expectedGuess: Partial<PlatformDto> = {
+            choices: SHARED_PLATFORM_CHOICES,
+            guess: null,
+        };
+
+        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject(expectedGuess);
     });
 
     it('does not let the target name change a server it recognizes', () => {
@@ -123,7 +140,6 @@ describe('detectPlatform', () => {
 
     it('offers only platforms it knows by name and colour', () => {
         const ruleTitles = PLATFORM_RULES.map(({title}) => title);
-
         const choiceTitles = SHARED_PLATFORM_RULE.choices.map(({title}) => title);
 
         expect(ruleTitles).toEqual(expect.arrayContaining(choiceTitles));

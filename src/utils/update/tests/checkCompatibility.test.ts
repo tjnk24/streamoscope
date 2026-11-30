@@ -4,7 +4,11 @@ import {
     it,
 } from 'vitest';
 
-import {CompatibilityProblemEnum, CompatibilityWarningEnum} from '__types/update/compatibility';
+import {
+    CompatibilityProblemEnum,
+    CompatibilityWarningEnum,
+    UpdateEnvironmentDto,
+} from '__types/update/compatibility';
 
 import {checkCompatibility} from '../checkCompatibility';
 
@@ -33,7 +37,7 @@ describe('checkCompatibility', () => {
     });
 
     it('skips checks it has no data for', () => {
-        const unknown = {
+        const unknown: UpdateEnvironmentDto = {
             ...ENVIRONMENT,
             obsVersion: null,
             rpcVersion: null,

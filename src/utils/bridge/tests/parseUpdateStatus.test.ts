@@ -14,7 +14,11 @@ describe('parseUpdateStatus', () => {
     });
 
     it('reads a failed status with an error code', () => {
-        const failed = {...UPDATE_STATUS, stage: 'failed', error: 'signature'};
+        const failed: Record<string, unknown> = {
+            ...UPDATE_STATUS,
+            stage: 'failed',
+            error: 'signature',
+        };
 
         expect(parseUpdateStatus(JSON.stringify(failed))).toEqual(failed);
     });

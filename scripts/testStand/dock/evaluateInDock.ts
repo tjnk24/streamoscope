@@ -1,9 +1,15 @@
+import type {DockCommandDto} from '../types/dock.ts';
+
 import {sendDockCommands} from './sendDockCommands.ts';
 
 export const evaluateInDock = async <Result>(expression: string) => {
-    const commands = [{
+    const commands: DockCommandDto[] = [{
         method: 'Runtime.evaluate',
-        params: {expression, awaitPromise: true, returnByValue: true},
+        params: {
+            expression,
+            awaitPromise: true,
+            returnByValue: true,
+        },
     }];
 
     const {result, exceptionDetails} = await sendDockCommands(commands);

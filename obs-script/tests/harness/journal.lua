@@ -59,12 +59,67 @@ fake_now = fake_now + 2
 timers[250]()
 record('aliveInTime', journal_has('alive'))
 
-stub_outputs[1] = {name = 'adv_stream', server = 'rtmp://secret.example.com/app', is_active = true, total_bytes = 0, dropped = 2, total_frames = 100, congestion = 0.25, is_reconnecting = false}
-stub_outputs[2] = {name = 'multi-output', server = 'rtmp://secret.example.com/app', is_active = true, total_bytes = 0, dropped = 0, total_frames = 0, congestion = 0, is_reconnecting = false}
-stub_outputs[3] = {name = 'multi-output', server = 'rtmp://secret.example.com/app', is_active = true, total_bytes = 0, dropped = 0, total_frames = 0, congestion = 0, is_reconnecting = true}
-stub_outputs[4] = {name = 'my output', server = 'rtmp://secret.example.com/app', is_active = true, total_bytes = 0, dropped = 0, total_frames = 0, congestion = 0, is_reconnecting = false}
-stub_outputs[5] = {name = 'stopped', server = 'rtmp://secret.example.com/app', is_active = false, total_bytes = 0, dropped = 0, total_frames = 0, congestion = 0, is_reconnecting = false}
-stub_outputs[6] = {name = 'multi-output', server = 'rtmp://secret.example.com/app', id = 'a3f91c07', is_active = true, total_bytes = 0, dropped = 0, total_frames = 0, congestion = 0, is_reconnecting = false}
+stub_outputs[1] = {
+    name = 'adv_stream',
+    server = 'rtmp://secret.example.com/app',
+    is_active = true,
+    total_bytes = 0,
+    dropped = 2,
+    total_frames = 100,
+    congestion = 0.25,
+    is_reconnecting = false,
+}
+stub_outputs[2] = {
+    name = 'multi-output',
+    server = 'rtmp://secret.example.com/app',
+    is_active = true,
+    total_bytes = 0,
+    dropped = 0,
+    total_frames = 0,
+    congestion = 0,
+    is_reconnecting = false,
+}
+stub_outputs[3] = {
+    name = 'multi-output',
+    server = 'rtmp://secret.example.com/app',
+    is_active = true,
+    total_bytes = 0,
+    dropped = 0,
+    total_frames = 0,
+    congestion = 0,
+    is_reconnecting = true,
+}
+stub_outputs[4] = {
+    name = 'my output',
+    server = 'rtmp://secret.example.com/app',
+    is_active = true,
+    total_bytes = 0,
+    dropped = 0,
+    total_frames = 0,
+    congestion = 0,
+    is_reconnecting = false,
+}
+stub_outputs[5] = {
+    name = 'stopped',
+    server = 'rtmp://secret.example.com/app',
+    is_active = false,
+    total_bytes = 0,
+    dropped = 0,
+    total_frames = 0,
+    congestion = 0,
+    is_reconnecting = false,
+}
+stub_outputs[6] = {
+    name = 'multi-output',
+    server = 'rtmp://secret.example.com/app',
+    id = 'a3f91c07',
+    is_active = true,
+    total_bytes = 0,
+    dropped = 0,
+    total_frames = 0,
+    congestion = 0,
+    is_reconnecting = false,
+}
 
 fake_now = fake_now + 10
 timers[250]()

@@ -58,7 +58,10 @@ Describe 'Fixtures' {
     It 'are valid JSON: <Name>' -TestCases @(
         Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'fixtures') -Recurse -File |
             Where-Object { $_.Name -match '\.json' } |
-            ForEach-Object { @{Name = $_.FullName.Substring($PSScriptRoot.Length + 1); Path = $_.FullName} }
+            ForEach-Object { @{
+                Name = $_.FullName.Substring($PSScriptRoot.Length + 1)
+                Path = $_.FullName
+            } }
     ) {
         param($Path)
 
@@ -155,7 +158,11 @@ Describe 'Remove-BridgeScript' {
 }
 
 Describe 'Add-BrowserDock' {
-    It 'creates the list when there is none' -TestCases @(@{Json = $null}, @{Json = ''}, @{Json = '[]'}) {
+    It 'creates the list when there is none' -TestCases @(
+        @{Json = $null},
+        @{Json = ''},
+        @{Json = '[]'}
+    ) {
         param($Json)
 
         $result = Add-BrowserDock -DocksJson $Json -Title 'StreamoScope' -Url 'file:///C:/dock/index.html' -Uuid 'abc'
@@ -240,10 +247,22 @@ Describe 'Hide-UserPath' {
     }
 
     It 'hides the user folder in <Text>' -TestCases @(
-        @{Text = 'OBS config: C:\Users\Ivan Petrov\AppData\Roaming\obs-studio'; Expected = 'OBS config: %APPDATA%\obs-studio'},
-        @{Text = 'Install from c:\users\ivan petrov\appdata\local\Programs\streamoscope'; Expected = 'Install from %LOCALAPPDATA%\Programs\streamoscope'},
-        @{Text = 'Written: C:\Users\Ivan Petrov\Documents\obs\basic.ini (bridge data)'; Expected = 'Written: %USERPROFILE%\Documents\obs\basic.ini (bridge data)'},
-        @{Text = 'Script: C:/Users/Ivan Petrov/AppData/Local/Programs/streamoscope/streamoscope-bridge.lua'; Expected = 'Script: %LOCALAPPDATA%/Programs/streamoscope/streamoscope-bridge.lua'}
+        @{
+            Text = 'OBS config: C:\Users\Ivan Petrov\AppData\Roaming\obs-studio'
+            Expected = 'OBS config: %APPDATA%\obs-studio'
+        },
+        @{
+            Text = 'Install from c:\users\ivan petrov\appdata\local\Programs\streamoscope'
+            Expected = 'Install from %LOCALAPPDATA%\Programs\streamoscope'
+        },
+        @{
+            Text = 'Written: C:\Users\Ivan Petrov\Documents\obs\basic.ini (bridge data)'
+            Expected = 'Written: %USERPROFILE%\Documents\obs\basic.ini (bridge data)'
+        },
+        @{
+            Text = 'Script: C:/Users/Ivan Petrov/AppData/Local/Programs/streamoscope/streamoscope-bridge.lua'
+            Expected = 'Script: %LOCALAPPDATA%/Programs/streamoscope/streamoscope-bridge.lua'
+        }
     ) {
         param($Text, $Expected)
 

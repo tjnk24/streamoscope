@@ -21,7 +21,6 @@ import {checkRolledBackDock} from './checkRolledBackDock.ts';
 
 export const checkRollback = async (brokenVersion: string, healthyVersion: string) => {
     const obsProcess = find(findStandProcesses(), {name: OBS_PROCESS_NAME});
-
     await waitFor('the health report of this launch of OBS', () => readStandFile(HEALTHY_PROCESS_PATH) === String(obsProcess?.id), CONNECTION_WAIT_MS);
     await sendBridgeCommand(`install:${brokenVersion}`);
     await waitFor('the broken version to be staged', () => getCurrentVersion() === brokenVersion, UPDATE_WAIT_MS);

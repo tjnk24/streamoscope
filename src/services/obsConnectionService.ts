@@ -228,7 +228,6 @@ class ObsConnectionService {
         this.simulator = null;
 
         const {socket} = this;
-
         this.socket = null;
 
         if (socket) {
@@ -378,7 +377,6 @@ class ObsConnectionService {
 
         if (this.simulator) {
             const requests = this.buildBatch();
-
             this.onBatchResults(requests, this.simulator.answer(requests));
             this.reloadThemeFile(now);
 
@@ -392,7 +390,11 @@ class ObsConnectionService {
         const id = String(++this.requestId);
         const requests = this.buildBatch();
 
-        this.inFlight = {id, since: now, requests};
+        this.inFlight = {
+            id,
+            since: now,
+            requests,
+        };
 
         const message: ObsMessageDto = {
             op: RequestBatch,
@@ -423,7 +425,6 @@ class ObsConnectionService {
 
         if (pairs.some(({request, result}) => isRequestOfType(GetProfileParameter)(request) && result?.requestStatus.result)) {
             const {sceneCollection} = connectionSelector(getStore());
-
             this.showHardware(getHardware(pairs, sceneCollection));
             this.updateObsTheme(getObsTheme(pairs, sceneCollection));
 
@@ -487,7 +488,6 @@ class ObsConnectionService {
         this.themeFileLoadedAt = now;
 
         const script = document.createElement('script');
-
         script.src = `${OBS_THEME_FILE_NAME}?${Date.now()}`;
 
         script.onload = () => {
@@ -578,7 +578,7 @@ class ObsConnectionService {
     };
 
     private buildBatch = (): ObsRequestDto[] => {
-        const requests = [
+        const requests: ObsRequestDto[] = [
             ...buildRequests(statsSelector(getStore()).targets, this.pollIndex++ % DISCOVERY_EVERY_POLLS === 0),
             ...this.pendingRequests,
             ...this.profileParameters.takeDue(performance.now()),

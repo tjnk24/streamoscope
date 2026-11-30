@@ -5,7 +5,12 @@ import {
 } from 'vitest';
 
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
-import {JournalLevelEnum} from '__types/journal';
+import {
+    JournalEntryDto,
+    JournalLevelEnum,
+    JournalOutputSnapshotDto,
+    JournalSnapshotDto,
+} from '__types/journal';
 import {HealthLevelEnum} from '__types/stats/views';
 import {ThemeModeEnum} from '__types/theme';
 import {UpdateStageEnum} from '__types/update/bridgeUpdate';
@@ -26,7 +31,11 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes a lost connection with its close code', () => {
-        const closed = {...SNAPSHOT, status: Closed, lastCloseCode: 1006};
+        const closed: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            status: Closed,
+            lastCloseCode: 1006,
+        };
 
         const entries = describeJournalChanges(SNAPSHOT, closed);
 
@@ -38,10 +47,13 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes when the bridge goes missing, but not when it comes back to missing state unchanged', () => {
-        const missing = {...SNAPSHOT, isBridgeMissing: true, bridgeVersion: null};
+        const missing: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            isBridgeMissing: true,
+            bridgeVersion: null,
+        };
 
         const missingLevels = describeJournalChanges(SNAPSHOT, missing).map(({level}) => level);
-
         const repeatedEntries = describeJournalChanges(missing, missing);
 
         expect(missingLevels).toEqual([Warn]);
@@ -49,7 +61,7 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes a failed update as an error', () => {
-        const failedUpdate = {
+        const failedUpdate: JournalSnapshotDto = {
             ...SNAPSHOT,
             updateStage: UpdateStageEnum.Failed,
             updateVersion: '2.0.0',
@@ -58,11 +70,20 @@ describe('describeJournalChanges', () => {
 
         const [entry] = describeJournalChanges(SNAPSHOT, failedUpdate);
 
-        expect(entry).toEqual({level: ErrorLevel, source: 'panel', message: 'update stage=failed version=2.0.0 error=signature'});
+        const expectedEntry: JournalEntryDto = {
+            level: ErrorLevel,
+            source: 'panel',
+            message: 'update stage=failed version=2.0.0 error=signature',
+        };
+
+        expect(entry).toEqual(expectedEntry);
     });
 
     it('writes a rollback as a warning', () => {
-        const rolledBack = {...SNAPSHOT, rolledBackVersion: '2.0.0'};
+        const rolledBack: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            rolledBackVersion: '2.0.0',
+        };
 
         const entries = describeJournalChanges(SNAPSHOT, rolledBack);
 
@@ -74,12 +95,14 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes the health of an output with the dropped frames', () => {
-        const unstable = {...OUTPUT, level: HealthLevelEnum.Warn, recentDropped: 40};
+        const unstable: JournalOutputSnapshotDto = {
+            ...OUTPUT,
+            level: HealthLevelEnum.Warn,
+            recentDropped: 40,
+        };
 
-        const withUnstable = {...SNAPSHOT, outputs: [unstable]};
-
+        const withUnstable: JournalSnapshotDto = {...SNAPSHOT, outputs: [unstable]};
         const worsenedEntries = describeJournalChanges(SNAPSHOT, withUnstable);
-
         const recoveredLevels = describeJournalChanges(withUnstable, SNAPSHOT).map(({level}) => level);
 
         expect(worsenedEntries).toEqual([{
@@ -92,18 +115,23 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes reconnecting and the end of a stream', () => {
-        const reconnecting = {
+        const reconnecting: JournalSnapshotDto = {
             ...SNAPSHOT,
             outputs: [{...OUTPUT, isReconnecting: true}],
         };
 
-        const stopped = {
+        const stopped: JournalSnapshotDto = {
             ...SNAPSHOT,
-            outputs: [{...OUTPUT, isActive: false, level: HealthLevelEnum.Off}],
+            outputs: [
+                {
+                    ...OUTPUT,
+                    isActive: false,
+                    level: HealthLevelEnum.Off,
+                },
+            ],
         };
 
         const [reconnectingEntry] = describeJournalChanges(SNAPSHOT, reconnecting);
-
         const [stoppedEntry] = describeJournalChanges(SNAPSHOT, stopped);
 
         expect(reconnectingEntry.message).toBe('reconnecting');
@@ -111,13 +139,12 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes the platform the user chose for a card and its reset', () => {
-        const chosen = {
+        const chosen: JournalSnapshotDto = {
             ...SNAPSHOT,
             outputs: [{...OUTPUT, chosenPlatform: 'Boosty'}],
         };
 
         const chosenEntries = describeJournalChanges(SNAPSHOT, chosen);
-
         const [resetEntry] = describeJournalChanges(chosen, SNAPSHOT);
 
         expect(chosenEntries).toEqual([{
@@ -130,7 +157,10 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes the settings the user changed', () => {
-        const withoutAutoUpdate = {...SNAPSHOT, isAutoUpdateEnabled: false};
+        const withoutAutoUpdate: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            isAutoUpdateEnabled: false,
+        };
 
         const entries = describeJournalChanges(SNAPSHOT, withoutAutoUpdate);
 
@@ -142,10 +172,12 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes the cards the user hid', () => {
-        const withHiddenCards = {...SNAPSHOT, hiddenCardKeys: 'main,plugin:5be0c1d2'};
+        const withHiddenCards: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            hiddenCardKeys: 'main,plugin:5be0c1d2',
+        };
 
         const hiddenEntries = describeJournalChanges(SNAPSHOT, withHiddenCards);
-
         const [restoredEntry] = describeJournalChanges(withHiddenCards, SNAPSHOT);
 
         expect(hiddenEntries).toEqual([{
@@ -158,7 +190,10 @@ describe('describeJournalChanges', () => {
     });
 
     it('writes the colors the user picked', () => {
-        const withLightColors = {...SNAPSHOT, themeMode: ThemeModeEnum.Light};
+        const withLightColors: JournalSnapshotDto = {
+            ...SNAPSHOT,
+            themeMode: ThemeModeEnum.Light,
+        };
 
         const entries = describeJournalChanges(SNAPSHOT, withLightColors);
 

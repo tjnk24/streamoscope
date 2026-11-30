@@ -13,6 +13,5 @@ export const setDockLoaderDelay = (delayMs: number) => {
 
     const delayedLine = `setTimeout(function () { ${DOCK_LOADER_VERSION_LINE} }, ${delayMs});`;
     const loader = delayMs > 0 ? source.replace(DOCK_LOADER_VERSION_LINE, delayedLine) : source;
-
     fs.writeFileSync(path.join(INSTALL_DIRECTORY, 'dock', 'index.html'), loader);
 };

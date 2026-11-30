@@ -69,7 +69,14 @@ await new Promise(resolve => {
 const send = (method, params = {}) => new Promise(resolve => {
     messageId += 1;
     pendingReplies.set(messageId, resolve);
-    socket.send(JSON.stringify({id: messageId, method, params}));
+
+    const message = {
+        id: messageId,
+        method,
+        params,
+    };
+
+    socket.send(JSON.stringify(message));
 });
 
 const waitForEvent = method => new Promise(resolve => {
@@ -81,7 +88,12 @@ const evaluate = async expression => (await send('Runtime.evaluate', {expression
 const advance = async milliseconds => {
     const expired = waitForEvent('Emulation.virtualTimeBudgetExpired');
 
-    await send('Emulation.setVirtualTimePolicy', {policy: 'advance', budget: milliseconds});
+    const timePolicy = {
+        policy: 'advance',
+        budget: milliseconds,
+    };
+
+    await send('Emulation.setVirtualTimePolicy', timePolicy);
     await expired;
 };
 
@@ -138,7 +150,14 @@ const readState = () => evaluate(`(() => {
 
 const toSeconds = text => text.split(':').reduce((total, part) => total * 60 + Number(part), 0);
 
-await send('Emulation.setDeviceMetricsOverride', {width, height: viewportHeight, deviceScaleFactor: 1, mobile: false});
+const deviceMetrics = {
+    width,
+    height: viewportHeight,
+    deviceScaleFactor: 1,
+    mobile: false,
+};
+
+await send('Emulation.setDeviceMetricsOverride', deviceMetrics);
 await send('Page.enable');
 await send('Runtime.enable');
 await send('Page.navigate', {url});

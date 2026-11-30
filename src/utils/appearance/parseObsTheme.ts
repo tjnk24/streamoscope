@@ -31,12 +31,15 @@ export const parseObsTheme = (theme: unknown): Nullable<ObsThemeDto> => {
 
     const {isDark, colors, fontScale} = theme as BridgeThemeDto;
 
-    const knownFontScale = isNumber(fontScale) && Number.isFinite(fontScale) ? clamp(fontScale, OBS_MIN_FONT_SCALE, OBS_MAX_FONT_SCALE) : null;
+    const knownFontScale = isNumber(fontScale) && Number.isFinite(fontScale)
+        ? clamp(fontScale, OBS_MIN_FONT_SCALE, OBS_MAX_FONT_SCALE)
+        : null;
 
-    const validColors = isPlainObject(colors) ? pickBy(colors, color => isString(color) && HEX_COLOR_PATTERN.test(color)) : {};
+    const validColors = isPlainObject(colors)
+        ? pickBy(colors, color => isString(color) && HEX_COLOR_PATTERN.test(color))
+        : {};
 
     const knownColors = Object.fromEntries(Object.entries(validColors).map(([name, color]) => [name, color.toLowerCase()]));
-
     const {window: layout, base, text} = knownColors;
 
     if (!layout || !base || !text) {

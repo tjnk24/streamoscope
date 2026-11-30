@@ -5,9 +5,15 @@ BeforeAll {
 
     $script:OriginalLocalAppData = $env:LOCALAPPDATA
     $script:WorkDirectory = Join-Path $TestDrive "$($script:UserDirectoryName)\rollback"
-    $script:BrokenMain = @{ $script:MainModuleRelativePath = $script:BrokenBridgeSource }
-    $script:BrokenLoader = @{ $script:LoaderFileName = "this is not lua`n" }
-    $script:GivingUpLoader = @{ $script:LoaderFileName = "error('gave up')`nreturn false`n" }
+    $script:BrokenMain = @{
+        $script:MainModuleRelativePath = $script:BrokenBridgeSource
+    }
+    $script:BrokenLoader = @{
+        $script:LoaderFileName = "this is not lua`n"
+    }
+    $script:GivingUpLoader = @{
+        $script:LoaderFileName = "error('gave up')`nreturn false`n"
+    }
 }
 
 AfterAll {
@@ -147,7 +153,9 @@ Describe 'Bridge loader rollback' {
     }
 
     It 'rolls back a module with a syntax error' {
-        $app = New-BridgeInstall -WorkDirectory $script:WorkDirectory -Trial (New-TrialText) -Breaks @{ 'streamoscope-bridge\publisher.lua' = "this is not lua`n" }
+        $app = New-BridgeInstall -WorkDirectory $script:WorkDirectory -Trial (New-TrialText) -Breaks @{
+            'streamoscope-bridge\publisher.lua' = "this is not lua`n"
+        }
 
         (Invoke-BridgeLaunch -InstallRoot $app).Version | Should -Be $script:PreviousVersion
         Get-CurrentVersion -InstallRoot $app | Should -Be $script:PreviousVersion
@@ -160,7 +168,9 @@ Describe 'Bridge loader rollback' {
 
         $brokenStart | Should -Not -Be $mainSource
 
-        $app = New-BridgeInstall -WorkDirectory $script:WorkDirectory -Trial (New-TrialText) -Breaks @{ $script:MainModuleRelativePath = $brokenStart }
+        $app = New-BridgeInstall -WorkDirectory $script:WorkDirectory -Trial (New-TrialText) -Breaks @{
+            $script:MainModuleRelativePath = $brokenStart
+        }
 
         $launch = Invoke-BridgeLaunch -InstallRoot $app
 

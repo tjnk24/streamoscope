@@ -5,7 +5,16 @@ export const getBuildLabel = () => {
         return '';
     }
 
-    const description = spawnSync('git', ['describe', '--tags', '--always', '--dirty', '--match', 'v*'], {encoding: 'utf8'});
+    const describeArguments: string[] = [
+        'describe',
+        '--tags',
+        '--always',
+        '--dirty',
+        '--match',
+        'v*',
+    ];
+
+    const description = spawnSync('git', describeArguments, {encoding: 'utf8'});
 
     return description.status === 0 ? description.stdout.trim() : 'unknown';
 };

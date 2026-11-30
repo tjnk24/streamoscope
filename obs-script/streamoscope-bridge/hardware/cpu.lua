@@ -94,7 +94,9 @@ function Cpu:sample()
         return nil
     end
 
-    return {usage = percent.round(value.doubleValue)}
+    return {
+        usage = percent.round(value.doubleValue),
+    }
 end
 
 return Cpu

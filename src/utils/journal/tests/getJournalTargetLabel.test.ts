@@ -4,11 +4,13 @@ import {
     it,
 } from 'vitest';
 
-import {OutputOriginEnum} from '__types/targets';
+import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 
 import {getJournalTargetLabel} from '../getJournalTargetLabel';
 
 import {TARGET} from './consts';
+
+const {Plugin} = OutputOriginEnum;
 
 describe('getJournalTargetLabel', () => {
     it('never shows the host of an unknown server', () => {
@@ -16,9 +18,9 @@ describe('getJournalTargetLabel', () => {
     });
 
     it('names a plugin output of an unknown server by the output', () => {
-        const pluginTarget = {
+        const pluginTarget: StreamTargetDto = {
             ...TARGET,
-            origin: OutputOriginEnum.Plugin,
+            origin: Plugin,
             outputName: 'multi-output',
         };
 
@@ -26,7 +28,7 @@ describe('getJournalTargetLabel', () => {
     });
 
     it('names a known platform', () => {
-        const twitchTarget = {
+        const twitchTarget: StreamTargetDto = {
             ...TARGET,
             platform: {
                 title: 'Twitch',
@@ -41,9 +43,9 @@ describe('getJournalTargetLabel', () => {
     });
 
     it('adds the fingerprint of the output so that outputs of the same name differ', () => {
-        const measuredTarget = {
+        const measuredTarget: StreamTargetDto = {
             ...TARGET,
-            origin: OutputOriginEnum.Plugin,
+            origin: Plugin,
             outputName: 'multi-output',
             outputId: 'a3f91c07',
         };

@@ -24,7 +24,9 @@ export const useConnectionAlertView = (): ConnectionAlertViewDto => {
 
     const remainingMs = reconnectAt === null ? RECONNECT_INTERVAL_MS : reconnectAt - Date.now();
 
-    const retry = remainingMs > 0 ? t('connection.retryIn', {seconds: Math.ceil(remainingMs / 1000)}) : t('connection.retrying');
+    const retry = remainingMs > 0
+        ? t('connection.retryIn', {seconds: Math.ceil(remainingMs / 1000)})
+        : t('connection.retrying');
 
     const closedKey = isWebSocketOff ? 'connection.webSocketOffTitle' : 'connection.closed';
 

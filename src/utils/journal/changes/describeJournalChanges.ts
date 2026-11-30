@@ -44,7 +44,9 @@ export const describeJournalChanges = (previous: JournalSnapshotDto, current: Jo
         const collectionEntry: JournalEntryDto = {
             level: Info,
             source: 'obs',
-            message: current.isSwitchingCollection ? 'scene collection switch started' : 'scene collection switch finished',
+            message: current.isSwitchingCollection
+                ? 'scene collection switch started'
+                : 'scene collection switch finished',
         };
 
         entries.push(collectionEntry);
@@ -182,5 +184,8 @@ export const describeJournalChanges = (previous: JournalSnapshotDto, current: Jo
         entries.push(autoUpdateEntry);
     }
 
-    return [...entries, ...describeOutputChanges(previous.outputs, current.outputs)];
+    return [
+        ...entries,
+        ...describeOutputChanges(previous.outputs, current.outputs),
+    ];
 };

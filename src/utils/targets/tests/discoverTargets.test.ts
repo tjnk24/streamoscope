@@ -7,6 +7,9 @@ import {
     vi,
 } from 'vitest';
 
+import {RequestResultPairDto} from '__types/obs/requests';
+import {NoteDto, StreamTargetDto} from '__types/targets';
+
 import {discoverTargets} from '../discoverTargets';
 
 import {
@@ -38,13 +41,25 @@ describe('discoverTargets', () => {
     });
 
     it('gives each output of the same name its own card, platform and key from the bridge', () => {
-        const targets = discoverTargets([SERVICE_PAIR, THREE_PLUGIN_OUTPUTS_PAIR, MEASURED_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            THREE_PLUGIN_OUTPUTS_PAIR,
+            MEASURED_BRIDGE_PAIR,
+        ];
+
+        const targets = discoverTargets(responsePairs);
 
         const plugins = targets
             ?.slice(1)
-            .map(({key, outputId, platform, notes}) => ({key, outputId, title: platform.title, notes}));
+            .map(({key, outputId, platform, notes}) => ({
+                key,
+                outputId,
+                title: platform.title,
+                notes,
+            }));
 
         expect(targets?.[0]).toMatchObject({key: 'main', outputId: null});
+
         expect(plugins).toEqual([
             {
                 key: 'plugin:a3f91c07',
@@ -68,31 +83,60 @@ describe('discoverTargets', () => {
     });
 
     it('keeps one card with the warning when the bridge passes no statistics', () => {
-        const targets = discoverTargets([SERVICE_PAIR, THREE_PLUGIN_OUTPUTS_PAIR, OLD_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            THREE_PLUGIN_OUTPUTS_PAIR,
+            OLD_BRIDGE_PAIR,
+        ];
 
-        const sameNameNote = {
+        const targets = discoverTargets(responsePairs);
+
+        const sameNameNote: NoteDto = {
             textKey: 'stats.sameOutputName',
             values: {name: 'multi-output', count: 3},
             type: 'warning',
         };
 
         expect(targets).toHaveLength(2);
-        expect(targets?.[1]).toMatchObject({key: 'plugin:multi-output', outputId: null});
+
+        const expectedTarget: Partial<StreamTargetDto> = {
+            key: 'plugin:multi-output',
+            outputId: null,
+        };
+
+        expect(targets?.[1]).toMatchObject(expectedTarget);
         expect(targets?.[1].notes).toEqual([sameNameNote]);
     });
 
     it('keeps one card with the warning when the bridge sees fewer outputs than OBS', () => {
-        const targets = discoverTargets([SERVICE_PAIR, THREE_PLUGIN_OUTPUTS_PAIR, SHORT_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            THREE_PLUGIN_OUTPUTS_PAIR,
+            SHORT_BRIDGE_PAIR,
+        ];
+
+        const targets = discoverTargets(responsePairs);
 
         expect(targets?.map(({key}) => key)).toEqual(['main', 'plugin:multi-output']);
     });
 
     it('gives the targets the bridge knows a card before they start', () => {
-        const targets = discoverTargets([SERVICE_PAIR, OFFLINE_OUTPUTS_PAIR, CONFIGURED_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            OFFLINE_OUTPUTS_PAIR,
+            CONFIGURED_BRIDGE_PAIR,
+        ];
+
+        const targets = discoverTargets(responsePairs);
 
         const plugins = targets
             ?.slice(1)
-            .map(({key, outputId, targetTitle, platform}) => ({key, outputId, targetTitle, title: platform.title}));
+            .map(({key, outputId, targetTitle, platform}) => ({
+                key,
+                outputId,
+                targetTitle,
+                title: platform.title,
+            }));
 
         expect(plugins).toEqual([
             {
@@ -111,16 +155,41 @@ describe('discoverTargets', () => {
     });
 
     it('fills the card of a target from its started output', () => {
-        const targets = discoverTargets([SERVICE_PAIR, PLUGIN_STREAM_PAIR, SHORT_CONFIGURED_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            PLUGIN_STREAM_PAIR,
+            SHORT_CONFIGURED_BRIDGE_PAIR,
+        ];
 
-        expect(targets?.map(({key}) => key)).toEqual(['main', 'plugin:a3f91c07', 'plugin:b7c20e11']);
+        const targets = discoverTargets(responsePairs);
+
+        const expectedKeys: string[] = [
+            'main',
+            'plugin:a3f91c07',
+            'plugin:b7c20e11',
+        ];
+
+        expect(targets?.map(({key}) => key)).toEqual(expectedKeys);
         expect(targets?.[2].targetTitle).toBe('Main channel');
     });
 
     it('adds outputs of other plugins after they start', () => {
-        const targets = discoverTargets([SERVICE_PAIR, STARTED_PLUGINS_PAIR, STARTED_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            STARTED_PLUGINS_PAIR,
+            STARTED_BRIDGE_PAIR,
+        ];
 
-        expect(targets?.map(({key}) => key)).toEqual(['main', 'plugin:e27b6a90', 'plugin:a3f91c07', 'plugin:b7c20e11']);
+        const targets = discoverTargets(responsePairs);
+
+        const expectedKeys: string[] = [
+            'main',
+            'plugin:e27b6a90',
+            'plugin:a3f91c07',
+            'plugin:b7c20e11',
+        ];
+
+        expect(targets?.map(({key}) => key)).toEqual(expectedKeys);
     });
 
     it.each([
@@ -128,7 +197,11 @@ describe('discoverTargets', () => {
         ['after the target starts', PLUGIN_STREAM_PAIR, MAIN_KEY_STARTED_BRIDGE_PAIR],
     ])('warns on the card of a target with the stream key of the main stream %s', (_case, outputsPair, bridgePair) => {
         const targets = discoverTargets([SERVICE_PAIR, outputsPair, bridgePair]);
-        const noteKeys = targets?.map(({key, notes}) => ({key, textKeys: notes.map(({textKey}) => textKey)}));
+
+        const noteKeys = targets?.map(({key, notes}) => ({
+            key,
+            textKeys: notes.map(({textKey}) => textKey),
+        }));
 
         expect(noteKeys).toEqual([
             {
@@ -147,13 +220,25 @@ describe('discoverTargets', () => {
     });
 
     it('does not warn without the key fingerprint of the main stream', () => {
-        const targets = discoverTargets([SERVICE_PAIR, OFFLINE_OUTPUTS_PAIR, WITHOUT_MAIN_KEY_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            OFFLINE_OUTPUTS_PAIR,
+            WITHOUT_MAIN_KEY_BRIDGE_PAIR,
+        ];
+
+        const targets = discoverTargets(responsePairs);
 
         expect(targets?.flatMap(({notes}) => notes)).toEqual([]);
     });
 
     it('keeps one card by name without the waiting targets when the bridge sees fewer outputs than OBS', () => {
-        const targets = discoverTargets([SERVICE_PAIR, THREE_PLUGIN_OUTPUTS_PAIR, SHORT_CONFIGURED_BRIDGE_PAIR]);
+        const responsePairs: RequestResultPairDto[] = [
+            SERVICE_PAIR,
+            THREE_PLUGIN_OUTPUTS_PAIR,
+            SHORT_CONFIGURED_BRIDGE_PAIR,
+        ];
+
+        const targets = discoverTargets(responsePairs);
 
         expect(targets?.map(({key}) => key)).toEqual(['main', 'plugin:multi-output']);
     });

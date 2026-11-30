@@ -31,7 +31,11 @@ function Expand-JsonValue {
                 }
 
                 $value = Read-JsonValue -Text $text -Position ($cursor + 1)
-                $members.Add([pscustomobject]@{Key = $key.Value; KeyStart = $key.Start; Value = $value})
+                $members.Add([pscustomobject]@{
+                    Key = $key.Value
+                    KeyStart = $key.Start
+                    Value = $value
+                })
             } else {
                 $value = Read-JsonValue -Text $text -Position $cursor
                 $items.Add($value)

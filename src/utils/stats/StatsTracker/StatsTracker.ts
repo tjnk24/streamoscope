@@ -59,13 +59,16 @@ export class StatsTracker {
         this.rendering.resetRecent();
         this.generalAdvice.reset();
 
-        return {outputs: {}, general: null, now: performance.now()};
+        return {
+            outputs: {},
+            general: null,
+            now: performance.now(),
+        };
     }
 
     ingest(targets: StreamTargetDto[], pairs: RequestResultPairDto[], now: number): StatsViewDto {
         const outputs: Record<string, OutputViewDto> = {};
         const statuses: Nullable<ObsOutputStatusDto>[] = [];
-
         const bridgeSamples = getBridgeOutputSamples(pairs);
 
         this.outputs.forEach((_output, key) => {
@@ -74,7 +77,6 @@ export class StatsTracker {
 
         targets.forEach(({key, outputName, outputId}) => {
             const output = this.outputs.get(key) ?? createOutputState();
-
             this.outputs.set(key, output);
 
             const sample = outputId === null
@@ -121,7 +123,10 @@ export class StatsTracker {
             return null;
         }
 
-        return {status: findResultData<ObsOutputStatusDto>(pairs, isStatusRequest), time: now};
+        return {
+            status: findResultData<ObsOutputStatusDto>(pairs, isStatusRequest),
+            time: now,
+        };
     }
 
     private ingestOutput(output: OutputStateDto, {status, time}: OutputSampleDto, now: number): OutputViewDto {
@@ -132,7 +137,6 @@ export class StatsTracker {
         }
 
         const {outputBytes, outputSkippedFrames, outputTotalFrames} = status;
-
         const {previous} = output;
 
         if (previous && time === previous.time) {
@@ -150,7 +154,6 @@ export class StatsTracker {
         output.previous = {time, bytes: outputBytes};
 
         const graph = kbps === null ? output.graph : [...output.graph, {time: now, kbps}];
-
         output.graph = graph.filter(({time}) => time >= now - (GRAPH_SPAN_SEC * 1000));
 
         const recent = output.recent.add(now, outputSkippedFrames, outputTotalFrames);
@@ -189,7 +192,6 @@ export class StatsTracker {
         }
 
         const {outputSkippedFrames, outputTotalFrames, renderSkippedFrames, renderTotalFrames} = stats;
-
         const encoding = this.encoding.add(now, outputSkippedFrames, outputTotalFrames);
         const rendering = this.rendering.add(now, renderSkippedFrames, renderTotalFrames);
 

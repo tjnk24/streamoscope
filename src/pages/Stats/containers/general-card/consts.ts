@@ -9,7 +9,14 @@ const {
     SystemMemory,
 } = GeneralStatKeyEnum;
 
-export const COMPUTER_STAT_KEYS = [Cpu, Gpu, GpuEncoder, GpuMemory, Memory, SystemMemory];
+export const COMPUTER_STAT_KEYS: GeneralStatKeyEnum[] = [
+    Cpu,
+    Gpu,
+    GpuEncoder,
+    GpuMemory,
+    Memory,
+    SystemMemory,
+];
 
 export const FPS_WARN_SHARE = 0.95;
 

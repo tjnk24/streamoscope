@@ -146,8 +146,13 @@ text_file.write(portable_user_themes .. '/Portable.ovt', table.concat({
     '}',
 }, '\n'))
 
-local user_config = {['Appearance/Theme'] = 'test.Base.Variant', ['Appearance/FontScale'] = '12'}
-local app_config = {['Locations/Configuration'] = string.gsub(root .. 'roaming/', '/', '\\')}
+local user_config = {
+    ['Appearance/Theme'] = 'test.Base.Variant',
+    ['Appearance/FontScale'] = '12',
+}
+local app_config = {
+    ['Locations/Configuration'] = string.gsub(root .. 'roaming/', '/', '\\'),
+}
 local global_config = {['Appearance/Theme'] = 'test.Old'}
 local profile_path = root .. 'config30/obs-studio/basic/profiles/Main'
 local freed_profile_paths = 0
@@ -269,7 +274,9 @@ record('publishedWindow', string.match(payload, '"window":"(#%x+)"'))
 record('publishedId', string.match(payload, '"id":"(test%.Base)"'))
 
 local portable_config = {['Appearance/Theme'] = 'test.Portable'}
-local portable_app_config = {['Locations/Configuration'] = '../../config'}
+local portable_app_config = {
+    ['Locations/Configuration'] = '../../config',
+}
 
 local portable_frontend = {
     obs_frontend_get_user_config = function() return portable_config end,

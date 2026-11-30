@@ -34,7 +34,7 @@ if (testServer && testPublicKey) {
 const buildLabel = getBuildLabel();
 const setupName = buildLabel ? `streamoscope-setup-${VERSION}-local` : `streamoscope-setup-${VERSION}`;
 
-const compilerArguments = [
+const compilerArguments: string[] = [
     '/Qp',
     `/DAppVersion=${VERSION}`,
     `/DSetupName=${setupName}`,

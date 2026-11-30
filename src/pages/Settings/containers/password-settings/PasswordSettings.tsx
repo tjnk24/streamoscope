@@ -44,7 +44,12 @@ const PasswordSettings = () => {
                 name="password"
                 label={t('settings.passwordLabel')}
                 extra={t('settings.passwordHint')}
-                rules={[{required: true, message: t('settings.passwordRequired')}]}
+                rules={[
+                    {
+                        required: true,
+                        message: t('settings.passwordRequired'),
+                    },
+                ]}
             >
                 <Input.Password autoComplete="new-password"/>
             </Form.Item>

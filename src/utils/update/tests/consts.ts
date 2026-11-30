@@ -20,7 +20,11 @@ export const ENVIRONMENT: UpdateEnvironmentDto = {
     currentVersion: '0.1.0',
     obsVersion: '33.0.1',
     rpcVersion: 1,
-    availableRequests: ['GetStats', 'GetVersion', 'GetStreamStatus'],
+    availableRequests: [
+        'GetStats',
+        'GetVersion',
+        'GetStreamStatus',
+    ],
     chromiumVersion: 127,
 };
 

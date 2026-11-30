@@ -22,7 +22,12 @@ export class ProfileParameterQueue {
             },
         };
 
-        this.waiting.set(key, [...(this.waiting.get(key) ?? []), request]);
+        const waitingRequests: ObsRequestDto[] = [
+            ...(this.waiting.get(key) ?? []),
+            request,
+        ];
+
+        this.waiting.set(key, waitingRequests);
     }
 
     takeDue(now: number) {
@@ -36,7 +41,6 @@ export class ProfileParameterQueue {
             }
 
             const [request, ...rest] = requests;
-
             due.push(request);
             this.sentAt.set(key, now);
 

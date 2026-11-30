@@ -1,4 +1,5 @@
 import {spawn} from 'node:child_process';
+import type {SpawnOptions} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -22,7 +23,13 @@ export const startStand = async () => {
     const running = findStandProcesses().map(({name}) => name);
 
     if (!running.includes(path.basename(MEDIAMTX_EXECUTABLE))) {
-        spawn(MEDIAMTX_EXECUTABLE, [MEDIAMTX_CONFIG_PATH], {cwd: MEDIAMTX_DIRECTORY, detached: true, stdio: 'ignore'}).unref();
+        const spawnOptions: SpawnOptions = {
+            cwd: MEDIAMTX_DIRECTORY,
+            detached: true,
+            stdio: 'ignore',
+        };
+
+        spawn(MEDIAMTX_EXECUTABLE, [MEDIAMTX_CONFIG_PATH], spawnOptions).unref();
     }
 
     if (!running.includes('node.exe') && fs.existsSync(path.join(SERVED_DIRECTORY, COMPATIBILITY_FILE_NAME))) {

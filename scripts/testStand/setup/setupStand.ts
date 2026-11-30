@@ -34,7 +34,6 @@ export const setupStand = async (isFakeMultiRtmp = false) => {
     fs.rmSync(OBS_CONFIG_DIRECTORY, {recursive: true, force: true});
     writeObsConfig(isPluginInstalled);
     await runObsOnce();
-
     await ensureTestKey();
 
     console.log(`Stand is ready: ${OBS_DIRECTORY}`);

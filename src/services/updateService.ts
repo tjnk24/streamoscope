@@ -9,7 +9,11 @@ import {updateSelector} from '__selectors/updateSelectors';
 import store, {getStore} from '__store';
 import {JournalLevelEnum} from '__types/journal';
 import {CompatibilityResultDto, UpdateEnvironmentDto} from '__types/update/compatibility';
-import {UpdateInstallBlockerEnum, UpdateInstallContextDto} from '__types/update/install';
+import {
+    UpdateInstallBlockerEnum,
+    UpdateInstallContextDto,
+    UpdateRequestDto,
+} from '__types/update/install';
 import {UpdateCheckStatusEnum} from '__types/update/UpdateCheckStatusEnum';
 import {
     HEALTH_REPORT_DELAY_MS,
@@ -73,7 +77,6 @@ class UpdateService {
         commonActions.update.setCheckStatus(Checking);
 
         const status = await this.fetchLatest();
-
         commonActions.update.setCheckStatus(status);
 
         if (status !== Failed) {
@@ -130,7 +133,12 @@ class UpdateService {
 
         obsConnectionService.setProfileParameter(UPDATE_COMMAND_PARAMETER, `install:${release.version}`);
 
-        commonActions.update.setRequest({version: release.version, requestedAt: Date.now()});
+        const installRequest: UpdateRequestDto = {
+            version: release.version,
+            requestedAt: Date.now(),
+        };
+
+        commonActions.update.setRequest(installRequest);
     };
 
     openReleasePage = (url: string) => {
@@ -178,16 +186,13 @@ class UpdateService {
 
     private sendAutoUpdate = () => {
         const {isAutoUpdateEnabled} = settingsSelector(getStore());
-
         const autoUpdateState = isAutoUpdateEnabled ? 'on' : 'off';
-
         obsConnectionService.setProfileParameter(UPDATE_COMMAND_PARAMETER, `auto:${autoUpdateState}`);
     };
 
     private fetchLatest = async (): Promise<UpdateCheckStatusEnum> => {
         try {
             const release = parseRelease(await releasesApi.getLatest());
-
             commonActions.update.setLatest(release);
 
             return release && (compareVersions(release.version, process.env.APP_VERSION) ?? 0) > 0

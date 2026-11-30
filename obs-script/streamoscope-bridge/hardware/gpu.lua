@@ -84,7 +84,10 @@ local function read_counter(self, counter)
         local item = items[position]
 
         if consts.PDH_VALID_DATA_STATUSES[item.value.status] then
-            values[#values + 1] = {name = wide_string.to_text(item.name), value = item.value.doubleValue}
+            values[#values + 1] = {
+                name = wide_string.to_text(item.name),
+                value = item.value.doubleValue,
+            }
         end
     end
 
@@ -99,7 +102,11 @@ local function read_adapter_loads(self)
 
         if adapter ~= nil then
             local key = adapter .. '|' .. engine
-            local load = engine_loads[key] or {adapter = adapter, engine_type = engine_type, value = 0}
+            local load = engine_loads[key] or {
+                adapter = adapter,
+                engine_type = engine_type,
+                value = 0,
+            }
 
             load.value = load.value + item.value
             engine_loads[key] = load
@@ -109,7 +116,12 @@ local function read_adapter_loads(self)
     local adapters = {}
 
     for _key, load in pairs(engine_loads) do
-        local adapter = adapters[load.adapter] or {usage = 0, encoder = 0, dedicated = 0, shared = 0}
+        local adapter = adapters[load.adapter] or {
+            usage = 0,
+            encoder = 0,
+            dedicated = 0,
+            shared = 0,
+        }
 
         adapter.usage = math.max(adapter.usage, load.value)
 

@@ -3,9 +3,11 @@ import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 import {OFF_OUTPUT_VIEW} from '__utils/consts';
 
+const {Main, Plugin} = OutputOriginEnum;
+
 export const MAIN_TARGET: StreamTargetDto = {
     key: 'main',
-    origin: OutputOriginEnum.Main,
+    origin: Main,
     outputName: null,
     outputId: null,
     keyId: null,
@@ -24,7 +26,7 @@ export const MAIN_TARGET: StreamTargetDto = {
 export const PLUGIN_TARGET: StreamTargetDto = {
     ...MAIN_TARGET,
     key: 'plugin:5be0c1d2',
-    origin: OutputOriginEnum.Plugin,
+    origin: Plugin,
     outputName: 'multi-output',
     outputId: '5be0c1d2',
     pluginName: 'multi-rtmp',

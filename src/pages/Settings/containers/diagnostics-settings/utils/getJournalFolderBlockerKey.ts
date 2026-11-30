@@ -19,5 +19,7 @@ export const getJournalFolderBlockerKey = (
         return isMockEnabled ? 'settings.journalFolderMock' : 'settings.journalFolderBrowser';
     }
 
-    return bridge !== null && bridge.bridgeVersion >= JOURNAL_MIN_BRIDGE_VERSION ? null : 'settings.journalFolderBridge';
+    return bridge !== null && bridge.bridgeVersion >= JOURNAL_MIN_BRIDGE_VERSION
+        ? null
+        : 'settings.journalFolderBridge';
 };

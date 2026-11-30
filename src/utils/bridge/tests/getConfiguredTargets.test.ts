@@ -4,6 +4,8 @@ import {
     it,
 } from 'vitest';
 
+import {BridgeDataDto} from '__types/bridge';
+
 import {getConfiguredTargets} from '../getConfiguredTargets';
 
 import {CONFIGURED_BRIDGE_DATA} from './consts';
@@ -14,7 +16,10 @@ describe('getConfiguredTargets', () => {
     });
 
     it('takes nothing without the bridge or from a bridge before 8', () => {
-        const oldBridgeData = {...CONFIGURED_BRIDGE_DATA, configuredTargets: undefined};
+        const oldBridgeData: BridgeDataDto = {
+            ...CONFIGURED_BRIDGE_DATA,
+            configuredTargets: undefined,
+        };
 
         expect(getConfiguredTargets(null)).toEqual([]);
         expect(getConfiguredTargets(oldBridgeData)).toEqual([]);
@@ -37,7 +42,12 @@ describe('getConfiguredTargets', () => {
             },
         ];
 
-        const bridgeData = JSON.parse(JSON.stringify({...CONFIGURED_BRIDGE_DATA, configuredTargets}));
+        const configuredBridgeData = {
+            ...CONFIGURED_BRIDGE_DATA,
+            configuredTargets,
+        };
+
+        const bridgeData = JSON.parse(JSON.stringify(configuredBridgeData));
 
         expect(getConfiguredTargets(bridgeData).map(({id}) => id)).toEqual(['b7c20e11']);
     });

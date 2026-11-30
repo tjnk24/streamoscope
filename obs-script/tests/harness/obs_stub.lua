@@ -44,7 +44,9 @@ obslua = {
         table.insert(timer_callbacks[interval], callback)
 
         timers[interval] = function()
-            local callbacks = {unpack(timer_callbacks[interval] or {})}
+            local callbacks = {
+                unpack(timer_callbacks[interval] or {}),
+            }
 
             for _index, known in ipairs(callbacks) do
                 known()

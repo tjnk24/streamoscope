@@ -4,9 +4,9 @@ import {
     it,
 } from 'vitest';
 
-import {UpdateStageEnum} from '__types/update/bridgeUpdate';
+import {UpdateStageEnum, UpdateStatusDto} from '__types/update/bridgeUpdate';
 import {CompatibilityProblemEnum} from '__types/update/compatibility';
-import {UpdateInstallBlockerEnum} from '__types/update/install';
+import {UpdateInstallBlockerEnum, UpdateInstallContextDto} from '__types/update/install';
 
 import {getInstallBlocker} from '../getInstallBlocker';
 
@@ -42,9 +42,12 @@ describe('getInstallBlocker', () => {
     });
 
     it('does not wait for an update status that stopped changing', () => {
-        const staleStatus = {...RUNNING_UPDATE_STATUS, updated: RUNNING_UPDATE_STATUS.updated - 600};
+        const staleStatus: UpdateStatusDto = {
+            ...RUNNING_UPDATE_STATUS,
+            updated: RUNNING_UPDATE_STATUS.updated - 600,
+        };
 
-        const context = {
+        const context: UpdateInstallContextDto = {
             ...INSTALL_CONTEXT,
             bridge: {
                 ...BRIDGE_UPDATE_STATE,
@@ -56,9 +59,13 @@ describe('getInstallBlocker', () => {
     });
 
     it('lets a failed update be tried again', () => {
-        const failedStatus = {...RUNNING_UPDATE_STATUS, stage: UpdateStageEnum.Failed, error: 'network'};
+        const failedStatus: UpdateStatusDto = {
+            ...RUNNING_UPDATE_STATUS,
+            stage: UpdateStageEnum.Failed,
+            error: 'network',
+        };
 
-        const context = {
+        const context: UpdateInstallContextDto = {
             ...INSTALL_CONTEXT,
             bridge: {
                 ...BRIDGE_UPDATE_STATE,

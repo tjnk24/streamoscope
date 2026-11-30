@@ -17,7 +17,6 @@ export const sendObsRequest = (requestType: string, requestData: Record<string, 
 ) => {
     const {server_password: password, server_port: port} = readWebSocketConfig();
     const socket = new WebSocket(`ws://127.0.0.1:${port}`, 'obswebsocket.json');
-
     socket.addEventListener('error', () => reject(new Error(`No answer from obs-websocket on port ${port}`)));
 
     socket.addEventListener('message', ({data}) => {
@@ -40,7 +39,11 @@ export const sendObsRequest = (requestType: string, requestData: Record<string, 
         if (opCode === OBS_IDENTIFIED_OP) {
             const requestMessage = {
                 op: OBS_REQUEST_OP,
-                d: {requestType, requestId: requestType, requestData},
+                d: {
+                    requestType,
+                    requestId: requestType,
+                    requestData,
+                },
             };
 
             socket.send(JSON.stringify(requestMessage));

@@ -1,6 +1,6 @@
 import {RequestStateDto} from '__types/api/request';
 
-export const DATA = ['0.7.0', '0.6.0'];
+export const DATA: string[] = ['0.7.0', '0.6.0'];
 
 export const PARAMS: Record<string, number> = {page: 2};
 

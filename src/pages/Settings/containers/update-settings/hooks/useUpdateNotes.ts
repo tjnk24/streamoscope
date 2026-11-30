@@ -1,3 +1,4 @@
+import {TOptions} from 'i18next';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
@@ -27,7 +28,7 @@ export const useUpdateNotes = (): UpdateNotesDto => {
     }
 
     if (blocker === Incompatible) {
-        const values = {
+        const values: TOptions = {
             obsVersion: latest?.compatibility?.minObsVersion,
             chromiumVersion: latest?.compatibility?.minChromiumVersion,
         };

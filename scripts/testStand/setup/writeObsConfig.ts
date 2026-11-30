@@ -22,7 +22,7 @@ export const writeObsConfig = (isPluginInstalled: boolean) => {
     const profileDirectory = path.join(OBS_CONFIG_DIRECTORY, 'basic', 'profiles', STAND_COLLECTION_NAME);
     const scenesDirectory = path.join(OBS_CONFIG_DIRECTORY, 'basic', 'scenes');
 
-    const globalIniLines = [
+    const globalIniLines: string[] = [
         '[General]',
         'FirstRun=true',
         `LastVersion=${OBS_VERSION_NUMBER}`,
@@ -32,7 +32,7 @@ export const writeObsConfig = (isPluginInstalled: boolean) => {
         '',
     ];
 
-    const userIniLines = [
+    const userIniLines: string[] = [
         '[General]',
         'FirstRun=true',
         `LastVersion=${OBS_VERSION_NUMBER}`,
@@ -46,7 +46,7 @@ export const writeObsConfig = (isPluginInstalled: boolean) => {
         '',
     ];
 
-    const profileIniLines = [
+    const profileIniLines: string[] = [
         '[General]',
         `Name=${STAND_COLLECTION_NAME}`,
         '',
@@ -88,12 +88,18 @@ export const writeObsConfig = (isPluginInstalled: boolean) => {
         current_program_scene: STAND_COLLECTION_NAME,
         name: STAND_COLLECTION_NAME,
         scene_order: [{name: STAND_COLLECTION_NAME}],
-        modules: {'scripts-tool': isPluginInstalled ? [] : [fakeMultiRtmpScript]},
+        modules: {
+            'scripts-tool': isPluginInstalled ? [] : [fakeMultiRtmpScript],
+        },
         sources: [{
             id: 'scene',
             versioned_id: 'scene',
             name: STAND_COLLECTION_NAME,
-            settings: {id_counter: 0, custom_size: false, items: []},
+            settings: {
+                id_counter: 0,
+                custom_size: false,
+                items: [],
+            },
         }],
     };
 

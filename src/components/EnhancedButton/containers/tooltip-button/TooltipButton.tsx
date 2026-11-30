@@ -12,7 +12,7 @@ const TooltipButton = ({buttonProps, tooltipProps, children, withSpinner}: Props
 
     const {className: buttonClassName, disabled, ...buttonPropsRest} = buttonProps;
 
-    const triggerStates = {
+    const triggerStates: Parameters<typeof cn>[number] = {
         [style.disabledTrigger]: disabled,
         [style.hidden]: buttonProps.hidden,
     };

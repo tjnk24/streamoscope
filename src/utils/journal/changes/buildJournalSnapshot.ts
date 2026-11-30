@@ -14,7 +14,6 @@ import {getJournalTargetLabel} from '../getJournalTargetLabel';
 
 export const buildJournalSnapshot = (state: BaseStore): JournalSnapshotDto => {
     const {status, lastCloseCode, obsVersion, isSwitchingCollection} = connectionSelector(state);
-
     const {targets, view} = statsSelector(state);
     const {bridge, bridgeMissingChecks, checkStatus} = updateSelector(state);
 

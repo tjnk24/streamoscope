@@ -28,7 +28,11 @@ export const useUpdateProgress = (): UpdateProgressDto => {
     const rolledBackVersion = bridge?.rolledBackVersion ?? null;
 
     if (request === null && rolledBackVersion !== null && (compareVersions(rolledBackVersion, currentVersion) ?? 0) > 0) {
-        return {...NO_UPDATE_PROGRESS, errorKey: 'update.errors.rolledBack', version: rolledBackVersion};
+        return {
+            ...NO_UPDATE_PROGRESS,
+            errorKey: 'update.errors.rolledBack',
+            version: rolledBackVersion,
+        };
     }
 
     const isStatusShown = status !== null
@@ -41,8 +45,15 @@ export const useUpdateProgress = (): UpdateProgressDto => {
         }
 
         return now - request.requestedAt > UPDATE_BRIDGE_RESPONSE_TIMEOUT_MS
-            ? {...NO_UPDATE_PROGRESS, errorKey: 'update.errors.noResponse'}
-            : {...NO_UPDATE_PROGRESS, statusKey: 'update.stages.preparing', isRunning: true};
+            ? {
+                ...NO_UPDATE_PROGRESS,
+                errorKey: 'update.errors.noResponse',
+            }
+            : {
+                ...NO_UPDATE_PROGRESS,
+                statusKey: 'update.stages.preparing',
+                isRunning: true,
+            };
     }
 
     const {
@@ -54,16 +65,29 @@ export const useUpdateProgress = (): UpdateProgressDto => {
     } = status;
 
     if (stage === Done) {
-        return {...NO_UPDATE_PROGRESS, statusKey: 'settings.updateStaged', isStaged: true, version};
+        return {
+            ...NO_UPDATE_PROGRESS,
+            statusKey: 'settings.updateStaged',
+            isStaged: true,
+            version,
+        };
     }
 
     if (stage === Failed) {
-        return {...NO_UPDATE_PROGRESS, errorKey: UPDATE_ERROR_TEXTS[error as UpdateErrorEnum] ?? 'update.errors.unexpected'};
+        return {
+            ...NO_UPDATE_PROGRESS,
+            errorKey: UPDATE_ERROR_TEXTS[error as UpdateErrorEnum] ?? 'update.errors.unexpected',
+        };
     }
 
     if ((now / 1000) - updated >= UPDATE_STATUS_STALE_SEC) {
         return NO_UPDATE_PROGRESS;
     }
 
-    return {...NO_UPDATE_PROGRESS, statusKey: UPDATE_STAGE_TEXTS[stage], isRunning: true, percent};
+    return {
+        ...NO_UPDATE_PROGRESS,
+        statusKey: UPDATE_STAGE_TEXTS[stage],
+        isRunning: true,
+        percent,
+    };
 };

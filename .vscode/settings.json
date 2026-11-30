@@ -6,6 +6,7 @@
     "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": false,
     "cSpell.words": [
         "bitrates",
+        "BOOSTY",
         "minisign",
         "rspack",
         "Streamo",

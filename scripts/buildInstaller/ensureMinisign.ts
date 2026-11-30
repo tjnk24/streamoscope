@@ -35,7 +35,15 @@ export const ensureMinisign = async () => {
     fs.writeFileSync(archivePath, archive);
 
     const windowsTar = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
-    const extraction = spawnSync(windowsTar, ['-xf', archivePath, '-C', MINISIGN_CACHE_DIRECTORY], {stdio: 'inherit'});
+
+    const tarArguments: string[] = [
+        '-xf',
+        archivePath,
+        '-C',
+        MINISIGN_CACHE_DIRECTORY,
+    ];
+
+    const extraction = spawnSync(windowsTar, tarArguments, {stdio: 'inherit'});
 
     if (extraction.status !== 0 || !fs.existsSync(MINISIGN_EXECUTABLE)) {
         throw new Error('Extracting minisign failed');

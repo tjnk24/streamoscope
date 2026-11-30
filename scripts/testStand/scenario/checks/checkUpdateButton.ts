@@ -26,6 +26,7 @@ export const checkUpdateButton = async (version: string) => {
 
         return (await getDockText()).includes('Updates');
     }, CONNECTION_WAIT_MS);
+
     await evaluateInDock(OPEN_UPDATES_GROUP_EXPRESSION);
     await waitFor('the button to check for updates', async () => (await getDockText()).includes('Check for updates'), CONNECTION_WAIT_MS);
     await clickDockButton('Check for updates');

@@ -43,7 +43,10 @@ function Add-BridgeScript {
 
     foreach ($existingScript in $scripts.Items) {
         if (Test-SamePath -First (Get-JsonMember -Node $existingScript -Key 'path').Value -Second $ScriptPath) {
-            return [pscustomobject]@{Text = $CollectionText; Changed = $false}
+            return [pscustomobject]@{
+                Text = $CollectionText
+                Changed = $false
+            }
         }
     }
 

@@ -15,11 +15,18 @@ export const sendDockCommands = async (commands: DockCommandDto[]) => {
 
     return new Promise<DockResponseResultDto>((resolve, reject) => {
         const socket = new WebSocket(target.webSocketDebuggerUrl);
-
         socket.addEventListener('error', () => reject(new Error('No answer from the dock debugger')));
 
         socket.addEventListener('open', () => {
-            commands.forEach(({method, params}, index) => socket.send(JSON.stringify({id: index + 1, method, params})));
+            commands.forEach(({method, params}, index) => {
+                const message = {
+                    id: index + 1,
+                    method,
+                    params,
+                };
+
+                socket.send(JSON.stringify(message));
+            });
         });
 
         socket.addEventListener('message', ({data}) => {

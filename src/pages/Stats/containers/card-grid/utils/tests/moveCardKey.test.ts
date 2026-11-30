@@ -26,11 +26,21 @@ describe('moveCardKey', () => {
         },
         {
             name: 'keeps the place of a card that is not shown now',
-            cardOrder: ['plugin:b', 'plugin:hidden', 'main', 'plugin:a'],
+            cardOrder: [
+                'plugin:b',
+                'plugin:hidden',
+                'main',
+                'plugin:a',
+            ],
             shownKeys: ['plugin:b', 'main', 'plugin:a'],
             movedKey: 'plugin:a',
             targetKey: 'plugin:b',
-            expected: ['plugin:a', 'plugin:b', 'plugin:hidden', 'main'],
+            expected: [
+                'plugin:a',
+                'plugin:b',
+                'plugin:hidden',
+                'main',
+            ],
         },
         {
             name: 'adds new cards to the saved order before moving',

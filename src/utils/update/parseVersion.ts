@@ -10,5 +10,9 @@ export const parseVersion = (version: string): Nullable<VersionDto> => {
         return null;
     }
 
-    return {major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3])};
+    return {
+        major: Number(match[1]),
+        minor: Number(match[2]),
+        patch: Number(match[3]),
+    };
 };

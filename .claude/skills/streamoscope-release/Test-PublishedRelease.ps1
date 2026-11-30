@@ -12,7 +12,12 @@ $repositoryName = 'tjnk24/streamoscope'
 $tag = "v$Version"
 $publicKey = Join-Path $repositoryRoot 'minisign.pub'
 $notesPath = Join-Path $repositoryRoot "docs\release-notes\$Version.md"
-$signedFiles = @("streamoscope-setup-$Version.exe", "streamoscope-$Version.zip", "streamoscope-portable-$Version.zip", 'compatibility.json')
+$signedFiles = @(
+    "streamoscope-setup-$Version.exe",
+    "streamoscope-$Version.zip",
+    "streamoscope-portable-$Version.zip",
+    'compatibility.json'
+)
 $expectedAssets = @($signedFiles) + @($signedFiles | ForEach-Object { "$_.minisig" }) + @('SHA256SUMS.txt')
 $failures = 0
 
@@ -159,7 +164,15 @@ if (Test-Path -LiteralPath $portablePath) {
         $outsidePortableTop = @($portableEntries.Keys | Where-Object { -not $_.StartsWith($portableTop) })
         Write-CheckResult -IsOk ($outsidePortableTop.Count -eq 0) -Text "every portable archive entry is under $portableTop"
 
-        foreach ($layoutFile in @('streamoscope-bridge.lua', 'dock/index.html', 'current-version.js', 'updater/minisign.exe', 'updater/minisign-LICENSE.txt', 'README.txt', 'LICENSE')) {
+        foreach ($layoutFile in @(
+            'streamoscope-bridge.lua',
+            'dock/index.html',
+            'current-version.js',
+            'updater/minisign.exe',
+            'updater/minisign-LICENSE.txt',
+            'README.txt',
+            'LICENSE'
+        )) {
             Write-CheckResult -IsOk $portableEntries.ContainsKey($portableTop + $layoutFile) -Text "portable archive holds $layoutFile"
         }
 

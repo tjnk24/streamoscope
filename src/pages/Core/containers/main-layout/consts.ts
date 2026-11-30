@@ -11,11 +11,26 @@ const {
 } = ConnectionStatusEnum;
 
 export const CONNECTION_BADGES: Record<ConnectionStatusEnum, ConnectionBadgeDto> = {
-    [Connecting]: {status: 'processing', textKey: 'header.connecting'},
-    [Closed]: {status: 'error', textKey: 'header.closed'},
-    [NeedPassword]: {status: 'warning', textKey: 'header.needPassword'},
-    [WrongPassword]: {status: 'warning', textKey: 'header.needPassword'},
-    [Identified]: {status: 'success', textKey: 'header.connected'},
+    [Connecting]: {
+        status: 'processing',
+        textKey: 'header.connecting',
+    },
+    [Closed]: {
+        status: 'error',
+        textKey: 'header.closed',
+    },
+    [NeedPassword]: {
+        status: 'warning',
+        textKey: 'header.needPassword',
+    },
+    [WrongPassword]: {
+        status: 'warning',
+        textKey: 'header.needPassword',
+    },
+    [Identified]: {
+        status: 'success',
+        textKey: 'header.connected',
+    },
 };
 
 export const UPDATED_TOAST_KEY = 'updated';

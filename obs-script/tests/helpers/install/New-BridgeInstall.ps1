@@ -15,7 +15,10 @@ function New-BridgeInstall {
     New-Item -ItemType Directory -Path $installRoot, $dataDirectory -Force | Out-Null
     $env:LOCALAPPDATA = $dataDirectory
 
-    $versions = if ($WithoutPrevious) { @($script:NewVersion) } else { @($script:NewVersion, $script:PreviousVersion) }
+    $versions = if ($WithoutPrevious) { @($script:NewVersion) } else { @(
+        $script:NewVersion,
+        $script:PreviousVersion
+    ) }
 
     foreach ($version in $versions) {
         $versionRoot = Join-Path $installRoot "versions\$version"

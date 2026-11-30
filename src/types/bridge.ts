@@ -41,7 +41,7 @@ type CpuStatsDto = {
     usage: number;
 };
 
-type GpuStatsDto = {
+export type GpuStatsDto = {
     name?: Nullable<string>;
     usage: number;
     encoder: number;
@@ -49,7 +49,7 @@ type GpuStatsDto = {
     isSharedMemory: boolean;
 };
 
-type SystemMemoryDto = {
+export type SystemMemoryDto = {
     used: number;
     total: number;
 };

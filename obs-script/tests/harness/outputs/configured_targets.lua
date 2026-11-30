@@ -157,7 +157,10 @@ local multi_rtmp_targets = MultiRtmpTargets.new(journal)
 
 ffi.load = real_ffi_load
 
-local sources = {journal = journal, multi_rtmp_targets = multi_rtmp_targets}
+local sources = {
+    journal = journal,
+    multi_rtmp_targets = multi_rtmp_targets,
+}
 
 local function publish_configured()
     publisher.publish(sources)

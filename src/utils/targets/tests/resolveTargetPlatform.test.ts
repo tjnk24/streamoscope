@@ -4,8 +4,8 @@ import {
     it,
 } from 'vitest';
 
-import {SettingsDto} from '__types/app/settings';
-import {PlatformSourceEnum} from '__types/targets';
+import {CardPlatformDto, SettingsDto} from '__types/app/settings';
+import {PlatformSourceEnum, StreamTargetDto} from '__types/targets';
 
 import {resolveTargetPlatform} from '../resolveTargetPlatform';
 
@@ -24,7 +24,7 @@ describe('resolveTargetPlatform', () => {
     });
 
     it('takes the guess from the target name', () => {
-        const guessedTarget = {
+        const guessedTarget: StreamTargetDto = {
             ...SHARED_TARGET,
             platform: {...SHARED_TARGET.platform, guess: 'OK'},
         };
@@ -38,12 +38,12 @@ describe('resolveTargetPlatform', () => {
     });
 
     it('lets the choice of the user win over the guess', () => {
-        const guessedTarget = {
+        const guessedTarget: StreamTargetDto = {
             ...SHARED_TARGET,
             platform: {...SHARED_TARGET.platform, guess: 'OK'},
         };
 
-        const cardPlatforms = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
+        const cardPlatforms: Record<string, CardPlatformDto> = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
 
         expect(resolveTargetPlatform(guessedTarget, cardPlatforms)).toMatchObject({
             title: 'Boosty',
@@ -54,9 +54,8 @@ describe('resolveTargetPlatform', () => {
     });
 
     it('drops the choice when the stream key changed', () => {
-        const changedKeyTarget = {...SHARED_TARGET, keyId: '0b1e2f3a'};
-
-        const cardPlatforms = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
+        const changedKeyTarget: StreamTargetDto = {...SHARED_TARGET, keyId: '0b1e2f3a'};
+        const cardPlatforms: Record<string, CardPlatformDto> = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
 
         expect(resolveTargetPlatform(changedKeyTarget, cardPlatforms)).toMatchObject({selected: null, source: null});
     });
@@ -80,7 +79,7 @@ describe('resolveTargetPlatform', () => {
     });
 
     it('leaves a card off the shared servers as detected', () => {
-        const twitchTarget = {
+        const twitchTarget: StreamTargetDto = {
             ...SHARED_TARGET,
             platform: {
                 title: 'Twitch',
@@ -91,7 +90,7 @@ describe('resolveTargetPlatform', () => {
             },
         };
 
-        const cardPlatforms = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
+        const cardPlatforms: Record<string, CardPlatformDto> = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
 
         expect(resolveTargetPlatform(twitchTarget, cardPlatforms)).toEqual({
             title: 'Twitch',

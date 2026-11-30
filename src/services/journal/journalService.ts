@@ -3,7 +3,11 @@ import type {Nullable} from 'infrastructure/common';
 import {commonActions} from '__actions';
 import {settingsSelector} from '__selectors/settingsSelectors';
 import store, {getStore} from '__store';
-import {JournalLevelEnum, JournalSnapshotDto} from '__types/journal';
+import {
+    JournalEntryDto,
+    JournalLevelEnum,
+    JournalSnapshotDto,
+} from '__types/journal';
 import {
     JOURNAL_BATCH_MAX_LINES,
     JOURNAL_FLUSH_INTERVAL_MS,
@@ -63,7 +67,6 @@ class JournalService {
 
         this.flushTimer !== null && window.clearInterval(this.flushTimer);
         this.flushTimer = null;
-
         this.wasTransportReady = false;
 
         window.removeEventListener('error', this.onWindowError);
@@ -78,8 +81,13 @@ class JournalService {
             return;
         }
 
-        const line = formatJournalLine({level, source, message}, new Date());
+        const entry: JournalEntryDto = {
+            level,
+            source,
+            message,
+        };
 
+        const line = formatJournalLine(entry, new Date());
         this.recentLines = trimJournalLines([...this.recentLines, line], JOURNAL_RECENT_MAX_CHARS);
         storageService.saveJournal(this.recentLines);
 

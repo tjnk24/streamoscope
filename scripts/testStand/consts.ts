@@ -13,7 +13,12 @@ export const DOWNLOADS_DIRECTORY = path.join(STAND_DIRECTORY, 'downloads');
 
 export const WINDOWS_TAR = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
 
-export const POWERSHELL_ARGUMENTS = ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass'];
+export const POWERSHELL_ARGUMENTS: string[] = [
+    '-NoProfile',
+    '-NonInteractive',
+    '-ExecutionPolicy',
+    'Bypass',
+];
 
 const OBS_VERSION = '33.0.1';
 
@@ -63,7 +68,7 @@ export const STAND_WEBSOCKET_PORT = 4466;
 
 export const STAND_DEBUG_PORT = 9223;
 
-export const OBS_ARGUMENTS = [
+export const OBS_ARGUMENTS: string[] = [
     '--portable',
     '--multi',
     '--disable-updater',
@@ -142,7 +147,13 @@ export const MULTI_RTMP_CONFIG_LOADED_PATTERN = /\[obs-multi-rtmp\] Load (\d+) t
 
 export const JOURNAL_MULTI_RTMP_UNREADABLE_TEXT = 'obs-multi-rtmp settings not understood';
 
-export const FAKE_MULTI_RTMP_SCRIPT_PATH = path.join(ROOT_DIRECTORY, 'scripts', 'testStand', 'multiRtmp', 'fake-multi-rtmp.lua');
+export const FAKE_MULTI_RTMP_SCRIPT_PATH = path.join(
+    ROOT_DIRECTORY,
+    'scripts',
+    'testStand',
+    'multiRtmp',
+    'fake-multi-rtmp.lua',
+);
 
 export const MULTI_RTMP_PATH_PREFIX = 'multi/';
 
@@ -150,7 +161,13 @@ const MULTI_RTMP_SERVER = 'rtmp://127.0.0.1:1935/multi';
 
 export const MULTI_RTMP_MAIN_COPY_TITLE = 'Stand copy of main';
 
-export const MULTI_RTMP_CONFIG_PATH = path.join(OBS_CONFIG_DIRECTORY, 'basic', 'profiles', STAND_COLLECTION_NAME, 'obs-multi-rtmp.json');
+export const MULTI_RTMP_CONFIG_PATH = path.join(
+    OBS_CONFIG_DIRECTORY,
+    'basic',
+    'profiles',
+    STAND_COLLECTION_NAME,
+    'obs-multi-rtmp.json',
+);
 
 const MULTI_RTMP_VIDEO_ENCODER = 'obs_x264';
 
@@ -169,7 +186,10 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'sync-start': true,
             'sync-stop': true,
             'protocol': 'RTMP',
-            'service-param': {server: MULTI_RTMP_SERVER, key: `${MULTI_RTMP_KEY_PREFIX}0`},
+            'service-param': {
+                server: MULTI_RTMP_SERVER,
+                key: `${MULTI_RTMP_KEY_PREFIX}0`,
+            },
             'video-config': 'video-400',
         },
         {
@@ -179,7 +199,10 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'sync-start': true,
             'sync-stop': true,
             'protocol': 'RTMP',
-            'service-param': {server: MULTI_RTMP_SERVER, key: `${MULTI_RTMP_KEY_PREFIX}1`},
+            'service-param': {
+                server: MULTI_RTMP_SERVER,
+                key: `${MULTI_RTMP_KEY_PREFIX}1`,
+            },
             'video-config': 'video-800',
         },
         {
@@ -189,7 +212,10 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'sync-start': true,
             'sync-stop': true,
             'protocol': 'RTMP',
-            'service-param': {server: MULTI_RTMP_SERVER, key: `${MULTI_RTMP_KEY_PREFIX}2`},
+            'service-param': {
+                server: MULTI_RTMP_SERVER,
+                key: `${MULTI_RTMP_KEY_PREFIX}2`,
+            },
             'video-config': 'video-1200',
         },
         {
@@ -199,7 +225,10 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'sync-start': true,
             'sync-stop': true,
             'protocol': 'RTMP',
-            'service-param': {server: MULTI_RTMP_SERVER, key: STAND_STREAM_KEY},
+            'service-param': {
+                server: MULTI_RTMP_SERVER,
+                key: STAND_STREAM_KEY,
+            },
             'video-config': 'video-400',
         },
         {
@@ -219,7 +248,10 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'sync-start': true,
             'sync-stop': true,
             'protocol': 'RTMP',
-            'service-param': {server: MULTI_RTMP_SERVER, key: `${MULTI_RTMP_KEY_PREFIX}3`},
+            'service-param': {
+                server: MULTI_RTMP_SERVER,
+                key: `${MULTI_RTMP_KEY_PREFIX}3`,
+            },
             'video-config': 'video-400',
         },
     ],
@@ -227,17 +259,26 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
         {
             id: 'video-400',
             encoder: MULTI_RTMP_VIDEO_ENCODER,
-            param: {...MULTI_RTMP_VIDEO_PARAM, bitrate: 400},
+            param: {
+                ...MULTI_RTMP_VIDEO_PARAM,
+                bitrate: 400,
+            },
         },
         {
             id: 'video-800',
             encoder: MULTI_RTMP_VIDEO_ENCODER,
-            param: {...MULTI_RTMP_VIDEO_PARAM, bitrate: 800},
+            param: {
+                ...MULTI_RTMP_VIDEO_PARAM,
+                bitrate: 800,
+            },
         },
         {
             id: 'video-1200',
             encoder: MULTI_RTMP_VIDEO_ENCODER,
-            param: {...MULTI_RTMP_VIDEO_PARAM, bitrate: 1200},
+            param: {
+                ...MULTI_RTMP_VIDEO_PARAM,
+                bitrate: 1200,
+            },
         },
     ],
 };
@@ -263,7 +304,14 @@ export const INSTALL_DIRECTORY = path.join(LOCAL_APP_DATA_DIRECTORY, 'Programs',
 
 export const JOURNAL_PATH = path.join(DATA_DIRECTORY, 'logs', 'streamoscope.log');
 
-export const JOURNAL_FORBIDDEN_TEXTS = ['rtmp://', 'srt://', '127.0.0.1:1935', '127.0.0.1:8890', 'Users\\', 'file:///'];
+export const JOURNAL_FORBIDDEN_TEXTS: string[] = [
+    'rtmp://',
+    'srt://',
+    '127.0.0.1:1935',
+    '127.0.0.1:8890',
+    'Users\\',
+    'file:///',
+];
 
 export const JOURNAL_SILENCE_MS = 3000;
 
@@ -291,7 +339,7 @@ export const HEALTHY_LOADER_PATH = path.join(INSTALL_DIRECTORY, 'healthy-loader.
 
 export const ROLLED_BACK_VERSION_PATH = path.join(INSTALL_DIRECTORY, 'rolled-back-version.txt');
 
-export const INSTALL_STATE_FILES = [
+export const INSTALL_STATE_FILES: string[] = [
     CURRENT_VERSION_PATH,
     TRIAL_PATH,
     HEALTHY_VERSION_PATH,
@@ -314,7 +362,7 @@ export const TEST_BUILDS_CACHE_DIRECTORY = path.join(TEST_BUILDS_DIRECTORY, 'rsp
 
 export const PROJECT_COPY_DIRECTORY = path.join(TEST_BUILDS_DIRECTORY, 'project-copy');
 
-export const PROJECT_COPY_SKIPPED_NAMES = ['build', 'node_modules', 'release'];
+export const PROJECT_COPY_SKIPPED_NAMES: string[] = ['build', 'node_modules', 'release'];
 
 export const SERVE_RELEASE_SCRIPT = path.join(ROOT_DIRECTORY, 'scripts', 'serveTestRelease', 'index.ts');
 

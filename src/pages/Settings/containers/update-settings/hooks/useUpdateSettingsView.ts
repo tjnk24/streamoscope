@@ -41,9 +41,13 @@ export const useUpdateSettingsView = (): UpdateSettingsViewDto => {
 
     const checkTextKey = isStaged && checkStatus === Available ? null : UPDATE_CHECK_TEXTS[checkStatus];
 
-    const lastCheckText = lastUpdateCheckAt === null
+    const lastCheckDate = lastUpdateCheckAt === null
+        ? null
+        : new Intl.DateTimeFormat(i18n.language, LAST_CHECK_FORMAT).format(lastUpdateCheckAt);
+
+    const lastCheckText = lastCheckDate === null
         ? t('settings.neverChecked')
-        : t('settings.lastCheck', {date: new Intl.DateTimeFormat(i18n.language, LAST_CHECK_FORMAT).format(lastUpdateCheckAt)});
+        : t('settings.lastCheck', {date: lastCheckDate});
 
     return {
         lastCheckText,

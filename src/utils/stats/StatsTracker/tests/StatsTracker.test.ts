@@ -7,7 +7,13 @@ import {
     vi,
 } from 'vitest';
 
-import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
+import {RequestResultPairDto} from '__types/obs/requests';
+import {
+    AdviceEnum,
+    HealthLevelEnum,
+    LagViewDto,
+    OutputViewDto,
+} from '__types/stats/views';
 import {OFF_OUTPUT_VIEW} from '__utils/consts';
 
 import {StatsTracker} from '../StatsTracker';
@@ -199,7 +205,14 @@ describe('StatsTracker', () => {
             LIVE_PAIR,
         ], 1000);
 
-        expect(afterReset.general?.rendering).toEqual({skipped: 2, total: 60, recentSkipped: 0, recentTotal: 0});
+        const expectedRendering: LagViewDto = {
+            skipped: 2,
+            total: 60,
+            recentSkipped: 0,
+            recentTotal: 0,
+        };
+
+        expect(afterReset.general?.rendering).toEqual(expectedRendering);
     });
 
     it('starts counting lag again after a reconnect', () => {
@@ -243,7 +256,10 @@ describe('StatsTracker', () => {
     it('advises on a reconnect once it has lasted three seconds', () => {
         const tracker = new StatsTracker();
 
-        const statsPair = {request: STATS_REQUEST, result: STATS_RESULT};
+        const statsPair: RequestResultPairDto = {
+            request: STATS_REQUEST,
+            result: STATS_RESULT,
+        };
 
         tracker.ingest([MAIN_TARGET], [statsPair, LIVE_PAIR], 0);
         tracker.ingest([MAIN_TARGET], [statsPair, RECONNECTING_PAIR], 1000);
@@ -260,21 +276,36 @@ describe('StatsTracker', () => {
     it('takes the frame rate set in OBS from the video settings and keeps it', () => {
         const tracker = new StatsTracker();
 
-        const statsPair = {request: STATS_REQUEST, result: STATS_RESULT};
+        const statsPair: RequestResultPairDto = {
+            request: STATS_REQUEST,
+            result: STATS_RESULT,
+        };
 
         expect(tracker.ingest([MAIN_TARGET], [statsPair, LIVE_PAIR], 0).general?.targetFps).toBeNull();
-        expect(tracker.ingest([MAIN_TARGET], [statsPair, LIVE_PAIR, VIDEO_SETTINGS_PAIR], 1000).general?.targetFps).toBeCloseTo(59.94, 2);
+
+        const pairsWithVideoSettings: RequestResultPairDto[] = [
+            statsPair,
+            LIVE_PAIR,
+            VIDEO_SETTINGS_PAIR,
+        ];
+
+        expect(tracker.ingest([MAIN_TARGET], pairsWithVideoSettings, 1000).general?.targetFps).toBeCloseTo(59.94, 2);
         expect(tracker.ingest([MAIN_TARGET], [statsPair, LIVE_PAIR], 2000).general?.targetFps).toBeCloseTo(59.94, 2);
     });
 
     it('counts an output of the bridge by the time of its sample and skips a repeated sample', () => {
         const tracker = new StatsTracker();
-
         tracker.ingest([MEASURED_TARGET], [FIRST_BRIDGE_PAIR], 0);
 
         const nextSample = tracker.ingest([MEASURED_TARGET], [SECOND_BRIDGE_PAIR], 1700).outputs[MEASURED_TARGET.key];
 
-        expect(nextSample).toMatchObject({kbps: 4000, timecode: '00:00:11.000', congestion: 0.25});
+        const expectedSample: Partial<OutputViewDto> = {
+            kbps: 4000,
+            timecode: '00:00:11.000',
+            congestion: 0.25,
+        };
+
+        expect(nextSample).toMatchObject(expectedSample);
 
         const repeatedSample = tracker.ingest([MEASURED_TARGET], [SECOND_BRIDGE_PAIR], 2700).outputs[MEASURED_TARGET.key];
 
@@ -283,7 +314,6 @@ describe('StatsTracker', () => {
 
     it('keeps the card of a bridge output while the bridge does not answer', () => {
         const tracker = new StatsTracker();
-
         tracker.ingest([MEASURED_TARGET], [FIRST_BRIDGE_PAIR], 0);
 
         const nextSample = tracker.ingest([MEASURED_TARGET], [SECOND_BRIDGE_PAIR], 1000).outputs[MEASURED_TARGET.key];
@@ -291,12 +321,19 @@ describe('StatsTracker', () => {
 
         expect(withoutBridge).toBe(nextSample);
     });
+
     it('turns the bytes, frames and congestion of a live output into the card numbers', () => {
         const tracker = new StatsTracker();
-
         const firstView = tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000).outputs[MAIN_TARGET.key];
 
-        expect(firstView).toMatchObject({isActive: true, kbps: null, dropped: 0, total: 600});
+        const expectedView: Partial<OutputViewDto> = {
+            isActive: true,
+            kbps: null,
+            dropped: 0,
+            total: 600,
+        };
+
+        expect(firstView).toMatchObject(expectedView);
 
         const secondView = tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000).outputs[MAIN_TARGET.key];
 
@@ -318,7 +355,6 @@ describe('StatsTracker', () => {
 
     it('shows a stopped output as off', () => {
         const tracker = new StatsTracker();
-
         tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
 
         const stoppedView = tracker.ingest([MAIN_TARGET], [OFFLINE_PAIR], 2000).outputs[MAIN_TARGET.key];
@@ -328,21 +364,26 @@ describe('StatsTracker', () => {
 
     it('starts the bitrate and the graph again when OBS restarts its counters', () => {
         const tracker = new StatsTracker();
-
         tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
 
         tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
 
         const restartedView = tracker.ingest([MAIN_TARGET], [RESTARTED_LIVE_PAIR], 3000).outputs[MAIN_TARGET.key];
 
-        expect(restartedView).toMatchObject({kbps: null, dropped: 0, total: 60, recentDropped: 0, recentTotal: 0});
+        const expectedView: Partial<OutputViewDto> = {
+            kbps: null,
+            dropped: 0,
+            total: 60,
+            recentDropped: 0,
+            recentTotal: 0,
+        };
 
+        expect(restartedView).toMatchObject(expectedView);
         expect(restartedView.graph).toEqual([]);
     });
 
     it('passes the frame rate, frame time, memory and skipped frames of OBS to the OBS card', () => {
         const tracker = new StatsTracker();
-
         tracker.ingest([MAIN_TARGET], [FIRST_STATS_PAIR, VIDEO_SETTINGS_PAIR], 1000);
 
         const general = tracker.ingest([MAIN_TARGET], [SECOND_STATS_PAIR], 2000).general;
@@ -351,8 +392,18 @@ describe('StatsTracker', () => {
             fps: 59.94,
             frameTime: STATS.averageFrameRenderTime,
             memoryInMb: STATS.memoryUsage,
-            encoding: {skipped: 3, total: 60, recentSkipped: 3, recentTotal: 60},
-            rendering: {skipped: 1, total: 60, recentSkipped: 1, recentTotal: 60},
+            encoding: {
+                skipped: 3,
+                total: 60,
+                recentSkipped: 3,
+                recentTotal: 60,
+            },
+            rendering: {
+                skipped: 1,
+                total: 60,
+                recentSkipped: 1,
+                recentTotal: 60,
+            },
         });
     });
 });

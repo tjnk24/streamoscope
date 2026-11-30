@@ -3,7 +3,10 @@ import {UpdateRequestDto} from '__types/update/install';
 
 export const REQUESTED_AT = 1_800_000_000_000;
 
-export const REQUEST: UpdateRequestDto = {version: '0.2.0', requestedAt: REQUESTED_AT};
+export const REQUEST: UpdateRequestDto = {
+    version: '0.2.0',
+    requestedAt: REQUESTED_AT,
+};
 
 export const FRESH_DONE_STATUS: UpdateStatusDto = {
     version: '0.2.0',

@@ -22,7 +22,6 @@ export class AdviceTracker {
             }
 
             const changedAt = this.changedAt.get(advice) ?? now;
-
             this.changedAt.set(advice, changedAt);
 
             if (now - changedAt < ADVICE_DELAY_MS) {

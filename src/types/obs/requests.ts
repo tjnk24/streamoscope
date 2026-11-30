@@ -3,7 +3,7 @@ export type ObsRequestDto = {
     requestData?: Record<string, unknown>;
 };
 
-type ObsRequestStatusDto = {
+export type ObsRequestStatusDto = {
     result: boolean;
     code: number;
     comment?: string;

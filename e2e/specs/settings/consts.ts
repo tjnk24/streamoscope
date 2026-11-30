@@ -1,7 +1,12 @@
 import {DOCK_VERSION} from '__e2e/consts';
 import type {GithubReleaseStubDto} from '__e2e/types';
 
-export const SETTINGS_GROUPS = ['Display', 'Updates', 'Connection', 'Diagnostics'];
+export const SETTINGS_GROUPS: string[] = [
+    'Display',
+    'Updates',
+    'Connection',
+    'Diagnostics',
+];
 
 export const HIDDEN_OUTPUT_ROW = 'Source';
 
@@ -11,7 +16,7 @@ export const KEPT_GENERAL_ROW = 'FPS';
 
 export const CLOSED_CARD_TITLE = 'Night show';
 
-export const RUSSIAN_TEXTS = [
+export const RUSSIAN_TEXTS: string[] = [
     'OBS подключён',
     'Включены моки: статистика ненастоящая',
     'Статистика появится, когда вы выйдете в эфир на эту площадку.',
@@ -60,6 +65,6 @@ export const RELEASE_WITH_NOTES: GithubReleaseStubDto = {
     ].join('\n'),
 };
 
-export const CORS_HEADERS = {'access-control-allow-origin': '*'};
+export const CORS_HEADERS: Record<string, string> = {'access-control-allow-origin': '*'};
 
 export const SERVER_ADDRESS_PATTERN = /(rtmps?|srt|rist):\/\/|mycdn\.me|vkvideo\.ru|goodgame\.ru|youtube\.com|live-video\.net/;

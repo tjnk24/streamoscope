@@ -70,7 +70,9 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
 
     const platformTitle = title ?? t(FALLBACK_TITLE_KEYS[origin]);
 
-    const shownTargetTitle = targetTitle && targetTitle.toLowerCase() !== platformTitle.toLowerCase() ? targetTitle : null;
+    const shownTargetTitle = targetTitle && targetTitle.toLowerCase() !== platformTitle.toLowerCase()
+        ? targetTitle
+        : null;
 
     const isWaitingForStream = !isActive && !isReconnecting;
 

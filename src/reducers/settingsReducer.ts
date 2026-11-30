@@ -75,7 +75,6 @@ const slice = createSlice({
         },
         hideCard: (state, {payload}: PayloadAction<HiddenCardDto>) => {
             const otherCards = state.hiddenCards.filter(({key}) => key !== payload.key);
-
             state.hiddenCards = [...otherCards, payload];
         },
         showCard: (state, {payload}: PayloadAction<string>) => {

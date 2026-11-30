@@ -13,7 +13,6 @@ export const drawGraph = ({
     baselineColor,
 }: DrawGraphParams) => {
     const ratio = window.devicePixelRatio || 1;
-
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
 
@@ -23,7 +22,15 @@ export const drawGraph = ({
         return;
     }
 
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.setTransform(
+        ratio,
+        0,
+        0,
+        ratio,
+        0,
+        0,
+    );
+
     context.clearRect(0, 0, width, height);
     context.fillStyle = baselineColor;
     context.fillRect(0, height - 1, width, 1);

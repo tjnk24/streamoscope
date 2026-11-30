@@ -39,9 +39,14 @@ export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[
     const measuredOutputs = groupBy(getMeasuredOutputs(bridgeData), 'name');
     const configuredTargets = getConfiguredTargets(bridgeData);
     const configuredOutputs = groupBy(configuredTargets, 'name');
-    const titles = new Map(configuredTargets.map(({id, title}) => [id, isString(title) ? title.trim() : '']));
-    const mainKeyId = isString(bridgeData?.mainKeyId) ? bridgeData.mainKeyId : null;
 
+    const titleEntries = configuredTargets.map(({id, title}): [string, string] => [
+        id,
+        isString(title) ? title.trim() : '',
+    ]);
+
+    const titles = new Map(titleEntries);
+    const mainKeyId = isString(bridgeData?.mainKeyId) ? bridgeData.mainKeyId : null;
     const {service: serviceName, server} = service.streamServiceSettings || {};
 
     const main: StreamTargetDto = {
@@ -62,7 +67,12 @@ export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[
 
     const counts = countBy(pluginOutputNames);
 
-    const outputNames = uniq([...Object.keys(counts), ...Object.keys(configuredOutputs)]).sort();
+    const allOutputNames: string[] = [
+        ...Object.keys(counts),
+        ...Object.keys(configuredOutputs),
+    ];
+
+    const outputNames = uniq(allOutputNames).sort();
 
     const plugins = outputNames.flatMap(outputName => {
         const measured = measuredOutputs[outputName] ?? [];

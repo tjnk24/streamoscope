@@ -1,4 +1,8 @@
-import {BridgeConfiguredTargetDto} from '__types/bridge';
+import {
+    BridgeConfiguredTargetDto,
+    GpuStatsDto,
+    SystemMemoryDto,
+} from '__types/bridge';
 import {MockTargetDto} from '__types/mock';
 import {ObsOutputStatusDto} from '__types/obs/responses';
 import {BYTES_IN_GIGABYTE} from '__utils/consts';
@@ -74,13 +78,13 @@ export const MOCK_OFF_STREAM_STATUS: ObsOutputStatusDto = {
     outputTotalFrames: 0,
 };
 
-export const MOCK_GPU = {
+export const MOCK_GPU: Omit<GpuStatsDto, 'usage' | 'encoder'> = {
     name: 'NVIDIA GeForce RTX 4070 SUPER',
     memoryInBytes: 5.3 * BYTES_IN_GIGABYTE,
     isSharedMemory: false,
 };
 
-export const MOCK_SYSTEM_MEMORY = {
+export const MOCK_SYSTEM_MEMORY: SystemMemoryDto = {
     used: 14.2 * BYTES_IN_GIGABYTE,
     total: 31.9 * BYTES_IN_GIGABYTE,
 };

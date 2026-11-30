@@ -9,11 +9,19 @@ export const applyThemeMode = (obsTheme: Nullable<ObsThemeDto>, themeMode: Theme
     const fontScale = obsTheme?.fontScale ?? null;
 
     if (themeMode === Dark) {
-        return {isDark: true, colors: DARK_THEME_COLORS, fontScale};
+        return {
+            isDark: true,
+            colors: DARK_THEME_COLORS,
+            fontScale,
+        };
     }
 
     if (themeMode === Light) {
-        return {isDark: false, colors: LIGHT_THEME_COLORS, fontScale};
+        return {
+            isDark: false,
+            colors: LIGHT_THEME_COLORS,
+            fontScale,
+        };
     }
 
     return obsTheme;

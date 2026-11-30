@@ -40,13 +40,21 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
 
     const totalBitrate = getTotalBitrate(targets, outputs);
 
+    const totalBitrateValue = formatFixed(totalBitrate.kbps / KILOBITS_IN_MEGABIT, 1);
+
+    const gpuMemoryValue = gpu ? formatGigabytes(gpu.memoryInBytes) : null;
+
+    const usedMemory = systemMemory ? formatGigabytes(systemMemory.used) : null;
+
+    const totalMemory = systemMemory ? formatGigabytes(systemMemory.total) : null;
+
     const items: StatItemDto<GeneralStatKeyEnum>[] = [
         ...(totalBitrate.liveCount >= MIN_TOTAL_BITRATE_STREAMS
             ? [{
                 key: TotalBitrate,
                 label: t('general.totalBitrate'),
                 hint: t('general.hints.totalBitrate'),
-                value: t('units.megabitsPerSecond', {value: formatFixed(totalBitrate.kbps / KILOBITS_IN_MEGABIT, 1)}),
+                value: t('units.megabitsPerSecond', {value: totalBitrateValue}),
             }]
             : []),
         {
@@ -114,7 +122,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
                     key: GpuMemory,
                     label: gpu.isSharedMemory ? t('general.gpuSharedMemory') : t('general.gpuMemory'),
                     hint: gpu.isSharedMemory ? t('general.hints.gpuSharedMemory') : undefined,
-                    value: t('units.gigabytes', {value: formatGigabytes(gpu.memoryInBytes)}),
+                    value: t('units.gigabytes', {value: gpuMemoryValue}),
                 },
             ]
             : []),
@@ -127,7 +135,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
             ? [{
                 key: SystemMemory,
                 label: t('general.systemMemory'),
-                value: t('units.gigabytesOf', {used: formatGigabytes(systemMemory.used), total: formatGigabytes(systemMemory.total)}),
+                value: t('units.gigabytesOf', {used: usedMemory, total: totalMemory}),
             }]
             : []),
     ];

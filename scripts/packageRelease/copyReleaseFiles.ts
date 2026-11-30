@@ -19,7 +19,13 @@ export const copyReleaseFiles = () => {
     fs.mkdirSync(PACKAGE_DIRECTORY, {recursive: true});
 
     fs.cpSync(path.join(ROOT_DIRECTORY, 'build'), path.join(PACKAGE_DIRECTORY, 'dock'), {recursive: true});
-    fs.cpSync(BRIDGE_SOURCE_DIRECTORY, PACKAGE_DIRECTORY, {recursive: true, filter: source => source !== BRIDGE_TESTS_DIRECTORY});
+
+    const bridgeCopyOptions: fs.CopySyncOptions = {
+        recursive: true,
+        filter: source => source !== BRIDGE_TESTS_DIRECTORY,
+    };
+
+    fs.cpSync(BRIDGE_SOURCE_DIRECTORY, PACKAGE_DIRECTORY, bridgeCopyOptions);
     fs.cpSync(UPDATER_SOURCE_DIRECTORY, UPDATER_TARGET_DIRECTORY, {recursive: true});
     fs.copyFileSync(path.join(INSTALLER_DIRECTORY, 'configure-obs.ps1'), path.join(PACKAGE_DIRECTORY, 'configure-obs.ps1'));
     fs.cpSync(path.join(INSTALLER_DIRECTORY, 'ConfigureObs'), path.join(PACKAGE_DIRECTORY, 'ConfigureObs'), {recursive: true});

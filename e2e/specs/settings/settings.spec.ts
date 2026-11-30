@@ -5,9 +5,7 @@ import {SETTINGS_GROUPS} from './consts';
 test('a streamer opens the settings and goes through every group', async ({page, mainLayout, settingsPage}) => {
     await test.step('the settings open from the header', async () => {
         await mainLayout.open();
-
         await mainLayout.closeUpdatedToast();
-
         await mainLayout.settingsButton.click();
 
         await expect(settingsPage.groupHeader('Display')).toHaveAttribute('aria-expanded', 'true');
@@ -25,7 +23,6 @@ test('a streamer opens the settings and goes through every group', async ({page,
 
     await test.step('the groups look as before, without Updates: its version line changes with every commit', async () => {
         await settingsPage.setGroupExpanded('Updates', false);
-
         await settingsPage.scrollToTop();
 
         await expect(page).toHaveScreenshot('settings.png', {fullPage: true});

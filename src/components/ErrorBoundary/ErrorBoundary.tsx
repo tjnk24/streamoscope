@@ -41,7 +41,9 @@ class ErrorBoundary extends Component<Props, State> {
     public override componentDidCatch(error: Error, errorInfo: ErrorInfo) {
         updateService.reportRenderError();
         journalService.log(JournalLevelEnum.Error, 'panel', `render error ${error.stack ?? error.message}`);
-        this.setState({report: reportService.buildErrorReport(error, errorInfo.componentStack)});
+        const report = reportService.buildErrorReport(error, errorInfo.componentStack);
+
+        this.setState({report});
     }
 
     private copyReport = async () => {
@@ -51,7 +53,11 @@ class ErrorBoundary extends Component<Props, State> {
             this.reportRef.current?.focus({cursor: 'all'});
         }
 
-        this.setState({copyResult: isCopied ? Copied : Selected});
+        const copyState: Pick<State, 'copyResult'> = {
+            copyResult: isCopied ? Copied : Selected,
+        };
+
+        this.setState(copyState);
     };
 
     public override render() {

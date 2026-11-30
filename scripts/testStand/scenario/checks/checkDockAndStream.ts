@@ -45,7 +45,6 @@ export const checkDockAndStream = async () => {
     console.log('ok   the bridge writes the stream statistics to the journal');
 
     await sendObsRequest('StopStream');
-
     await waitFor('the stream to stop in the dock', async () => (await getDockText()).includes(DOCK_OFFLINE_TEXT), STREAM_WAIT_MS);
     console.log('ok   the dock shows that the stream stopped');
 };

@@ -14,7 +14,13 @@ function Get-ObsChanges {
 
         if (-not $files.Contains($Path)) {
             $file = Read-TextFile -Path $Path
-            $files[$Path] = [pscustomobject]@{Path = $Path; Text = $file.Text; HasBom = $file.HasBom; Original = $file.Text; Description = @()}
+            $files[$Path] = [pscustomobject]@{
+                Path = $Path
+                Text = $file.Text
+                HasBom = $file.HasBom
+                Original = $file.Text
+                Description = @()
+            }
         }
 
         return $files[$Path]
@@ -119,7 +125,12 @@ function Get-ObsChanges {
     }
 
     $changes = @($files.Values | Where-Object { $_.Text -cne $_.Original } | ForEach-Object {
-        [pscustomobject]@{Path = $_.Path; Text = $_.Text; HasBom = $_.HasBom; Description = $_.Description -join ', '}
+        [pscustomobject]@{
+            Path = $_.Path
+            Text = $_.Text
+            HasBom = $_.HasBom
+            Description = $_.Description -join ', '
+        }
     })
 
     return [pscustomobject]@{

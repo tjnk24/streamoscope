@@ -34,7 +34,6 @@ export const checkWaitingTargets = async () => {
     console.log('ok   each enabled obs-multi-rtmp target has an empty card with its name before the first stream');
 
     const waitingCardCount = dockText.split(DOCK_WAITING_FOR_STREAM_TEXT).length - 1;
-
     checkStep('the main card and each target card wait for their stream', waitingCardCount, enabledTitles.length + 1);
     checkStep('the dock shows no card of a switched off target', switchedOffTitles.some(title => dockText.includes(title)), false);
     checkStep('the dock shows the cards instead of the wait for the first stream', dockText.includes(DOCK_WAITING_FOR_FIRST_STREAM_TEXT), false);

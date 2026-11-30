@@ -21,7 +21,6 @@ describe('AdviceTracker', () => {
 
     it('hides advice three seconds after the problem is over', () => {
         const tracker = new AdviceTracker();
-
         tracker.update(0, [DroppedFrames]);
         tracker.update(3000, [DroppedFrames]);
 
@@ -32,7 +31,6 @@ describe('AdviceTracker', () => {
 
     it('ignores a short blip', () => {
         const tracker = new AdviceTracker();
-
         tracker.update(0, [DroppedFrames]);
         tracker.update(1000, []);
         tracker.update(2000, [DroppedFrames]);
@@ -43,7 +41,6 @@ describe('AdviceTracker', () => {
 
     it('keeps advice through a short dip', () => {
         const tracker = new AdviceTracker();
-
         tracker.update(0, [Congestion]);
         tracker.update(3000, [Congestion]);
         tracker.update(4000, []);
@@ -55,7 +52,6 @@ describe('AdviceTracker', () => {
 
     it('tracks each advice on its own', () => {
         const tracker = new AdviceTracker();
-
         tracker.update(0, [DroppedFrames]);
         tracker.update(1000, [DroppedFrames, Congestion]);
 
@@ -65,7 +61,6 @@ describe('AdviceTracker', () => {
 
     it('forgets advice on reset', () => {
         const tracker = new AdviceTracker();
-
         tracker.update(0, [DroppedFrames]);
         tracker.update(3000, [DroppedFrames]);
         tracker.reset();

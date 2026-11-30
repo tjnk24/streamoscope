@@ -25,9 +25,18 @@ export const resolveTargetPlatform = ({key, keyId, platform}: StreamTargetDto, c
         };
     }
 
-    const stored: Nullable<CardPlatformDto> = isPlainObject(cardPlatforms) && isPlainObject(cardPlatforms[key]) ? cardPlatforms[key] : null;
+    const stored: Nullable<CardPlatformDto> =
+        isPlainObject(cardPlatforms) && isPlainObject(cardPlatforms[key])
+            ? cardPlatforms[key]
+            : null;
+
     const isSameKey = !isString(stored?.keyId) || keyId === null || stored.keyId === keyId;
-    const userChoice = stored && isString(stored.platform) && choices.includes(stored.platform) && isSameKey ? stored.platform : null;
+
+    const userChoice =
+        stored && isString(stored.platform) && choices.includes(stored.platform) && isSameKey
+            ? stored.platform
+            : null;
+
     const selected = userChoice ?? guess;
     const selectedRule = PLATFORM_RULES.find(rule => rule.title === selected);
     const guessSource = guess ? TargetTitle : null;

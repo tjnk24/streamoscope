@@ -10,4 +10,4 @@ export const LOGIN_MESSAGES: Partial<Record<ConnectionStatusEnum, ParseKeys>> = 
     [WrongPassword]: 'login.wrongPassword',
 };
 
-export const ERROR_STATUSES = [Closed, WrongPassword];
+export const ERROR_STATUSES: ConnectionStatusEnum[] = [Closed, WrongPassword];

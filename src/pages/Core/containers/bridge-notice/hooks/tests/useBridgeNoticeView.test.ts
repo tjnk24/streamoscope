@@ -48,7 +48,7 @@ describe('useBridgeNoticeView', () => {
     });
 
     it('waits for a second check before showing', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             update: {
                 ...STATE.update,
@@ -62,7 +62,7 @@ describe('useBridgeNoticeView', () => {
     });
 
     it('stays hidden when the bridge works', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             update: {
                 ...STATE.update,
@@ -76,7 +76,7 @@ describe('useBridgeNoticeView', () => {
     });
 
     it('stays hidden while OBS is not connected', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             connection: {
                 ...STATE.connection,

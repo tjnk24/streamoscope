@@ -5,7 +5,8 @@ import {
 } from 'vitest';
 
 import {BaseStore} from '__reducers';
-import {RequestStatusEnum} from '__types/api/request';
+import {RequestStateDto, RequestStatusEnum} from '__types/api/request';
+import {GithubReleaseDto} from '__types/update/release';
 
 import {
     parsedReleaseNotesSelector,
@@ -29,8 +30,7 @@ describe('releaseNotes status selectors', () => {
         [Failed, false, false, true],
         [null, false, false, false],
     ])('read the %s status', (status, isPending, isSuccess, isFailed) => {
-        const releaseNotes = {...RELEASE_NOTES_STATE, status};
-
+        const releaseNotes: RequestStateDto<GithubReleaseDto[]> = {...RELEASE_NOTES_STATE, status};
         const state = {releaseNotes} as BaseStore;
 
         expect(releaseNotesIsPendingSelector(state)).toBe(isPending);
@@ -47,7 +47,9 @@ describe('parsedReleaseNotesSelector', () => {
     });
 
     it('gives an empty list while nothing is loaded', () => {
-        const state = {releaseNotes: EMPTY_RELEASE_NOTES_STATE} as BaseStore;
+        const state = {
+            releaseNotes: EMPTY_RELEASE_NOTES_STATE,
+        } as BaseStore;
 
         expect(parsedReleaseNotesSelector(state)).toEqual([]);
     });

@@ -14,20 +14,44 @@ export const BRIDGE_PUBLISHED_AT = 1_800_000_000;
 
 export const BRIDGE_SCENE_COLLECTION = 'Main scenes';
 
+const BRIDGE_DATA: BridgeDataDto = {
+    bridgeVersion: 2,
+    updated: BRIDGE_PUBLISHED_AT,
+    sceneCollection: BRIDGE_SCENE_COLLECTION,
+    outputs: [],
+};
+
 export const BRIDGE_PARAMETER: ObsProfileParameterDto = {
-    parameterValue: JSON.stringify({bridgeVersion: 2, updated: BRIDGE_PUBLISHED_AT, sceneCollection: BRIDGE_SCENE_COLLECTION, outputs: []}),
+    parameterValue: JSON.stringify(BRIDGE_DATA),
+};
+
+const OLD_BRIDGE_DATA: BridgeDataDto = {
+    bridgeVersion: 1,
+    updated: BRIDGE_PUBLISHED_AT,
+    outputs: [],
 };
 
 export const OLD_BRIDGE_PARAMETER: ObsProfileParameterDto = {
-    parameterValue: JSON.stringify({bridgeVersion: 1, updated: BRIDGE_PUBLISHED_AT, outputs: []}),
+    parameterValue: JSON.stringify(OLD_BRIDGE_DATA),
+};
+
+const BRIDGE_DATA_WITHOUT_TIME: Record<string, unknown> = {
+    bridgeVersion: 2,
+    updated: 'now',
+    outputs: [],
 };
 
 export const BRIDGE_PARAMETER_WITHOUT_TIME: ObsProfileParameterDto = {
-    parameterValue: JSON.stringify({bridgeVersion: 2, updated: 'now', outputs: []}),
+    parameterValue: JSON.stringify(BRIDGE_DATA_WITHOUT_TIME),
+};
+
+const BRIDGE_DATA_WITHOUT_OUTPUTS: Partial<BridgeDataDto> = {
+    bridgeVersion: 2,
+    updated: BRIDGE_PUBLISHED_AT,
 };
 
 export const BRIDGE_PARAMETER_WITHOUT_OUTPUTS: ObsProfileParameterDto = {
-    parameterValue: JSON.stringify({bridgeVersion: 2, updated: BRIDGE_PUBLISHED_AT}),
+    parameterValue: JSON.stringify(BRIDGE_DATA_WITHOUT_OUTPUTS),
 };
 
 export const CONFIGURED_BRIDGE_DATA: BridgeDataDto = {

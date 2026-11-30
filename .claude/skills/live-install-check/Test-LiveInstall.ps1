@@ -37,11 +37,22 @@ $stubTarget = Join-Path $installDirectory 'streamoscope-bridge.lua'
 $stubSource = Join-Path $repositoryRoot 'installer\loader\streamoscope-bridge.lua'
 Write-CheckResult -IsOk ((Test-Path -LiteralPath $stubTarget) -and (Get-FileHash -LiteralPath $stubSource).Hash -eq (Get-FileHash -LiteralPath $stubTarget).Hash) -Text 'the root streamoscope-bridge.lua is the stub from installer/loader'
 
-foreach ($relativePath in @('dock\index.html', 'unins000.exe', 'updater\minisign.exe', 'configure-obs.ps1', 'ConfigureObs\Invoke-ConfigureObs.ps1')) {
+foreach ($relativePath in @(
+    'dock\index.html',
+    'unins000.exe',
+    'updater\minisign.exe',
+    'configure-obs.ps1',
+    'ConfigureObs\Invoke-ConfigureObs.ps1'
+)) {
     Write-CheckResult -IsOk (Test-Path -LiteralPath (Join-Path $installDirectory $relativePath)) -Text "install folder has $relativePath"
 }
 
-foreach ($relativePath in @('streamoscope-bridge.lua', 'dock\index.html', 'configure-obs.ps1', 'ConfigureObs\files\Remove-ProgramData.ps1') + $script:RequiredPackageFiles | Select-Object -Unique) {
+foreach ($relativePath in @(
+    'streamoscope-bridge.lua',
+    'dock\index.html',
+    'configure-obs.ps1',
+    'ConfigureObs\files\Remove-ProgramData.ps1'
+) + $script:RequiredPackageFiles | Select-Object -Unique) {
     Write-CheckResult -IsOk (Test-Path -LiteralPath (Join-Path $versionDirectory $relativePath)) -Text "versions\$currentVersion has $relativePath"
 }
 

@@ -83,7 +83,12 @@ const Page = () => {
                     <Form.Item
                         name="password"
                         label={t('login.passwordLabel')}
-                        rules={[{required: true, message: t('login.passwordRequired')}]}
+                        rules={[
+                            {
+                                required: true,
+                                message: t('login.passwordRequired'),
+                            },
+                        ]}
                     >
                         <Input.Password
                             ref={inputRef}

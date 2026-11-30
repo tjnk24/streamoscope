@@ -153,7 +153,10 @@ Describe 'Invoke-ConfigureObs' {
         }
 
         It 'adds the bridge to every collection, Cyrillic names included' {
-            Get-BridgePaths -Path (Join-Path $script:fixture.Config 'basic\scenes\Stream.json') | Should -Be @('C:/Program Files/obs-studio/data/obs-plugins/frontend-tools/scripts/clock-source.lua', $script:fixture.BridgePath)
+            Get-BridgePaths -Path (Join-Path $script:fixture.Config 'basic\scenes\Stream.json') | Should -Be @(
+                'C:/Program Files/obs-studio/data/obs-plugins/frontend-tools/scripts/clock-source.lua',
+                $script:fixture.BridgePath
+            )
             Get-BridgePaths -Path (Join-Path $script:fixture.Config "basic\scenes\$script:cyrillicCollection") | Should -Contain $script:fixture.BridgePath
         }
 
@@ -381,7 +384,14 @@ Describe 'configure-obs.ps1 in a version folder' {
     }
 
     It 'sets up and removes OBS for the install folder it is given, with its own functions' -Skip:$isObsRunning {
-        $arguments = @('-InstallDirectory', "`"$($script:fixture.Install)`"", '-ConfigDirectory', "`"$($script:fixture.Config)`"", '-DataDirectory', "`"$($script:fixture.Data)`"")
+        $arguments = @(
+            '-InstallDirectory',
+            "`"$($script:fixture.Install)`"",
+            '-ConfigDirectory',
+            "`"$($script:fixture.Config)`"",
+            '-DataDirectory',
+            "`"$($script:fixture.Data)`""
+        )
         $manifestPath = Join-Path $script:fixture.Install 'install-manifest.json'
 
         Invoke-TestEntry -EntryPath $script:entry -EntryArguments (@('-Mode', 'Install') + $arguments) | Should -Be ([int][ConfigureObsResult]::Success)
@@ -397,7 +407,14 @@ Describe 'configure-obs.ps1 in a version folder' {
     It 'removes the program data' {
         New-ProgramData -DataDirectory $script:fixture.Data
 
-        Invoke-TestEntry -EntryPath $script:entry -EntryArguments @('-Mode', 'RemoveData', '-InstallDirectory', "`"$($script:fixture.Install)`"", '-DataDirectory', "`"$($script:fixture.Data)`"") | Should -Be ([int][ConfigureObsResult]::Success)
+        Invoke-TestEntry -EntryPath $script:entry -EntryArguments @(
+            '-Mode',
+            'RemoveData',
+            '-InstallDirectory',
+            "`"$($script:fixture.Install)`"",
+            '-DataDirectory',
+            "`"$($script:fixture.Data)`""
+        ) | Should -Be ([int][ConfigureObsResult]::Success)
         (Get-ChildItem -LiteralPath $script:fixture.Data -Name | Sort-Object) -join ',' | Should -Be 'backups,configure-obs.log'
     }
 }

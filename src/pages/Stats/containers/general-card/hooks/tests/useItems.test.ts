@@ -26,6 +26,8 @@ import {
     STATE,
 } from './consts';
 
+const {Warn, Bad} = HealthLevelEnum;
+
 const {
     TotalBitrate,
     Fps,
@@ -44,7 +46,7 @@ vi.mock('react-redux', () => ({useSelector: vi.fn()}));
 
 vi.mock('react-i18next', () => ({
     useTranslation: () => ({
-        t: (key: string, values?: Record<string, string>) => (values ? `${key} ${Object.values(values).join(' ')}` : key),
+        t: (key: string, values?: Record<string, string>) => values ? `${key} ${Object.values(values).join(' ')}` : key,
         i18n: {
             language: 'en',
         },
@@ -58,9 +60,13 @@ vi.mock('i18next', () => ({
     t: (key: string, values?: Record<string, string>) => (values ? `${key} ${Object.values(values).join(' ')}` : key),
 }));
 
-vi.mock('../../../advice-hint', () => ({default: ({children}: PropsWithChildren) => children}));
+vi.mock('../../../advice-hint', () => ({
+    default: ({children}: PropsWithChildren) => children,
+}));
 
-vi.mock('../../../../components/lag-value', () => ({default: ({lag}: LagValueProps) => `${lag.skipped} of ${lag.total}, ${lag.recentSkipped} of ${lag.recentTotal}`}));
+vi.mock('../../../../components/lag-value', () => ({
+    default: ({lag}: LagValueProps) => `${lag.skipped} of ${lag.total}, ${lag.recentSkipped} of ${lag.recentTotal}`,
+}));
 
 describe('useItems', () => {
     it('shows every number of the OBS card', () => {
@@ -68,7 +74,12 @@ describe('useItems', () => {
 
         const items = useItems();
 
-        const values = Object.fromEntries(items.map(({key, value}) => [key, renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, '')]));
+        const valueEntries = items.map(({key, value}) => [
+            key,
+            renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, ''),
+        ]);
+
+        const values = Object.fromEntries(valueEntries);
 
         expect(values).toEqual({
             [TotalBitrate]: 'units.megabitsPerSecond 6.5',
@@ -89,10 +100,10 @@ describe('useItems', () => {
 
     it.each([
         {fps: 60, level: undefined},
-        {fps: 56, level: HealthLevelEnum.Warn},
-        {fps: 47, level: HealthLevelEnum.Bad},
+        {fps: 56, level: Warn},
+        {fps: 47, level: Bad},
     ])('marks $fps FPS of 60 as $level', ({fps, level}) => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -112,7 +123,7 @@ describe('useItems', () => {
     });
 
     it('leaves out the total upload with one stream and the computer rows without the bridge', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -127,11 +138,19 @@ describe('useItems', () => {
 
         vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
 
-        expect(useItems().map(({key}) => key)).toEqual([Fps, FrameTime, Encoding, Rendering, Memory]);
+        const expectedKeys: GeneralStatKeyEnum[] = [
+            Fps,
+            FrameTime,
+            Encoding,
+            Rendering,
+            Memory,
+        ];
+
+        expect(useItems().map(({key}) => key)).toEqual(expectedKeys);
     });
 
     it('shows dashes until OBS answers with its stats', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             stats: {
                 ...STATE.stats,
@@ -150,7 +169,12 @@ describe('useItems', () => {
 
         const items = useItems();
 
-        const values = Object.fromEntries(items.map(({key, value}) => [key, renderToStaticMarkup(createElement(Fragment, null, value))]));
+        const valueEntries = items.map(({key, value}) => [
+            key,
+            renderToStaticMarkup(createElement(Fragment, null, value)),
+        ]);
+
+        const values = Object.fromEntries(valueEntries);
 
         expect(values).toMatchObject({
             [Fps]: '—',
@@ -162,7 +186,7 @@ describe('useItems', () => {
     });
 
     it('leaves out the rows the streamer hid', () => {
-        const state = {
+        const state: BaseStore = {
             ...STATE,
             settings: {
                 ...STATE.settings,
@@ -172,6 +196,17 @@ describe('useItems', () => {
 
         vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
 
-        expect(useItems().map(({key}) => key)).toEqual([TotalBitrate, Fps, FrameTime, Encoding, Rendering, Gpu, GpuMemory, SystemMemory]);
+        const expectedKeys: GeneralStatKeyEnum[] = [
+            TotalBitrate,
+            Fps,
+            FrameTime,
+            Encoding,
+            Rendering,
+            Gpu,
+            GpuMemory,
+            SystemMemory,
+        ];
+
+        expect(useItems().map(({key}) => key)).toEqual(expectedKeys);
     });
 });

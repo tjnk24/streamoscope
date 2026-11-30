@@ -8,6 +8,7 @@ import {
 
 import {commonActions} from '__actions';
 import {releaseNotesLoader} from '__loaders/releaseNotesLoader';
+import {ReleaseNotesModalReducer} from '__reducers/releaseNotesModalReducer';
 import {journalService} from '__services/journal/journalService';
 import {JournalLevelEnum} from '__types/journal';
 import {ReleaseNotesModeEnum} from '__types/update/ReleaseNotesModeEnum';
@@ -20,6 +21,8 @@ import {
     NEWER_RELEASE_URL,
     RELEASES_QUERY,
 } from './consts';
+
+const {Info} = JournalLevelEnum;
 
 const {Current, Newer} = ReleaseNotesModeEnum;
 
@@ -56,14 +59,26 @@ describe('releaseNotesService', () => {
 
         releaseNotesService.openCurrent();
 
-        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith({isVisible: true, mode: Current, url: CURRENT_RELEASE_URL});
-        expect(journalService.log).toHaveBeenCalledWith(JournalLevelEnum.Info, 'user', 'opened the release notes current');
+        const expectedModalData: ReleaseNotesModalReducer = {
+            isVisible: true,
+            mode: Current,
+            url: CURRENT_RELEASE_URL,
+        };
+
+        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(expectedModalData);
+        expect(journalService.log).toHaveBeenCalledWith(Info, 'user', 'opened the release notes current');
     });
 
     it('opens the notes of the newer versions with the given release page', () => {
         releaseNotesService.openNewer(NEWER_RELEASE_URL);
 
-        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith({isVisible: true, mode: Newer, url: NEWER_RELEASE_URL});
-        expect(journalService.log).toHaveBeenCalledWith(JournalLevelEnum.Info, 'user', 'opened the release notes newer');
+        const expectedModalData: ReleaseNotesModalReducer = {
+            isVisible: true,
+            mode: Newer,
+            url: NEWER_RELEASE_URL,
+        };
+
+        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(expectedModalData);
+        expect(journalService.log).toHaveBeenCalledWith(Info, 'user', 'opened the release notes newer');
     });
 });

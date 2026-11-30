@@ -2,6 +2,7 @@ import type {Nullable} from 'infrastructure/common';
 
 import {commonActions} from '__actions';
 import {releaseNotesLoader} from '__loaders/releaseNotesLoader';
+import {ReleaseNotesModalReducer} from '__reducers/releaseNotesModalReducer';
 import {journalService} from '__services/journal/journalService';
 import {JournalLevelEnum} from '__types/journal';
 import {ReleaseNotesModeEnum} from '__types/update/ReleaseNotesModeEnum';
@@ -22,7 +23,13 @@ class ReleaseNotesService {
     private open = (mode: ReleaseNotesModeEnum, url: Nullable<string>) => {
         journalService.log(JournalLevelEnum.Info, 'user', `opened the release notes ${mode}`);
 
-        commonActions.releaseNotesModal.setData({isVisible: true, mode, url});
+        const modalData: ReleaseNotesModalReducer = {
+            isVisible: true,
+            mode,
+            url,
+        };
+
+        commonActions.releaseNotesModal.setData(modalData);
     };
 }
 

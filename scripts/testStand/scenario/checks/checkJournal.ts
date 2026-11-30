@@ -20,7 +20,6 @@ export const checkJournal = async () => {
     await waitFor('the stream stop in the journal', () => readStandFile(JOURNAL_PATH)?.includes('stream stopped') ?? false, CONNECTION_WAIT_MS);
 
     const journal = readStandFile(JOURNAL_PATH) ?? '';
-
     checkStep('the journal has the load of the bridge', journal.includes('loaded version='), true);
     checkStep('the journal has the start of the dock', journal.includes('started version='), true);
     checkStep('the journal has the versions of OBS', /obs=\d+\.\d+\.\d+ websocket=/.test(journal), true);
@@ -41,6 +40,7 @@ export const checkJournal = async () => {
     const sizeWhenOff = fs.statSync(JOURNAL_PATH).size;
 
     await sendJournalParameter('JournalLines', 'written while off');
+
     await new Promise(resolve => {
         setTimeout(resolve, JOURNAL_SILENCE_MS);
     });

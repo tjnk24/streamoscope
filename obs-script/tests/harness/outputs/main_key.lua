@@ -78,7 +78,9 @@ ffi.load = real_ffi_load
 
 current_service = {
     is_alive = true,
-    connect_info = {[consts.STREAM_KEY_INFO] = 'main_secret-key'},
+    connect_info = {
+        [consts.STREAM_KEY_INFO] = 'main_secret-key',
+    },
     settings = {},
 }
 
@@ -117,7 +119,9 @@ record('settingsLeft', settings_objects.created - settings_objects.released)
 
 current_service = {
     is_alive = true,
-    connect_info = {[consts.STREAM_KEY_INFO] = 'main_secret-key'},
+    connect_info = {
+        [consts.STREAM_KEY_INFO] = 'main_secret-key',
+    },
     settings = {},
 }
 

@@ -12,6 +12,7 @@ import {memo, useCallback} from 'react';
 import {useTranslation} from 'react-i18next';
 
 import {commonActions} from '__actions';
+import {CardPlatformChoiceDto} from '__types/app/settings';
 import {AdviceEnum} from '__types/stats/views';
 import {GRAPH_SPAN_SEC} from '__utils/consts';
 
@@ -68,7 +69,13 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
     );
 
     const handlePlatformChange = useCallback((platform: string) => {
-        commonActions.settings.setCardPlatform({cardKey, platform, keyId});
+        const cardPlatform: CardPlatformChoiceDto = {
+            cardKey,
+            platform,
+            keyId,
+        };
+
+        commonActions.settings.setCardPlatform(cardPlatform);
     }, [cardKey, keyId]);
 
     const onHide = () => {

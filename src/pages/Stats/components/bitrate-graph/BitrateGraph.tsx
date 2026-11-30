@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 
 import EnhancedText from '__components/EnhancedText';
 
-import {Props} from './types';
+import {DrawGraphParams, Props} from './types';
 import {drawGraph} from './utils/drawGraph';
 
 import style from './style.module.scss';
@@ -49,7 +49,7 @@ const BitrateGraph = ({points, now, color, isActive}: Props) => {
 
     useEffect(() => {
         if (canvasRef.current && size.width > 0 && size.height > 0) {
-            const graph = {
+            const graph: DrawGraphParams = {
                 canvas: canvasRef.current,
                 ...size,
                 points,
@@ -60,7 +60,13 @@ const BitrateGraph = ({points, now, color, isActive}: Props) => {
 
             drawGraph(graph);
         }
-    }, [color, now, points, size, token.colorBorder]);
+    }, [
+        color,
+        now,
+        points,
+        size,
+        token.colorBorder,
+    ]);
 
     return (
         <div

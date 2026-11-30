@@ -14,6 +14,7 @@ import {
 export const packageTestRelease = (projectDirectory: string, version: string) => {
     const server = `http://${TEST_RELEASE_HOST}:${TEST_RELEASE_PORT}`;
     const [, publicKey] = fs.readFileSync(TEST_PUBLIC_KEY_PATH, 'utf8').split(/\r?\n/);
+
     const packaging = spawnSync('npm run package:release', {
         cwd: projectDirectory,
         env: {

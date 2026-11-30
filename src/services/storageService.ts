@@ -16,9 +16,7 @@ class StorageService {
     loadPassword = () => this.getItem(PASSWORD_STORAGE_KEY);
 
     savePassword = (password: Nullable<string>) => (
-        password === null
-            ? this.removeItem(PASSWORD_STORAGE_KEY)
-            : this.setItem(PASSWORD_STORAGE_KEY, password)
+        password === null ? this.removeItem(PASSWORD_STORAGE_KEY) : this.setItem(PASSWORD_STORAGE_KEY, password)
     );
 
     loadSettings = (): SettingsDto => {

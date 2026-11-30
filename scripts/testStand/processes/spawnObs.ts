@@ -10,7 +10,10 @@ import {
 export const spawnObs = () => {
     spawn(OBS_EXECUTABLE, OBS_ARGUMENTS, {
         cwd: OBS_BIN_DIRECTORY,
-        env: {...process.env, LOCALAPPDATA: LOCAL_APP_DATA_DIRECTORY},
+        env: {
+            ...process.env,
+            LOCALAPPDATA: LOCAL_APP_DATA_DIRECTORY,
+        },
         detached: true,
         stdio: 'ignore',
     }).unref();

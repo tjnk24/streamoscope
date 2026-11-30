@@ -6,7 +6,14 @@ export const ENTRY: JournalEntryDto = {
     message: 'reconnecting',
 };
 
-export const JOURNAL_DATE = new Date(2026, 10, 5, 7, 8, 9);
+export const JOURNAL_DATE = new Date(
+    2026,
+    10,
+    5,
+    7,
+    8,
+    9,
+);
 
 export const STACK_WITH_PRIVATE_PATHS = [
     'Error: boom',

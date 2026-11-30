@@ -23,6 +23,7 @@ describe('createRequestSlice', () => {
         const pending = reducer(INITIAL_STATE, actions.pending());
 
         expect(pending.status).toBe(Pending);
+
         expect(reducer(pending, actions.success(DATA))).toEqual({
             ...INITIAL_STATE,
             status: Success,
@@ -38,6 +39,7 @@ describe('createRequestSlice', () => {
             status: Failed,
             error: 'GitHub is down',
         });
+
         expect(reducer(failed, actions.reset())).toEqual(INITIAL_STATE);
     });
 });
