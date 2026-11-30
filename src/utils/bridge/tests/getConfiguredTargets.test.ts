@@ -26,7 +26,7 @@ describe('getConfiguredTargets', () => {
     });
 
     it('skips a record without a fingerprint or a server', () => {
-        const configuredTargets = [
+        const configuredTargets: Record<string, unknown>[] = [
             {
                 id: 'b7c20e11',
                 name: 'multi-output',
@@ -42,7 +42,7 @@ describe('getConfiguredTargets', () => {
             },
         ];
 
-        const configuredBridgeData = {
+        const configuredBridgeData: Record<string, unknown> = {
             ...CONFIGURED_BRIDGE_DATA,
             configuredTargets,
         };

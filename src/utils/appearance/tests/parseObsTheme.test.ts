@@ -53,7 +53,7 @@ describe('parseObsTheme', () => {
             primary: '#ff0000',
         };
 
-        const obsTheme = {
+        const obsTheme: Record<string, unknown> = {
             isDark: true,
             colors,
             fontScale: 12,
@@ -79,7 +79,7 @@ describe('parseObsTheme', () => {
     });
 
     it('falls back to its own palette when there are only light and dark, as in OBS 28 and 29', () => {
-        const originalTheme = {
+        const originalTheme: Record<string, unknown> = {
             id: 'com.obsproject.Yami.Original',
             isDark: false,
         };
@@ -92,7 +92,7 @@ describe('parseObsTheme', () => {
 
         expect(parseObsTheme(originalTheme)).toEqual(expectedLightTheme);
 
-        const customTheme = {
+        const customTheme: Record<string, unknown> = {
             isDark: true,
             colors: {window: '#101010'},
         };
