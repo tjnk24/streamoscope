@@ -30,6 +30,7 @@ test('a closed card comes back from the toast', async ({page, statsPage}) => {
 test('a closed card stays hidden and comes back from the settings', async ({page, mainLayout, statsPage, settingsPage}) => {
     await test.step('the card is closed and the settings list it', async () => {
         await statsPage.hideCard(statsPage.outputCard(HIDDEN_CARD_TITLE));
+        await advanceClockUntil(page, timeout => expect(statsPage.hiddenCardToast).toBeVisible({timeout}));
         await page.clock.runFor(HIDDEN_CARD_TOAST_WAIT_MS);
         await advanceClockUntil(page, timeout => expect(statsPage.hiddenCardToast).toBeHidden({timeout}));
         await mainLayout.settingsButton.click();

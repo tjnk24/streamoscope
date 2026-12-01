@@ -57,6 +57,7 @@ test('the reset brings back every row, switch and closed card', async ({page, ma
         await settingsPage.generalCardSwitch.click();
         await mainLayout.backToStatsButton.click();
         await statsPage.hideCard(statsPage.outputCard(CLOSED_CARD_TITLE));
+        await advanceClockUntil(page, timeout => expect(statsPage.hiddenCardToast).toBeVisible({timeout}));
         await page.clock.runFor(HIDDEN_CARD_TOAST_WAIT_MS);
         await advanceClockUntil(page, timeout => expect(statsPage.hiddenCardToast).toBeHidden({timeout}));
         await mainLayout.settingsButton.click();
