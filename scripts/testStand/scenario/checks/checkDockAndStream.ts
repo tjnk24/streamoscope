@@ -1,4 +1,4 @@
-import {VERSION} from '../../../packageRelease/consts.ts';
+import {VERSION} from '../../../common/consts.ts';
 import {
     CONNECTION_WAIT_MS,
     DOCK_CONNECTED_TEXT,

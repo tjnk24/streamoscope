@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-import {VERSION} from '../../packageRelease/consts.ts';
+import {VERSION} from '../../common/consts.ts';
 import {
     MULTI_RTMP_PLUGIN_LIBRARY,
     MULTI_RTMP_VERSION,

@@ -1,15 +1,5 @@
-local ffi = require('ffi')
-
-pcall(ffi.cdef, 'void Sleep(uint32_t milliseconds);')
-
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local text_file = require('streamoscope-bridge.utils.text_file')
-local environment = require('streamoscope-bridge.utils.environment')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local environment = require('streamoscope-bridge.utils.windows.environment')
 local payload = store['StreamoScope/PluginOutputs']
 
 record('scriptPath', script_path())

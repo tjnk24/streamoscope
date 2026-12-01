@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import {PACKAGE_DIRECTORY, RELEASE_DIRECTORY} from './consts.ts';
+import {PACKAGE_DIRECTORY, RELEASE_DIRECTORY} from '../common/consts.ts';
 
 export const writeCompatibility = (compatibility: object) => {
     const json = `${JSON.stringify(compatibility, null, 4)}\n`;

@@ -1,24 +1,8 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local ffi = require('ffi')
 local consts = require('streamoscope-bridge.consts')
 
-local empty_text = ffi.new('char[1]')
 local references = {taken = 0, released = 0}
 local settings_objects = {created = 0, released = 0}
 local current_service = nil
-
-local function to_text(value)
-    if value == nil then
-        return empty_text
-    end
-
-    return ffi.new('char[?]', #value + 1, value)
-end
 
 local fake_libobs = {
     obs_service_get_ref = function(service)
@@ -34,7 +18,7 @@ local fake_libobs = {
         references.released = references.released + 1
     end,
     obs_service_get_connect_info = function(service, info_type)
-        return to_text(service.connect_info[info_type])
+        return to_text(service.connect_info[info_type]) or empty_text
     end,
     obs_service_get_settings = function(service)
         settings_objects.created = settings_objects.created + 1
@@ -42,7 +26,7 @@ local fake_libobs = {
         return service.settings
     end,
     obs_data_get_string = function(data, name)
-        return to_text(data[name])
+        return to_text(data[name]) or empty_text
     end,
     obs_data_release = function()
         settings_objects.released = settings_objects.released + 1

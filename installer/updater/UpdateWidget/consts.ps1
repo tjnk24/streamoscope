@@ -1,4 +1,5 @@
 $script:SemanticVersionPattern = '^(\d+)\.(\d+)\.(\d+)$'
+$script:Utf8WithoutBom = [System.Text.UTF8Encoding]::new($false)
 $script:DownloadTimeoutMilliseconds = 30000
 $script:DownloadDeadlineMilliseconds = 600000
 $script:DownloadBufferBytes = 65536
@@ -9,7 +10,7 @@ $script:VersionsDirectoryName = 'versions'
 $script:KeptVersionCount = 3
 $script:TrialFileName = 'update-trial.txt'
 $script:TrialFileTemplate = "version={0}`r`nprevious={1}`r`npanel={2}`r`nprocess={3}`r`nlaunches=0`r`n"
-$script:ObsProcessName = 'obs64'
+$script:ObsProcessNames = @('obs64', 'obs32')
 $script:HealthyVersionFileName = 'healthy-version.txt'
 $script:HealthyProcessFileName = 'healthy-process.txt'
 $script:RolledBackVersionFileName = 'rolled-back-version.txt'

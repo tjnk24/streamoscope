@@ -7,11 +7,7 @@ import {
 
 import {formatNumber} from '../formatNumber';
 
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-}));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 describe('formatNumber', () => {
     it.each([

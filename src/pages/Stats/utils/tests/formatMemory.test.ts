@@ -7,12 +7,7 @@ import {
 
 import {formatMemory} from '../formatMemory';
 
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-    t: (key: string, values: Record<string, string>) => `${key} ${values.value}`,
-}));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 describe('formatMemory', () => {
     it.each([

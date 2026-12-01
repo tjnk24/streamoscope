@@ -4,7 +4,6 @@ import {
     PropsWithChildren,
 } from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {useSelector} from 'react-redux';
 import {
     describe,
     expect,
@@ -13,6 +12,7 @@ import {
 } from 'vitest';
 
 import {BaseStore} from '__reducers';
+import {storeState} from '__tests/mocks/reactRedux';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 
@@ -36,23 +36,9 @@ const {Warn, Bad} = HealthLevelEnum;
 
 const {Fps, Gpu} = GeneralStatKeyEnum;
 
-vi.mock('react-redux', () => ({useSelector: vi.fn()}));
-
-vi.mock('react-i18next', () => ({
-    useTranslation: () => ({
-        t: (key: string, values?: Record<string, string>) => values ? `${key} ${Object.values(values).join(' ')}` : key,
-        i18n: {
-            language: 'en',
-        },
-    }),
-}));
-
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-    t: (key: string, values?: Record<string, string>) => (values ? `${key} ${Object.values(values).join(' ')}` : key),
-}));
+vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
+vi.mock('react-i18next', () => import('__tests/mocks/reactI18next'));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 vi.mock('../../../advice-hint', () => ({
     default: ({children}: PropsWithChildren) => children,
@@ -64,7 +50,7 @@ vi.mock('../../../../components/lag-value', () => ({
 
 describe('useItems', () => {
     it('shows every number of the OBS card', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         const items = useItems();
 
@@ -99,19 +85,19 @@ describe('useItems', () => {
             },
         };
 
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        storeState.mockReturnValue(state);
 
         expect(useItems().find(({key}) => key === Fps)?.level).toBe(level);
     });
 
     it('leaves out the total upload with one stream and the computer rows without the bridge', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(ONE_STREAM_STATE));
+        storeState.mockReturnValue(ONE_STREAM_STATE);
 
         expect(useItems().map(({key}) => key)).toEqual(ONE_STREAM_KEYS);
     });
 
     it('shows dashes until OBS answers with its stats', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(WAITING_STATE));
+        storeState.mockReturnValue(WAITING_STATE);
 
         const items = useItems();
 
@@ -126,7 +112,7 @@ describe('useItems', () => {
     });
 
     it('leaves out the rows the streamer hid', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(HIDDEN_ROWS_STATE));
+        storeState.mockReturnValue(HIDDEN_ROWS_STATE);
 
         expect(useItems().map(({key}) => key)).toEqual(VISIBLE_KEYS);
     });

@@ -12,20 +12,12 @@ function Enable-WebSocketServer {
     $enabled = Get-JsonMember -Node $root -Key 'server_enabled'
 
     if ($null -eq $enabled) {
-        $separator = if ($root.Members.Count -gt 0) { ', ' } else { '' }
-
-        return [pscustomobject]@{
-            Text = $ConfigText.Insert($root.Start + 1, '"server_enabled": true' + $separator)
-            Changed = $true
-        }
+        return New-EditResult -Text (Add-JsonMember -Text $ConfigText -Object $root -Member '"server_enabled": true') -Changed
     }
 
     if ($enabled.Value -eq 'true') {
-        return [pscustomobject]@{Text = $ConfigText; Changed = $false}
+        return New-EditResult -Text $ConfigText
     }
 
-    return [pscustomobject]@{
-        Text = $ConfigText.Remove($enabled.Start, $enabled.End - $enabled.Start).Insert($enabled.Start, 'true')
-        Changed = $true
-    }
+    return New-EditResult -Text ($ConfigText.Remove($enabled.Start, $enabled.End - $enabled.Start).Insert($enabled.Start, 'true')) -Changed
 }

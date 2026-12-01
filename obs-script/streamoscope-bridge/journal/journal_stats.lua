@@ -3,6 +3,7 @@ local ffi = require('ffi')
 local obs = obslua
 
 local consts = require('streamoscope-bridge.consts')
+local libobs = require('streamoscope-bridge.utils.obs.libobs')
 
 local JournalStats = {}
 
@@ -113,11 +114,11 @@ function JournalStats.new()
 
     define_types()
 
-    local is_loaded, libobs = pcall(ffi.load, 'obs')
+    local library = libobs.load()
 
-    if is_loaded then
-        self.libobs = libobs
-        self.cpu_info = libobs.os_cpu_usage_info_start()
+    if library ~= nil then
+        self.libobs = library
+        self.cpu_info = library.os_cpu_usage_info_start()
     end
 
     return self

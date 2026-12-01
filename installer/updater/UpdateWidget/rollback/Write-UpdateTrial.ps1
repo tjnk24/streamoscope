@@ -15,5 +15,5 @@ function Write-UpdateTrial {
     $panelFlag = if ($isPanelChecked) { '1' } else { '0' }
     $content = $script:TrialFileTemplate -f $Version, $PreviousVersion, $panelFlag, $obsProcessId
 
-    [System.IO.File]::WriteAllText((Join-Path $InstallDirectory $script:TrialFileName), $content, [System.Text.UTF8Encoding]::new($false))
+    Write-Utf8File -Path (Join-Path $InstallDirectory $script:TrialFileName) -Text $content
 }

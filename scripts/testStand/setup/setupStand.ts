@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 
+import {extractArchive} from '../../common/archive/extractArchive.ts';
 import {
     MEDIAMTX_ARCHIVE,
     MEDIAMTX_CONFIG,
@@ -16,16 +17,15 @@ import {installMultiRtmpPlugin} from '../multiRtmp/installMultiRtmpPlugin.ts';
 import {downloadArchive} from './downloadArchive.ts';
 import {ensureTestKey} from './ensureTestKey.ts';
 import {runObsOnce} from './runObsOnce.ts';
-import {unpackArchive} from './unpackArchive.ts';
 import {writeObsConfig} from './writeObsConfig.ts';
 
 export const setupStand = async (isFakeMultiRtmp = false) => {
     if (!fs.existsSync(OBS_EXECUTABLE)) {
-        unpackArchive(await downloadArchive(OBS_ARCHIVE), OBS_DIRECTORY);
+        extractArchive(await downloadArchive(OBS_ARCHIVE), OBS_DIRECTORY);
     }
 
     if (!fs.existsSync(MEDIAMTX_EXECUTABLE)) {
-        unpackArchive(await downloadArchive(MEDIAMTX_ARCHIVE), MEDIAMTX_DIRECTORY);
+        extractArchive(await downloadArchive(MEDIAMTX_ARCHIVE), MEDIAMTX_DIRECTORY);
     }
 
     const isPluginInstalled = await installMultiRtmpPlugin(isFakeMultiRtmp);

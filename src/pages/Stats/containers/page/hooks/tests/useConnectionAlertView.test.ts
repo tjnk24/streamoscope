@@ -1,4 +1,3 @@
-import {useSelector} from 'react-redux';
 import {
     afterAll,
     beforeAll,
@@ -8,7 +7,7 @@ import {
     vi,
 } from 'vitest';
 
-import {BaseStore} from '__reducers';
+import {storeState} from '__tests/mocks/reactRedux';
 
 import {useConnectionAlertView} from '../useConnectionAlertView';
 
@@ -24,12 +23,8 @@ vi.mock('react', () => ({
     useState: (initial: () => number) => [initial(), vi.fn()],
     useEffect: vi.fn(),
 }));
-vi.mock('react-redux', () => ({useSelector: vi.fn()}));
-vi.mock('react-i18next', () => ({
-    useTranslation: () => ({
-        t: (key: string, values?: object) => (values ? `${key} ${JSON.stringify(values)}` : key),
-    }),
-}));
+vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
+vi.mock('react-i18next', () => import('__tests/mocks/reactI18next'));
 
 describe('useConnectionAlertView', () => {
     beforeAll(() => {
@@ -43,19 +38,19 @@ describe('useConnectionAlertView', () => {
     });
 
     it('counts the seconds down to the next attempt', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
-        expect(useConnectionAlertView().title).toBe('connection.closed {"port":4455,"retry":"connection.retryIn {\\"seconds\\":3}"}');
+        expect(useConnectionAlertView().title).toBe('connection.closed 4455 connection.retryIn 3');
     });
 
     it('says it is retrying once the attempt is running', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(RETRYING_STATE));
+        storeState.mockReturnValue(RETRYING_STATE);
 
-        expect(useConnectionAlertView().title).toBe('connection.closed {"port":4455,"retry":"connection.retrying"}');
+        expect(useConnectionAlertView().title).toBe('connection.closed 4455 connection.retrying');
     });
 
     it('shows the connecting text before the first failure', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(CONNECTING_STATE));
+        storeState.mockReturnValue(CONNECTING_STATE);
 
         expect(useConnectionAlertView()).toEqual(CONNECTING_ALERT);
     });

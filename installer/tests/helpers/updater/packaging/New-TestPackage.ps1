@@ -5,7 +5,7 @@ function New-TestPackage {
         [switch]$WithoutBridge
     )
 
-    $source = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+    $source = New-TestRoot
     $package = Join-Path $source "streamoscope-$Version"
     $randomBytes = New-Object byte[] 300000
 

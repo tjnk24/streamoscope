@@ -41,7 +41,7 @@ function Get-ObsChanges {
     }
 
     if ($dock.Changed) {
-        $docksFile.Text = Set-IniValue -Text $docksFile.Text -Section 'BasicWindow' -Key 'ExtraBrowserDocks' -Value $dock.Json
+        $docksFile.Text = Set-IniValue -Text $docksFile.Text -Section 'BasicWindow' -Key 'ExtraBrowserDocks' -Value $dock.Text
         $docksFile.Description += 'browser dock'
     }
 

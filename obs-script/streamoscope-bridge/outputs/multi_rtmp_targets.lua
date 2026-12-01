@@ -2,45 +2,31 @@ local ffi = require('ffi')
 
 local consts = require('streamoscope-bridge.consts')
 local OutputFingerprint = require('streamoscope-bridge.outputs.output_fingerprint')
-local text_file = require('streamoscope-bridge.utils.text_file')
-local wide_string = require('streamoscope-bridge.utils.wide_string')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local c_pointer = require('streamoscope-bridge.utils.obs.c_pointer')
+local libobs = require('streamoscope-bridge.utils.obs.libobs')
+local wide_string = require('streamoscope-bridge.utils.windows.wide_string')
 
 local MultiRtmpTargets = {}
 
 MultiRtmpTargets.__index = MultiRtmpTargets
 
 local function define_types()
-    local declarations = {
+    libobs.declare({
         'void *obs_data_create_from_json_file(const char *path);',
-        'void obs_data_release(void *data);',
         'void *obs_data_get_array(void *data, const char *name);',
         'void *obs_data_get_obj(void *data, const char *name);',
-        'const char *obs_data_get_string(void *data, const char *name);',
         'bool obs_data_get_bool(void *data, const char *name);',
         'bool obs_data_has_user_value(void *data, const char *name);',
         'size_t obs_data_array_count(void *array);',
         'void *obs_data_array_item(void *array, size_t index);',
         'void obs_data_array_release(void *array);',
-        'char *obs_frontend_get_current_profile_path(void);',
-        'void bfree(void *pointer);',
         'void *obs_get_module(const char *name);',
         'const char *obs_get_module_binary_path(void *module);',
         'uint32_t GetFileVersionInfoSizeW(const uint16_t *path, uint32_t *handle);',
         'int GetFileVersionInfoW(const uint16_t *path, uint32_t handle, uint32_t length, void *data);',
         'int VerQueryValueW(const void *block, const uint16_t *subBlock, void **buffer, uint32_t *length);',
-    }
-
-    for _index, declaration in ipairs(declarations) do
-        pcall(ffi.cdef, declaration)
-    end
-end
-
-local function take_text(pointer)
-    if pointer ~= nil and pointer[0] ~= 0 then
-        return pointer
-    end
-
-    return nil
+    })
 end
 
 local function read_config_path(self)
@@ -48,17 +34,9 @@ local function read_config_path(self)
         return nil
     end
 
-    local pointer = self.frontend.obs_frontend_get_current_profile_path()
+    local profile_path = libobs.take_text(self.libobs, self.frontend.obs_frontend_get_current_profile_path())
 
-    if pointer == nil then
-        return nil
-    end
-
-    local profile_path = ffi.string(pointer)
-
-    self.libobs.bfree(pointer)
-
-    if profile_path == '' then
+    if profile_path == nil or profile_path == '' then
         return nil
     end
 
@@ -106,9 +84,9 @@ local function read_plugin_version(self)
         return nil
     end
 
-    local binary_path = take_text(self.libobs.obs_get_module_binary_path(module))
+    local binary_path = c_pointer.read_non_empty_text(self.libobs.obs_get_module_binary_path(module))
 
-    return binary_path ~= nil and read_file_version(ffi.string(binary_path)) or nil
+    return binary_path ~= nil and read_file_version(binary_path) or nil
 end
 
 local function report_unreadable(self, is_unreadable)
@@ -133,20 +111,18 @@ local function describe_target(self, item)
         return nil
     end
 
-    local server = take_text(self.libobs.obs_data_get_string(service, 'server'))
+    local server = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(service, 'server'))
     local described = nil
 
     if server ~= nil then
-        local full_server = ffi.string(server)
-        local title = take_text(self.libobs.obs_data_get_string(item, 'name'))
-        local key = take_text(self.libobs.obs_data_get_string(service, 'key')) or ''
-        local token = take_text(self.libobs.obs_data_get_string(service, 'bearer_token')) or ''
+        local key = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'key')) or ''
+        local token = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'bearer_token')) or ''
 
         described = {
-            id = self.fingerprint:compute({full_server, key, token}),
+            id = self.fingerprint:compute({server, key, token}),
             key_id = self.fingerprint:compute_key(key, token),
-            server = full_server,
-            title = title ~= nil and ffi.string(title) or nil,
+            server = server,
+            title = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(item, 'name')),
         }
     end
 
@@ -216,9 +192,9 @@ function MultiRtmpTargets.new(journal)
 
     define_types()
 
-    local libobs_loaded, libobs = pcall(ffi.load, 'obs')
+    local library, frontend = libobs.load()
 
-    if not libobs_loaded then
+    if library == nil then
         return self
     end
 
@@ -228,10 +204,8 @@ function MultiRtmpTargets.new(journal)
         return self
     end
 
-    local frontend_loaded, frontend = pcall(ffi.load, 'obs-frontend-api')
-
-    self.libobs = libobs
-    self.frontend = frontend_loaded and frontend or nil
+    self.libobs = library
+    self.frontend = frontend
     self.fingerprint = fingerprint
 
     return self

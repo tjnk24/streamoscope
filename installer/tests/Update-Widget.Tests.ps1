@@ -1,10 +1,11 @@
 BeforeAll {
     $updaterDirectory = Join-Path $PSScriptRoot '..\updater'
 
-    Get-ChildItem -LiteralPath (Join-Path $updaterDirectory 'UpdateWidget') -Filter '*.ps1' -Recurse | ForEach-Object { . $_.FullName }
-    . (Join-Path $PSScriptRoot '..\ConfigureObs\paths\Find-ObsDirectory.ps1')
-    . (Join-Path $PSScriptRoot 'helpers\consts.ps1')
-    Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'helpers\updater') -Filter '*.ps1' -Recurse | ForEach-Object { . $_.FullName }
+    . (Join-Path $PSScriptRoot 'helpers\Import-Sources.ps1') -SourcePaths @(
+        (Join-Path $updaterDirectory 'UpdateWidget'),
+        (Join-Path $PSScriptRoot '..\ConfigureObs\paths\Find-ObsDirectory.ps1'),
+        (Join-Path $PSScriptRoot 'helpers\updater')
+    )
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
 

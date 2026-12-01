@@ -21,8 +21,5 @@ function Write-UpdateStatus {
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
     }
 
-    $temporaryPath = "$Path.tmp"
-
-    [System.IO.File]::WriteAllText($temporaryPath, ($status | ConvertTo-Json -Compress), [System.Text.UTF8Encoding]::new($false))
-    Move-Item -LiteralPath $temporaryPath -Destination $Path -Force
+    Write-Utf8File -Path $Path -Text ($status | ConvertTo-Json -Compress)
 }

@@ -1,19 +1,17 @@
-import type {SpawnOptions} from 'node:child_process';
+import type {SpawnOptions, SpawnSyncOptions} from 'node:child_process';
 import path from 'node:path';
 
-import {ROOT_DIRECTORY} from '../packageRelease/consts.ts';
+import {ROOT_DIRECTORY} from '../common/consts.ts';
+import type {VerifiedDownloadDto} from '../common/VerifiedDownloadDto.ts';
 
 import type {BrokenFileDto, BrokenPartType} from './types/brokenRelease.ts';
 import type {DockCommandDto} from './types/dock.ts';
 import type {MultiRtmpConfigDto, MultiRtmpVideoParamDto} from './types/rtmp.ts';
 import type {ScenarioVersionsDto} from './types/ScenarioVersionsDto.ts';
-import type {StandArchiveDto} from './types/StandArchiveDto.ts';
 
 export const STAND_DIRECTORY = path.join(ROOT_DIRECTORY, '.test-stand');
 
 export const DOWNLOADS_DIRECTORY = path.join(STAND_DIRECTORY, 'downloads');
-
-export const WINDOWS_TAR = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
 
 export const POWERSHELL_ARGUMENTS: string[] = [
     '-NoProfile',
@@ -24,7 +22,7 @@ export const POWERSHELL_ARGUMENTS: string[] = [
 
 const OBS_VERSION = '33.0.1';
 
-export const OBS_ARCHIVE: StandArchiveDto = {
+export const OBS_ARCHIVE: VerifiedDownloadDto = {
     name: `OBS-Studio-${OBS_VERSION}-Windows-x64.zip`,
     url: `https://github.com/obsproject/obs-studio/releases/download/${OBS_VERSION}/OBS-Studio-${OBS_VERSION}-Windows-x64.zip`,
     sha256: '0d9436451c2d772b33428e3fdae9776f071895c335de17283176306fb72651d3',
@@ -32,7 +30,7 @@ export const OBS_ARCHIVE: StandArchiveDto = {
 
 const MEDIAMTX_VERSION = 'v1.21.3';
 
-export const MEDIAMTX_ARCHIVE: StandArchiveDto = {
+export const MEDIAMTX_ARCHIVE: VerifiedDownloadDto = {
     name: `mediamtx_${MEDIAMTX_VERSION}_windows_amd64.zip`,
     url: `https://github.com/bluenviron/mediamtx/releases/download/${MEDIAMTX_VERSION}/mediamtx_${MEDIAMTX_VERSION}_windows_amd64.zip`,
     sha256: 'b2f5246b07cb72961df03b8d5e8cad43dc657bcf3f49a87bb031bdf22721af74',
@@ -127,7 +125,7 @@ export const STAND_MAIN_BITRATE = 800;
 
 export const MULTI_RTMP_VERSION = '0.7.4.5';
 
-export const MULTI_RTMP_ARCHIVE: StandArchiveDto = {
+export const MULTI_RTMP_ARCHIVE: VerifiedDownloadDto = {
     name: `obs-multi-rtmp-${MULTI_RTMP_VERSION}-windows-x64.zip`,
     url: `https://github.com/sorayuki/obs-multi-rtmp/releases/download/${MULTI_RTMP_VERSION}/obs-multi-rtmp-${MULTI_RTMP_VERSION}-windows-x64.zip`,
     sha256: '5ddff9bedf9cf09534db6157a5c01f5eb0115ada042ad0c3fefb7ddc1e9af801',
@@ -500,6 +498,11 @@ export const SPAWN_OPTIONS: SpawnOptions = {
     cwd: MEDIAMTX_DIRECTORY,
     detached: true,
     stdio: 'ignore',
+};
+
+export const PACKAGING_OPTIONS: SpawnSyncOptions = {
+    shell: true,
+    stdio: ['ignore', 'ignore', 'inherit'],
 };
 
 export const GENERATE_ARGUMENTS: string[] = [

@@ -8,10 +8,7 @@ function Remove-BridgeScript {
     $scripts = Get-JsonMember -Node (Get-JsonMember -Node $root -Key 'modules') -Key 'scripts-tool'
 
     if ($null -eq $scripts -or $scripts.Kind -ne 'array') {
-        return [pscustomobject]@{
-            Text = $CollectionText
-            Changed = $false
-        }
+        return New-EditResult -Text $CollectionText
     }
 
     $kept = @($scripts.Items | Where-Object {
@@ -19,14 +16,8 @@ function Remove-BridgeScript {
     })
 
     if ($kept.Count -eq $scripts.Items.Count) {
-        return [pscustomobject]@{
-            Text = $CollectionText
-            Changed = $false
-        }
+        return New-EditResult -Text $CollectionText
     }
 
-    return [pscustomobject]@{
-        Text = Remove-JsonArrayItem -Text $CollectionText -Array $scripts -Kept $kept
-        Changed = $true
-    }
+    return New-EditResult -Text (Remove-JsonArrayItem -Text $CollectionText -Array $scripts -Kept $kept) -Changed
 }

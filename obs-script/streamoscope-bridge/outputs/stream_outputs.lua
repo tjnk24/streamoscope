@@ -2,6 +2,8 @@ local ffi = require('ffi')
 
 local consts = require('streamoscope-bridge.consts')
 local OutputFingerprint = require('streamoscope-bridge.outputs.output_fingerprint')
+local c_pointer = require('streamoscope-bridge.utils.obs.c_pointer')
+local libobs = require('streamoscope-bridge.utils.obs.libobs')
 
 local StreamOutputs = {}
 
@@ -14,8 +16,6 @@ local function define_types()
         void *obs_output_get_service(const void *output);
         const char *obs_service_get_connect_info(const void *service, uint32_t type);
         void *obs_service_get_settings(const void *service);
-        const char *obs_data_get_string(void *data, const char *name);
-        void obs_data_release(void *data);
         bool obs_output_active(const void *output);
         uint64_t obs_output_get_total_bytes(const void *output);
         int obs_output_get_frames_dropped(const void *output);
@@ -32,10 +32,10 @@ local function define_types()
 end
 
 local function read_service_server(self, service)
-    local server = self.libobs.obs_service_get_connect_info(service, consts.SERVER_URL_INFO)
+    local server = c_pointer.read_non_empty_text(self.libobs.obs_service_get_connect_info(service, consts.SERVER_URL_INFO))
 
-    if server ~= nil and server[0] ~= 0 then
-        return ffi.string(server)
+    if server ~= nil then
+        return server
     end
 
     local settings = self.libobs.obs_service_get_settings(service)
@@ -44,30 +44,21 @@ local function read_service_server(self, service)
         return nil
     end
 
-    local setting = self.libobs.obs_data_get_string(settings, 'server')
-    local result = setting ~= nil and ffi.string(setting) or nil
+    local result = c_pointer.read_text(self.libobs.obs_data_get_string(settings, 'server'))
 
     self.libobs.obs_data_release(settings)
 
     return result
 end
 
-local function take_text(pointer)
-    if pointer ~= nil and pointer[0] ~= 0 then
-        return pointer
-    end
-
-    return nil
-end
-
 local function read_secret(self, service, settings, info_type, setting_name)
-    local from_service = take_text(self.libobs.obs_service_get_connect_info(service, info_type))
+    local from_service = c_pointer.non_empty_text(self.libobs.obs_service_get_connect_info(service, info_type))
 
     if from_service ~= nil or settings == nil then
         return from_service or ''
     end
 
-    return take_text(self.libobs.obs_data_get_string(settings, setting_name)) or ''
+    return c_pointer.non_empty_text(self.libobs.obs_data_get_string(settings, setting_name)) or ''
 end
 
 local function fingerprint_service(self, service, server)
@@ -107,7 +98,7 @@ local function visit_output(self, output)
         return
     end
 
-    local name = self.libobs.obs_output_get_name(output)
+    local name = c_pointer.read_text(self.libobs.obs_output_get_name(output))
 
     if name ~= nil then
         local server = read_service_server(self, service)
@@ -115,7 +106,7 @@ local function visit_output(self, output)
         local fingerprint, key_fingerprint = fingerprint_service(self, service, server)
 
         self.found[#self.found + 1] = {
-            name = ffi.string(name),
+            name = name,
             server = server,
             id = fingerprint,
             key_id = key_fingerprint,
@@ -135,17 +126,16 @@ function StreamOutputs.new()
 
     define_types()
 
-    local libobs_loaded, libobs = pcall(ffi.load, 'obs')
+    local library, frontend = libobs.load()
 
-    if not libobs_loaded then
+    if library == nil then
         return self
     end
 
     local fingerprint_created, fingerprint = pcall(OutputFingerprint.new)
-    local frontend_loaded, frontend = pcall(ffi.load, 'obs-frontend-api')
 
-    self.libobs = libobs
-    self.frontend = frontend_loaded and frontend or nil
+    self.libobs = library
+    self.frontend = frontend
     self.fingerprint = fingerprint_created and fingerprint or nil
     self.visit = ffi.cast('bool (*)(void *, void *)', function(_param, output)
         visit_output(self, output)

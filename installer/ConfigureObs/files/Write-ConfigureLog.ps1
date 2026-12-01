@@ -11,5 +11,5 @@ function Write-ConfigureLog {
 
     $line = '{0:yyyy-MM-dd HH:mm:ss} [{1}] {2}' -f (Get-Date), $PID, (Hide-UserPath -Text $Message)
 
-    [System.IO.File]::AppendAllText($script:ConfigureLogPath, $line + [Environment]::NewLine, [System.Text.UTF8Encoding]::new($false))
+    [System.IO.File]::AppendAllText($script:ConfigureLogPath, $line + [Environment]::NewLine, $script:Utf8WithoutBom)
 }

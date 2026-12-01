@@ -1,12 +1,6 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local text_file = require('streamoscope-bridge.utils.text_file')
-local environment = require('streamoscope-bridge.utils.environment')
-local process = require('streamoscope-bridge.utils.process')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local environment = require('streamoscope-bridge.utils.windows.environment')
+local process = require('streamoscope-bridge.utils.windows.process')
 
 local opened_command_line = 'nothing'
 

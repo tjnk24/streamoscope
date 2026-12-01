@@ -1,7 +1,5 @@
 import {isHTTPError} from 'ky';
 import {
-    afterEach,
-    beforeEach,
     describe,
     expect,
     it,
@@ -14,6 +12,7 @@ import {JournalLevelEnum} from '__types/journal';
 import {releasesApi} from '../ReleasesApi';
 
 import {GITHUB_RELEASE, LATEST_RELEASE_URL} from './consts';
+import {fetchMock} from './fetchMock';
 
 vi.mock('__services/journal/journalService', () => ({
     journalService: {
@@ -21,19 +20,7 @@ vi.mock('__services/journal/journalService', () => ({
     },
 }));
 
-const fetchMock = vi.fn<typeof fetch>();
-
 describe('releasesApi', () => {
-    beforeEach(() => {
-        vi.stubGlobal('fetch', fetchMock);
-    });
-
-    afterEach(() => {
-        fetchMock.mockReset();
-        vi.mocked(journalService.log).mockClear();
-        vi.unstubAllGlobals();
-    });
-
     it('asks GitHub for the latest release as JSON and hands the answer over as is', async () => {
         fetchMock.mockResolvedValueOnce(Response.json(GITHUB_RELEASE));
 

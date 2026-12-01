@@ -4,7 +4,6 @@ import {
     PropsWithChildren,
 } from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {useSelector} from 'react-redux';
 import {
     describe,
     expect,
@@ -12,7 +11,7 @@ import {
     vi,
 } from 'vitest';
 
-import {BaseStore} from '__reducers';
+import {storeState} from '__tests/mocks/reactRedux';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 
 import type {Props as CongestionProgressProps} from '../../../../components/congestion-progress/types';
@@ -38,23 +37,9 @@ import {
 
 const {Source, Timecode, Recent, Congestion} = OutputStatKeyEnum;
 
-vi.mock('react-redux', () => ({useSelector: vi.fn()}));
-
-vi.mock('react-i18next', () => ({
-    useTranslation: () => ({
-        t: (key: string) => key,
-        i18n: {
-            language: 'en',
-        },
-    }),
-}));
-
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-    t: (key: string) => key,
-}));
+vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
+vi.mock('react-i18next', () => import('__tests/mocks/reactI18next'));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 vi.mock('antd', () => ({
     Tag: ({children}: PropsWithChildren) => children,
@@ -77,7 +62,7 @@ vi.mock('../../../../components/congestion-progress', () => ({
 
 describe('useOutputCardView', () => {
     it('shows the bitrate, time on air, dropped frames, recent drops and congestion of a live output', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -94,7 +79,7 @@ describe('useOutputCardView', () => {
     });
 
     it('shows a plain zero when nothing dropped in the last minute', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(NO_RECENT_DROPS_STATE));
+        storeState.mockReturnValue(NO_RECENT_DROPS_STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
         const recentItem = view.items.find(({key}) => key === Recent);
@@ -104,7 +89,7 @@ describe('useOutputCardView', () => {
     });
 
     it('shows the bitrate as loading until the second sample', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(FIRST_SAMPLE_STATE));
+        storeState.mockReturnValue(FIRST_SAMPLE_STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -112,7 +97,7 @@ describe('useOutputCardView', () => {
     });
 
     it('says reconnecting in the warning colour while the output reconnects', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(RECONNECTING_STATE));
+        storeState.mockReturnValue(RECONNECTING_STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -120,7 +105,7 @@ describe('useOutputCardView', () => {
     });
 
     it('shows only the source of a plugin stream before its first stream', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         const view = useOutputCardView(PLUGIN_TARGET);
 
@@ -137,7 +122,7 @@ describe('useOutputCardView', () => {
     });
 
     it('leaves out the rows and the status the streamer hid', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(HIDDEN_ROWS_STATE));
+        storeState.mockReturnValue(HIDDEN_ROWS_STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -147,7 +132,7 @@ describe('useOutputCardView', () => {
     });
 
     it('drops the drag handle when the only other card is hidden', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(HIDDEN_CARD_STATE));
+        storeState.mockReturnValue(HIDDEN_CARD_STATE);
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -155,7 +140,7 @@ describe('useOutputCardView', () => {
     });
 
     it('remembers the platform and stream title of the card it hides', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         const view = useOutputCardView(PLUGIN_TARGET);
 

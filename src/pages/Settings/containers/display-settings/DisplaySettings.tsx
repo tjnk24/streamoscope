@@ -1,10 +1,5 @@
 import {BgColorsOutlined, GlobalOutlined} from '@ant-design/icons';
-import {
-    Flex,
-    Select,
-    Typography,
-} from 'antd';
-import {useId} from 'react';
+import {Flex} from 'antd';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
@@ -14,19 +9,15 @@ import {languageService} from '__services/languageService';
 import {LanguageEnum} from '__types/i18n/language';
 import {ThemeModeEnum} from '__types/theme';
 
-import {LANGUAGE_OPTIONS, THEME_MODE_TEXTS} from './consts';
+import LabeledSelect from '../../components/labeled-select';
 
-import style from './style.module.scss';
+import {LANGUAGE_OPTIONS, THEME_MODE_TEXTS} from './consts';
 
 const DisplaySettings = () => {
     const language = useSelector(settingsLanguageSelector);
     const themeMode = useSelector(settingsThemeModeSelector);
 
     const {t} = useTranslation();
-
-    const languageSelectId = useId();
-
-    const themeModeSelectId = useId();
 
     const themeModeOptions = Object.values(ThemeModeEnum).map(mode => ({
         value: mode,
@@ -38,47 +29,21 @@ const DisplaySettings = () => {
             gap="large"
             wrap
         >
-            <Flex
-                gap="small"
-                vertical
-            >
-                <label htmlFor={languageSelectId}>
-                    <Typography.Text>
-                        <GlobalOutlined className={style.labelIcon}/>
+            <LabeledSelect<LanguageEnum>
+                icon={GlobalOutlined}
+                label={t('settings.languageLabel')}
+                value={languageService.resolveLanguage(language)}
+                options={LANGUAGE_OPTIONS}
+                onChange={languageService.setLanguage}
+            />
 
-                        {t('settings.languageLabel')}
-                    </Typography.Text>
-                </label>
-
-                <Select<LanguageEnum>
-                    id={languageSelectId}
-                    className={style.select}
-                    value={languageService.resolveLanguage(language)}
-                    options={LANGUAGE_OPTIONS}
-                    onChange={languageService.setLanguage}
-                />
-            </Flex>
-
-            <Flex
-                gap="small"
-                vertical
-            >
-                <label htmlFor={themeModeSelectId}>
-                    <Typography.Text>
-                        <BgColorsOutlined className={style.labelIcon}/>
-
-                        {t('settings.themeLabel')}
-                    </Typography.Text>
-                </label>
-
-                <Select<ThemeModeEnum>
-                    id={themeModeSelectId}
-                    className={style.select}
-                    value={themeMode}
-                    options={themeModeOptions}
-                    onChange={commonActions.settings.setThemeMode}
-                />
-            </Flex>
+            <LabeledSelect<ThemeModeEnum>
+                icon={BgColorsOutlined}
+                label={t('settings.themeLabel')}
+                value={themeMode}
+                options={themeModeOptions}
+                onChange={commonActions.settings.setThemeMode}
+            />
         </Flex>
     );
 };

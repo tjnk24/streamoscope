@@ -6,7 +6,7 @@ function Remove-BrowserDock {
     )
 
     if ([string]::IsNullOrWhiteSpace($DocksJson)) {
-        return [pscustomobject]@{Json = $DocksJson; Changed = $false}
+        return New-EditResult -Text $DocksJson
     }
 
     $docks = Read-JsonDocument -Text $DocksJson
@@ -24,11 +24,8 @@ function Remove-BrowserDock {
     })
 
     if ($kept.Count -eq $docks.Items.Count) {
-        return [pscustomobject]@{Json = $DocksJson; Changed = $false}
+        return New-EditResult -Text $DocksJson
     }
 
-    return [pscustomobject]@{
-        Json = Remove-JsonArrayItem -Text $DocksJson -Array $docks -Kept $kept
-        Changed = $true
-    }
+    return New-EditResult -Text (Remove-JsonArrayItem -Text $DocksJson -Array $docks -Kept $kept) -Changed
 }

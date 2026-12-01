@@ -7,11 +7,7 @@ import {
 
 import {formatPercent} from '../formatPercent';
 
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-}));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 describe('formatPercent', () => {
     it.each([

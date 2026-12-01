@@ -5,36 +5,31 @@ import uniq from 'lodash/uniq';
 
 import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
 import {RequestResultPairDto} from '__types/obs/requests';
-import {
-    ObsOutputListDto,
-    ObsProfileParameterDto,
-    ObsStreamServiceDto,
-} from '__types/obs/responses';
+import {ObsOutputListDto, ObsStreamServiceDto} from '__types/obs/responses';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
+import {getBridgeData} from '__utils/bridge/batch/getBridgeData';
 import {getConfiguredTargets} from '__utils/bridge/getConfiguredTargets';
 import {getMeasuredOutputs} from '__utils/bridge/getMeasuredOutputs';
-import {parseBridgeData} from '__utils/bridge/parseBridgeData';
 import {MAIN_OUTPUT_NAMES, MAIN_TARGET_KEY} from '__utils/consts';
-import {findResultData} from '__utils/requests/findResultData';
-import {isRequestOfType} from '__utils/requests/isRequestOfType';
+import {findResponseData} from '__utils/requests/results/findResponseData';
 
 import {detectPlatform} from '../detectPlatform';
 
 import {buildIdentifiedTargets} from './buildIdentifiedTargets';
 import {buildNamedTarget} from './buildNamedTarget';
 
-const {GetStreamServiceSettings, GetOutputList, GetProfileParameter} = ObsRequestTypeEnum;
+const {GetStreamServiceSettings, GetOutputList} = ObsRequestTypeEnum;
 
 export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[] | null => {
-    const service = findResultData<ObsStreamServiceDto>(pairs, isRequestOfType(GetStreamServiceSettings));
-    const outputList = findResultData<ObsOutputListDto>(pairs, isRequestOfType(GetOutputList));
+    const service = findResponseData<ObsStreamServiceDto>(pairs, GetStreamServiceSettings);
+    const outputList = findResponseData<ObsOutputListDto>(pairs, GetOutputList);
 
     if (!service || !outputList) {
         return null;
     }
 
     const outputs = outputList.outputs || [];
-    const bridgeData = parseBridgeData(findResultData<ObsProfileParameterDto>(pairs, isRequestOfType(GetProfileParameter)));
+    const bridgeData = getBridgeData(pairs);
     const bridgeServers = bridgeData && new Map(bridgeData.outputs.map(({name, server}) => [name, server]));
     const measuredOutputs = groupBy(getMeasuredOutputs(bridgeData), 'name');
     const configuredTargets = getConfiguredTargets(bridgeData);

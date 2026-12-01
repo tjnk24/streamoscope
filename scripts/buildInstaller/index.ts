@@ -1,22 +1,21 @@
-import {spawnSync} from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
 
 import {getBuildLabel} from '../../rspack/init/getBuildLabel.ts';
+import {assertPackageExists} from '../common/assertPackageExists.ts';
 import {
+    INHERITED_OUTPUT,
     PACKAGE_DIRECTORY,
     RELEASE_DIRECTORY,
     ROOT_DIRECTORY,
     VERSION,
-} from '../packageRelease/consts.ts';
+} from '../common/consts.ts';
+import {runOrThrow} from '../common/runOrThrow.ts';
 
 import {ensureMinisign} from './ensureMinisign.ts';
 import {findCompiler} from './findCompiler.ts';
 import {stageTestUpdater} from './stageTestUpdater.ts';
 
-if (!fs.existsSync(PACKAGE_DIRECTORY)) {
-    throw new Error(`${path.relative(ROOT_DIRECTORY, PACKAGE_DIRECTORY)} is missing, run npm run package:release first`);
-}
+assertPackageExists();
 
 const minisign = await ensureMinisign();
 
@@ -45,11 +44,7 @@ const compilerArguments: string[] = [
     path.join(ROOT_DIRECTORY, 'installer', 'streamoscope.iss'),
 ];
 
-const result = spawnSync(findCompiler(), compilerArguments, {stdio: 'inherit'});
-
-if (result.status !== 0) {
-    throw new Error(`Inno Setup failed with exit code ${result.status}`);
-}
+runOrThrow(findCompiler(), compilerArguments, INHERITED_OUTPUT, 'Inno Setup failed');
 
 if (testServer) {
     console.log(`TEST BUILD: the dock and the updater take releases from ${testServer}`);

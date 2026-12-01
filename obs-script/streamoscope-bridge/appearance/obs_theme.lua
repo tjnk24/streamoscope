@@ -3,36 +3,24 @@ local ffi = require('ffi')
 local consts = require('streamoscope-bridge.consts')
 local theme_file = require('streamoscope-bridge.appearance.theme_file')
 local json = require('streamoscope-bridge.utils.json')
-local text_file = require('streamoscope-bridge.utils.text_file')
-local wide_string = require('streamoscope-bridge.utils.wide_string')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local c_pointer = require('streamoscope-bridge.utils.obs.c_pointer')
+local libobs = require('streamoscope-bridge.utils.obs.libobs')
+local wide_string = require('streamoscope-bridge.utils.windows.wide_string')
 
 local ObsTheme = {}
 
 ObsTheme.__index = ObsTheme
 
 local function define_types()
-    local declarations = {
+    libobs.declare({
         'void *obs_frontend_get_user_config(void);',
         'void *obs_frontend_get_app_config(void);',
         'void *obs_frontend_get_global_config(void);',
         'bool obs_frontend_is_theme_dark(void);',
-        'char *obs_frontend_get_current_profile_path(void);',
         'const char *config_get_string(void *config, const char *section, const char *name);',
-        'void bfree(void *pointer);',
         'uint32_t GetModuleFileNameW(void *module, uint16_t *buffer, uint32_t size);',
-    }
-
-    for _index, declaration in ipairs(declarations) do
-        pcall(ffi.cdef, declaration)
-    end
-end
-
-local function take_pointer(pointer)
-    if pointer == nil then
-        return nil
-    end
-
-    return pointer
+    })
 end
 
 local function call_optional(library, function_name)
@@ -63,18 +51,12 @@ local function read_config_text(self, config, section, name)
         return nil
     end
 
-    local pointer = self.libobs.config_get_string(config, section, name)
-
-    if pointer == nil or pointer[0] == 0 then
-        return nil
-    end
-
-    return ffi.string(pointer)
+    return c_pointer.read_non_empty_text(self.libobs.config_get_string(config, section, name))
 end
 
 local function read_user_config(self)
-    return take_pointer(call_optional(self.frontend, 'obs_frontend_get_user_config'))
-        or take_pointer(call_optional(self.frontend, 'obs_frontend_get_global_config'))
+    return c_pointer.non_null(call_optional(self.frontend, 'obs_frontend_get_user_config'))
+        or c_pointer.non_null(call_optional(self.frontend, 'obs_frontend_get_global_config'))
 end
 
 local function read_theme_id(self, user_config)
@@ -111,22 +93,18 @@ local function read_install_directory(self)
 end
 
 local function read_user_directory(self)
-    local app_config = take_pointer(call_optional(self.frontend, 'obs_frontend_get_app_config'))
+    local app_config = c_pointer.non_null(call_optional(self.frontend, 'obs_frontend_get_app_config'))
     local location = read_config_text(self, app_config, consts.OBS_LOCATIONS_SECTION, consts.OBS_CONFIGURATION_LOCATION_NAME)
 
     if location ~= nil then
         return strip_trailing_separator(resolve_path(self, location)) .. consts.OBS_THEME_USER_DIRECTORY
     end
 
-    local profile_pointer = take_pointer(call_optional(self.frontend, 'obs_frontend_get_current_profile_path'))
+    local profile_path = libobs.take_text(self.libobs, call_optional(self.frontend, 'obs_frontend_get_current_profile_path'))
 
-    if profile_pointer == nil then
+    if profile_path == nil then
         return nil
     end
-
-    local profile_path = ffi.string(profile_pointer)
-
-    self.libobs.bfree(profile_pointer)
 
     local config_directory = string.match(strip_trailing_separator(resolve_path(self, profile_path)), consts.OBS_THEME_THREE_LEVELS_UP_PATTERN)
 
@@ -268,14 +246,13 @@ function ObsTheme.new()
 
     define_types()
 
-    local libobs_loaded, libobs = pcall(ffi.load, 'obs')
-    local frontend_loaded, frontend = pcall(ffi.load, 'obs-frontend-api')
+    local library, frontend = libobs.load()
 
-    if not libobs_loaded or not frontend_loaded then
+    if library == nil or frontend == nil then
         return self
     end
 
-    self.libobs = libobs
+    self.libobs = library
     self.frontend = frontend
     self.program_path = read_program_path()
     self.dock_file_path = read_dock_file_path()

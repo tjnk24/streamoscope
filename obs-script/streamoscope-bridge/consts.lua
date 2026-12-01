@@ -160,12 +160,14 @@ return {
     MACHINE_GUID_MAX_CHARACTERS = 64,
     RRF_RT_REG_SZ = 0x00000002,
     RRF_SUBKEY_WOW6464KEY = 0x00010000,
-    COUNTER_PATHS = {
+    GPU_COUNTER_PATHS = {
         engine = '\\GPU Engine(*)\\Utilization Percentage',
         dedicated = '\\GPU Adapter Memory(*)\\Dedicated Usage',
         shared = '\\GPU Adapter Memory(*)\\Shared Usage',
     },
-    CPU_COUNTER_PATH = '\\Processor Information(_Total)\\% Processor Utility',
+    CPU_COUNTER_PATHS = {
+        usage = '\\Processor Information(_Total)\\% Processor Utility',
+    },
     PDH_FORMAT_DOUBLE_UNCAPPED = 0x8200,
     PDH_MORE_DATA = -2147481646,
     PDH_VALID_DATA_STATUSES = {[0] = true, [1] = true},

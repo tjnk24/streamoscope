@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import {INSTALLER_DIRECTORY} from '../../packageRelease/consts.ts';
+import {INSTALLER_DIRECTORY} from '../../common/consts.ts';
 import {DOCK_LOADER_VERSION_LINE, INSTALL_DIRECTORY} from '../consts.ts';
 
 export const setDockLoaderDelay = (delayMs: number) => {

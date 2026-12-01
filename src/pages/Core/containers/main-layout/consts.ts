@@ -1,3 +1,4 @@
+import {ActionToastOptionsDto} from '__types/app/actionToast';
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 
 import {ConnectionBadgeDto} from './types';
@@ -33,6 +34,8 @@ export const CONNECTION_BADGES: Record<ConnectionStatusEnum, ConnectionBadgeDto>
     },
 };
 
-export const UPDATED_TOAST_KEY = 'updated';
-
-export const UPDATED_TOAST_DURATION_SEC = 8;
+export const UPDATED_TOAST: ActionToastOptionsDto = {
+    key: 'updated',
+    type: 'success',
+    duration: 8,
+};

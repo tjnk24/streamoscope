@@ -1,10 +1,3 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local ffi = require('ffi')
 local OutputFingerprint = require('streamoscope-bridge.outputs.output_fingerprint')
 
 stub_outputs[1] = {

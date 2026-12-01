@@ -1,6 +1,4 @@
 import {
-    afterEach,
-    beforeEach,
     describe,
     expect,
     it,
@@ -14,6 +12,7 @@ import {
     RELEASES_QUERY,
     RELEASES_URL,
 } from './consts';
+import {fetchMock} from './fetchMock';
 
 vi.mock('__services/journal/journalService', () => ({
     journalService: {
@@ -21,18 +20,7 @@ vi.mock('__services/journal/journalService', () => ({
     },
 }));
 
-const fetchMock = vi.fn<typeof fetch>();
-
 describe('releaseNotesApi', () => {
-    beforeEach(() => {
-        vi.stubGlobal('fetch', fetchMock);
-    });
-
-    afterEach(() => {
-        fetchMock.mockReset();
-        vi.unstubAllGlobals();
-    });
-
     it('asks GitHub for the releases with the given query as JSON and hands the answer over as is', async () => {
         fetchMock.mockResolvedValueOnce(Response.json([GITHUB_RELEASE]));
 

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import {ROOT_DIRECTORY} from '../../packageRelease/consts.ts';
+import {ROOT_DIRECTORY} from '../../common/consts.ts';
 import {PROJECT_COPY_DIRECTORY, PROJECT_COPY_SKIPPED_NAMES} from '../consts.ts';
 
 import {removeProjectCopy} from './removeProjectCopy.ts';

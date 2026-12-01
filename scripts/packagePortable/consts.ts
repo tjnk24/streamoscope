@@ -4,7 +4,7 @@ import {
     INSTALLER_DIRECTORY,
     RELEASE_DIRECTORY,
     VERSION,
-} from '../packageRelease/consts.ts';
+} from '../common/consts.ts';
 
 export const PORTABLE_DIRECTORY = path.join(RELEASE_DIRECTORY, `streamoscope-portable-${VERSION}`);
 

@@ -2,14 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {
-    BRIDGE_SOURCE_DIRECTORY,
-    BRIDGE_TESTS_DIRECTORY,
-    FONT_LICENSE_SOURCE,
-    FONT_LICENSE_TARGET,
     INSTALLER_DIRECTORY,
     PACKAGE_DIRECTORY,
     RELEASE_DIRECTORY,
     ROOT_DIRECTORY,
+} from '../common/consts.ts';
+
+import {
+    BRIDGE_SOURCE_DIRECTORY,
+    BRIDGE_TESTS_DIRECTORY,
+    FONT_LICENSE_SOURCE,
+    FONT_LICENSE_TARGET,
     UPDATER_SOURCE_DIRECTORY,
     UPDATER_TARGET_DIRECTORY,
 } from './consts.ts';

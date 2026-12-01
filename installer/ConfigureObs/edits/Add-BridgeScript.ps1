@@ -14,12 +14,7 @@ function Add-BridgeScript {
     $modules = Get-JsonMember -Node $root -Key 'modules'
 
     if ($null -eq $modules) {
-        $separator = if ($root.Members.Count -gt 0) { ', ' } else { '' }
-
-        return [pscustomobject]@{
-            Text = $CollectionText.Insert($root.Start + 1, '"modules": {"scripts-tool": [' + $entry + ']}' + $separator)
-            Changed = $true
-        }
+        return New-EditResult -Text (Add-JsonMember -Text $CollectionText -Object $root -Member ('"modules": {"scripts-tool": [' + $entry + ']}')) -Changed
     }
 
     if ($modules.Kind -ne 'object') {
@@ -29,12 +24,7 @@ function Add-BridgeScript {
     $scripts = Get-JsonMember -Node $modules -Key 'scripts-tool'
 
     if ($null -eq $scripts) {
-        $separator = if ($modules.Members.Count -gt 0) { ', ' } else { '' }
-
-        return [pscustomobject]@{
-            Text = $CollectionText.Insert($modules.Start + 1, '"scripts-tool": [' + $entry + ']' + $separator)
-            Changed = $true
-        }
+        return New-EditResult -Text (Add-JsonMember -Text $CollectionText -Object $modules -Member ('"scripts-tool": [' + $entry + ']')) -Changed
     }
 
     if ($scripts.Kind -ne 'array') {
@@ -43,10 +33,7 @@ function Add-BridgeScript {
 
     foreach ($existingScript in $scripts.Items) {
         if (Test-SamePath -First (Get-JsonMember -Node $existingScript -Key 'path').Value -Second $ScriptPath) {
-            return [pscustomobject]@{
-                Text = $CollectionText
-                Changed = $false
-            }
+            return New-EditResult -Text $CollectionText
         }
     }
 
@@ -56,5 +43,5 @@ function Add-BridgeScript {
         $text = $CollectionText.Insert($scripts.Items[$scripts.Items.Count - 1].End, ', ' + $entry)
     }
 
-    return [pscustomobject]@{Text = $text; Changed = $true}
+    return New-EditResult -Text $text -Changed
 }

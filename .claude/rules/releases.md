@@ -24,7 +24,7 @@ paths:
 ## Сборка и публикация
 
 - **`npm run package:release`**: production-сборка (имена с хэшем содержимого, чтобы OBS не взял старое из кэша) и `release/streamoscope-<версия>/` с `dock/`, мостом, `updater/`, `configure-obs.ps1` с `ConfigureObs/` (её запускает деинсталлятор), `LICENSE`, `README.txt`, `compatibility.json`. `release` в git не попадает.
-  - Шаги `scripts/packageRelease` - `buildCompatibility` (помощники `readNumberFromSource`, `readRequiredRequests`, `readSourceFile` - в его папке), `copyReleaseFiles`, `writeReadme`, `writeCompatibility`.
+  - Шаги `scripts/packageRelease` - `buildCompatibility` (помощники `readNumberFromSource`, `readRequiredRequests`, `readSourceFile` - в его папке), `copyReleaseFiles`, `renderReadme` из `scripts/common`, `writeCompatibility`.
   - `README.txt` - шаблон `README.template.txt` с `{{version}}`.
 - **`npm run package:portable`** после `package:release` или `package:installer`: `release/streamoscope-portable-<версия>/` - раскладка установки с `minisign.exe` для ручной установки, которая обновляется сама (`docs/internals/installer.md`, «Портативная установка»).
 - **Заметки выпуска - английский, после `---` русский.** После публикации обе ссылки на скачивание в README (кнопка **Download** и **Download the latest version** в первом шаге установки) переводятся на установщик нового выпуска (`releases/download/v<версия>/streamoscope-setup-<версия>.exe`), коммит и пуш - частью выпуска (решение пользователя: кнопка всегда сразу скачивает свежую версию; раньше публикации ссылка вела бы в никуда).

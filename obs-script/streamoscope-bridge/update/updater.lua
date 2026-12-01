@@ -1,8 +1,9 @@
 local consts = require('streamoscope-bridge.consts')
-local environment = require('streamoscope-bridge.utils.environment')
-local process = require('streamoscope-bridge.utils.process')
-local profile_parameter = require('streamoscope-bridge.utils.profile_parameter')
-local text_file = require('streamoscope-bridge.utils.text_file')
+local paths = require('streamoscope-bridge.utils.files.paths')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local profile_parameter = require('streamoscope-bridge.utils.obs.profile_parameter')
+local environment = require('streamoscope-bridge.utils.windows.environment')
+local process = require('streamoscope-bridge.utils.windows.process')
 
 local Updater = {}
 
@@ -41,17 +42,16 @@ local function confirm_version(self, version)
 end
 
 function Updater.new(journal)
-    local local_app_data = environment.get('LOCALAPPDATA')
-    local data_directory = local_app_data ~= nil and (local_app_data .. '\\' .. consts.UPDATE_DATA_DIRECTORY) or nil
+    local data_directory = paths.data_directory()
 
     return setmetatable({
-        script_path = string.gsub(script_path() .. '/' .. consts.UPDATE_SCRIPT_PATH, '/', '\\'),
-        signature_tool_path = string.gsub(script_path() .. '/' .. consts.UPDATE_SIGNATURE_TOOL_PATH, '/', '\\'),
-        trial_path = string.gsub(script_path() .. '/' .. consts.TRIAL_FILE_PATH, '/', '\\'),
-        healthy_version_path = string.gsub(script_path() .. '/' .. consts.HEALTHY_VERSION_FILE_PATH, '/', '\\'),
-        healthy_process_path = string.gsub(script_path() .. '/' .. consts.HEALTHY_PROCESS_FILE_PATH, '/', '\\'),
-        rolled_back_version_path = string.gsub(script_path() .. '/' .. consts.ROLLED_BACK_VERSION_FILE_PATH, '/', '\\'),
-        current_version_path = string.gsub(script_path() .. '/' .. consts.CURRENT_VERSION_FILE_PATH, '/', '\\'),
+        script_path = paths.install_path(consts.UPDATE_SCRIPT_PATH),
+        signature_tool_path = paths.install_path(consts.UPDATE_SIGNATURE_TOOL_PATH),
+        trial_path = paths.install_path(consts.TRIAL_FILE_PATH),
+        healthy_version_path = paths.install_path(consts.HEALTHY_VERSION_FILE_PATH),
+        healthy_process_path = paths.install_path(consts.HEALTHY_PROCESS_FILE_PATH),
+        rolled_back_version_path = paths.install_path(consts.ROLLED_BACK_VERSION_FILE_PATH),
+        current_version_path = paths.install_path(consts.CURRENT_VERSION_FILE_PATH),
         data_directory = data_directory,
         status_path = data_directory ~= nil and (data_directory .. '\\' .. consts.UPDATE_STATUS_FILE) or nil,
         auto_update_path = data_directory ~= nil and (data_directory .. '\\' .. consts.AUTO_UPDATE_FILE) or nil,

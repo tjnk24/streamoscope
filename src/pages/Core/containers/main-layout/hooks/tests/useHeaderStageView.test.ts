@@ -1,4 +1,3 @@
-import {useSelector} from 'react-redux';
 import {
     describe,
     expect,
@@ -6,7 +5,7 @@ import {
     vi,
 } from 'vitest';
 
-import {BaseStore} from '__reducers';
+import {storeState} from '__tests/mocks/reactRedux';
 
 import {useHeaderStageView} from '../useHeaderStageView';
 
@@ -19,41 +18,41 @@ import {
     TWO_MISSING_CHECKS_STATE,
 } from './consts';
 
-vi.mock('react-redux', () => ({useSelector: vi.fn()}));
+vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
 
 describe('useHeaderStageView', () => {
     it('shows nothing once everything is loaded', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         expect(useHeaderStageView().stageKey).toBeNull();
     });
 
     it('shows nothing while OBS is not connected', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(CONNECTING_STATE));
+        storeState.mockReturnValue(CONNECTING_STATE);
 
         expect(useHeaderStageView().stageKey).toBeNull();
     });
 
     it('puts the scene collection switch first', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(SWITCHING_COLLECTION_STATE));
+        storeState.mockReturnValue(SWITCHING_COLLECTION_STATE);
 
         expect(useHeaderStageView().stageKey).toBe('header.switchingCollection');
     });
 
     it('waits for the first data before looking for the bridge', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(NO_DATA_STATE));
+        storeState.mockReturnValue(NO_DATA_STATE);
 
         expect(useHeaderStageView().stageKey).toBe('header.loadingData');
     });
 
     it('looks for the bridge until the missing checks run out', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(ONE_MISSING_CHECK_STATE));
+        storeState.mockReturnValue(ONE_MISSING_CHECK_STATE);
 
         expect(useHeaderStageView().stageKey).toBe('header.bridgeChecking');
     });
 
     it('stops looking once the notice is shown', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(TWO_MISSING_CHECKS_STATE));
+        storeState.mockReturnValue(TWO_MISSING_CHECKS_STATE);
 
         expect(useHeaderStageView().stageKey).toBeNull();
     });

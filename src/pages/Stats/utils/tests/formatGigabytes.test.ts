@@ -9,11 +9,7 @@ import {BYTES_IN_GIGABYTE} from '__utils/consts';
 
 import {formatGigabytes} from '../formatGigabytes';
 
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-}));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 describe('formatGigabytes', () => {
     it.each([

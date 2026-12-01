@@ -1,38 +1,12 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local ffi = require('ffi')
-local environment = require('streamoscope-bridge.utils.environment')
+local environment = require('streamoscope-bridge.utils.windows.environment')
 local Journal = require('streamoscope-bridge.journal.journal')
 local MultiRtmpTargets = require('streamoscope-bridge.outputs.multi_rtmp_targets')
 local publisher = require('streamoscope-bridge.publisher')
-local text_file = require('streamoscope-bridge.utils.text_file')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
 
 local array_metatable = {}
-local empty_text = ffi.new('char[1]')
 local documents = {}
 local module_path = nil
-
-local function to_fake_data(value)
-    if type(value) == 'string' then
-        return ffi.new('char[?]', #value + 1, value)
-    end
-
-    if type(value) ~= 'table' then
-        return value
-    end
-
-    local converted = {}
-
-    for field, field_value in pairs(value) do
-        converted[field] = to_fake_data(field_value)
-    end
-
-    return setmetatable(converted, getmetatable(value))
-end
 
 local function fake_array(items)
     return setmetatable(items, array_metatable)

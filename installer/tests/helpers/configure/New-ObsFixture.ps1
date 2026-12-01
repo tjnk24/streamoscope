@@ -19,7 +19,7 @@ function New-ObsFixture {
         Write-TextFile -Path $globalIni -Text $file.Text.Replace('__ROOT__', $root.Replace('\', '\\')) -HasBom $file.HasBom
     }
 
-    $install = Join-Path $root "$script:cyrillicFolder and spaces\streamoscope"
+    $install = Join-Path $root "$script:CyrillicFolder and spaces\streamoscope"
     New-Item -ItemType Directory -Path $install -Force | Out-Null
 
     return [pscustomobject]@{

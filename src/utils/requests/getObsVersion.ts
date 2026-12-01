@@ -4,11 +4,10 @@ import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
 import {RequestResultPairDto} from '__types/obs/requests';
 import {ObsVersionDto} from '__types/obs/responses';
 
-import {findResultData} from './findResultData';
-import {isRequestOfType} from './isRequestOfType';
+import {findResponseData} from './results/findResponseData';
 
 export const getObsVersion = (pairs: RequestResultPairDto[]): Nullable<ObsVersionDto> => {
-    const data = findResultData<ObsVersionDto>(pairs, isRequestOfType(ObsRequestTypeEnum.GetVersion));
+    const data = findResponseData<ObsVersionDto>(pairs, ObsRequestTypeEnum.GetVersion);
 
     if (!data) {
         return null;

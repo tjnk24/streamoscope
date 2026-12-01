@@ -24,7 +24,7 @@ function Add-BrowserDock {
 
         if ($dockUrl.Value -eq $Url) {
             return [pscustomobject]@{
-                Json = $DocksJson
+                Text = $DocksJson
                 Changed = $false
                 Uuid = $dockUuid
             }
@@ -32,7 +32,7 @@ function Add-BrowserDock {
 
         if ($dockUuid -eq $Uuid -and $null -ne $dockUrl) {
             return [pscustomobject]@{
-                Json = $DocksJson.Remove($dockUrl.Start, $dockUrl.End - $dockUrl.Start).Insert($dockUrl.Start, (ConvertTo-JsonText -Value $Url))
+                Text = $DocksJson.Remove($dockUrl.Start, $dockUrl.End - $dockUrl.Start).Insert($dockUrl.Start, (ConvertTo-JsonText -Value $Url))
                 Changed = $true
                 Uuid = $Uuid
             }
@@ -58,7 +58,7 @@ function Add-BrowserDock {
     }
 
     return [pscustomobject]@{
-        Json = $json
+        Text = $json
         Changed = $true
         Uuid = $Uuid
     }

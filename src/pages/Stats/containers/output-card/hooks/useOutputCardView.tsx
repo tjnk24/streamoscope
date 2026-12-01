@@ -8,11 +8,8 @@ import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
 import {ensureContrast} from '__utils/appearance/colors/ensureContrast';
-import {
-    FALLBACK_TITLE_KEYS,
-    GRAPHIC_MIN_CONTRAST,
-    OFF_OUTPUT_VIEW,
-} from '__utils/consts';
+import {GRAPHIC_MIN_CONTRAST, OFF_OUTPUT_VIEW} from '__utils/consts';
+import {getTargetTitle} from '__utils/targets/getTargetTitle';
 import {resolveTargetPlatform} from '__utils/targets/resolveTargetPlatform';
 
 import CongestionProgress from '../../../components/congestion-progress';
@@ -68,7 +65,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
         advices,
     } = outputs[target.key] || OFF_OUTPUT_VIEW;
 
-    const platformTitle = title ?? t(FALLBACK_TITLE_KEYS[origin]);
+    const platformTitle = getTargetTitle(title, origin, t);
 
     const shownTargetTitle = targetTitle && targetTitle.toLowerCase() !== platformTitle.toLowerCase()
         ? targetTitle

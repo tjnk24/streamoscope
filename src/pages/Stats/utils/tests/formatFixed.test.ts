@@ -7,11 +7,7 @@ import {
 
 import {formatFixed} from '../formatFixed';
 
-vi.mock('i18next', () => ({
-    default: {
-        language: 'en',
-    },
-}));
+vi.mock('i18next', () => import('__tests/mocks/i18next'));
 
 describe('formatFixed', () => {
     it.each([

@@ -15,11 +15,8 @@ import EnhancedButton from '__components/EnhancedButton';
 import EnhancedText from '__components/EnhancedText';
 import {settingsSelector} from '__selectors/settingsSelectors';
 import {GeneralStatKeyEnum, OutputStatKeyEnum} from '__types/stats/statKeys';
-import {
-    DEFAULT_SETTINGS,
-    FALLBACK_TITLE_KEYS,
-    VISIBILITY_SETTING_KEYS,
-} from '__utils/consts';
+import {DEFAULT_SETTINGS, VISIBILITY_SETTING_KEYS} from '__utils/consts';
+import {getTargetTitle} from '__utils/targets/getTargetTitle';
 
 import SwitchField from '../../components/switch-field';
 import {SETTINGS_BLOCK_GAP} from '../../consts';
@@ -108,7 +105,7 @@ const VisibilitySettings = () => {
                                             gap={6}
                                         >
                                             <EnhancedText>
-                                                {title ?? t(FALLBACK_TITLE_KEYS[origin])}
+                                                {getTargetTitle(title, origin, t)}
                                             </EnhancedText>
 
                                             {targetTitle && (

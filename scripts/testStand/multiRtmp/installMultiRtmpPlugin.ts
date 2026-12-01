@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import {extractArchive} from '../../common/archive/extractArchive.ts';
 import {
     MULTI_RTMP_ARCHIVE,
     MULTI_RTMP_BINARY_DIRECTORY,
@@ -10,7 +11,6 @@ import {
     OBS_DIRECTORY,
 } from '../consts.ts';
 import {downloadArchive} from '../setup/downloadArchive.ts';
-import {unpackArchive} from '../setup/unpackArchive.ts';
 
 export const installMultiRtmpPlugin = async (isFake: boolean) => {
     fs.rmSync(MULTI_RTMP_BINARY_DIRECTORY, {recursive: true, force: true});
@@ -23,7 +23,7 @@ export const installMultiRtmpPlugin = async (isFake: boolean) => {
     }
 
     try {
-        unpackArchive(await downloadArchive(MULTI_RTMP_ARCHIVE), OBS_DIRECTORY);
+        extractArchive(await downloadArchive(MULTI_RTMP_ARCHIVE), OBS_DIRECTORY);
 
         if (!fs.existsSync(MULTI_RTMP_PLUGIN_LIBRARY)) {
             throw new Error(`${path.basename(MULTI_RTMP_PLUGIN_LIBRARY)} is not in ${MULTI_RTMP_ARCHIVE.name}`);

@@ -1,13 +1,6 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local ffi = require('ffi')
 local ObsTheme = require('streamoscope-bridge.appearance.obs_theme')
 local publisher = require('streamoscope-bridge.publisher')
-local text_file = require('streamoscope-bridge.utils.text_file')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
 
 local function ensure_directories(base, relative_path)
     local path = base
@@ -18,10 +11,6 @@ local function ensure_directories(base, relative_path)
     end
 
     return path
-end
-
-local function to_text(value)
-    return value ~= nil and ffi.new('char[?]', #value + 1, value) or nil
 end
 
 local function describe_colors(theme)

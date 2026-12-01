@@ -1,11 +1,11 @@
-import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import {ensureMinisign} from '../../buildInstaller/ensureMinisign.ts';
+import {INHERITED_OUTPUT, VERSION} from '../../common/consts.ts';
+import {runOrThrow} from '../../common/runOrThrow.ts';
 import type {InstallLayoutDto} from '../../packagePortable/InstallLayoutDto.ts';
 import {writeInstallLayout} from '../../packagePortable/writeInstallLayout.ts';
-import {VERSION} from '../../packageRelease/consts.ts';
 import {
     DATA_DIRECTORY,
     INSTALL_DIRECTORY,
@@ -34,7 +34,7 @@ export const installCurrentVersion = async () => {
     writeInstallLayout(standLayout);
     removeProjectCopy();
 
-    const configuration = spawnSync('powershell.exe', [
+    const configureArguments: string[] = [
         ...POWERSHELL_ARGUMENTS,
         '-File',
         path.join(INSTALL_DIRECTORY, 'versions', VERSION, 'configure-obs.ps1'),
@@ -46,11 +46,11 @@ export const installCurrentVersion = async () => {
         OBS_DIRECTORY,
         '-DataDirectory',
         DATA_DIRECTORY,
-    ], {stdio: 'inherit'});
+    ];
 
-    if (configuration.status !== 0) {
-        throw new Error(`configure-obs.ps1 finished with exit code ${configuration.status}, see ${path.join(DATA_DIRECTORY, 'configure-obs.log')}`);
-    }
+    const failureMessage = `configure-obs.ps1 failed, see ${path.join(DATA_DIRECTORY, 'configure-obs.log')}`;
+
+    runOrThrow('powershell.exe', configureArguments, INHERITED_OUTPUT, failureMessage);
 
     console.log(`Installed ${VERSION} into ${INSTALL_DIRECTORY}`);
 };

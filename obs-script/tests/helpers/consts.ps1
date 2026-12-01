@@ -1,4 +1,9 @@
 $script:LuaLibraryRelativePath = '.test-stand\lua\bin\64bit\lua51.dll'
+$script:HarnessPreludeFileNames = @(
+    'obs_stub.lua',
+    'record.lua',
+    'fakes.lua'
+)
 $script:UserDirectoryName = -join ([char[]](0x0418, 0x0432, 0x0430, 0x043D, 0x20, 0x041F, 0x0435, 0x0442, 0x0440, 0x043E, 0x0432))
 $script:NewVersion = '2.0.0'
 $script:PreviousVersion = '1.0.0'

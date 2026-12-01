@@ -1,7 +1,5 @@
 BeforeAll {
-    Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..\ConfigureObs') -Filter '*.ps1' -Recurse | ForEach-Object { . $_.FullName }
-
-    $script:cyrillicFolder = -join [char[]](0x041F, 0x0440, 0x043E, 0x0433, 0x0440, 0x0430, 0x043C, 0x043C, 0x044B)
+    . (Join-Path $PSScriptRoot 'helpers\Import-Sources.ps1') -SourcePaths (Join-Path $PSScriptRoot '..\ConfigureObs')
 }
 
 Describe 'Read-JsonDocument' {
@@ -118,10 +116,10 @@ Describe 'Add-BridgeScript' {
     }
 
     It 'stores Windows paths with forward slashes and keeps Cyrillic' {
-        $path = "C:\Users\$script:cyrillicFolder\bridge.lua"
+        $path = "C:\Users\$script:CyrillicFolder\bridge.lua"
         $result = Add-BridgeScript -CollectionText '{"modules": {}}' -ScriptPath $path
 
-        ($result.Text | ConvertFrom-Json).modules.'scripts-tool'[0].path | Should -Be "C:/Users/$script:cyrillicFolder/bridge.lua"
+        ($result.Text | ConvertFrom-Json).modules.'scripts-tool'[0].path | Should -Be "C:/Users/$script:CyrillicFolder/bridge.lua"
     }
 }
 
@@ -167,14 +165,14 @@ Describe 'Add-BrowserDock' {
 
         $result = Add-BrowserDock -DocksJson $Json -Title 'StreamoScope' -Url 'file:///C:/dock/index.html' -Uuid 'abc'
 
-        $result.Json | Should -BeExactly '[{"title": "StreamoScope", "url": "file:///C:/dock/index.html", "uuid": "abc"}]'
+        $result.Text | Should -BeExactly '[{"title": "StreamoScope", "url": "file:///C:/dock/index.html", "uuid": "abc"}]'
     }
 
     It 'appends in the format OBS writes and keeps other docks' {
         $original = '[{"title": "Chat", "url": "https://example.com/chat", "uuid": "1"}]'
         $result = Add-BrowserDock -DocksJson $original -Title 'StreamoScope' -Url 'file:///C:/dock/index.html' -Uuid 'abc'
 
-        $result.Json | Should -BeExactly ($original.TrimEnd(']') + ', {"title": "StreamoScope", "url": "file:///C:/dock/index.html", "uuid": "abc"}]')
+        $result.Text | Should -BeExactly ($original.TrimEnd(']') + ', {"title": "StreamoScope", "url": "file:///C:/dock/index.html", "uuid": "abc"}]')
     }
 
     It 'keeps a dock that already has this address' {
@@ -189,15 +187,15 @@ Describe 'Add-BrowserDock' {
         $original = '[{"title": "StreamoScope", "url": "file:///C:/old/index.html", "uuid": "abc"}]'
         $result = Add-BrowserDock -DocksJson $original -Title 'StreamoScope' -Url 'file:///C:/new/index.html' -Uuid 'abc'
 
-        $result.Json | Should -BeExactly '[{"title": "StreamoScope", "url": "file:///C:/new/index.html", "uuid": "abc"}]'
+        $result.Text | Should -BeExactly '[{"title": "StreamoScope", "url": "file:///C:/new/index.html", "uuid": "abc"}]'
     }
 
     It 'picks a free title when another dock uses it' {
         $original = '[{"title": "StreamoScope", "url": "https://other", "uuid": "1"}, {"title": "StreamoScope (2)", "url": "https://other2", "uuid": "2"}]'
         $result = Add-BrowserDock -DocksJson $original -Title 'StreamoScope' -Url 'file:///C:/dock/index.html' -Uuid 'abc'
 
-        (Read-JsonDocument -Text $result.Json).Items.Count | Should -Be 3
-        $result.Json | Should -Match '"title": "StreamoScope \(3\)"'
+        (Read-JsonDocument -Text $result.Text).Items.Count | Should -Be 3
+        $result.Text | Should -Match '"title": "StreamoScope \(3\)"'
     }
 }
 
@@ -207,17 +205,17 @@ Describe 'Remove-BrowserDock' {
     }
 
     It 'removes the dock by uuid' {
-        (Remove-BrowserDock -DocksJson $script:docks -Uuid 'abc' -Url $null).Json | Should -BeExactly '[{"title": "Chat", "url": "https://example.com/chat", "uuid": "1"}]'
+        (Remove-BrowserDock -DocksJson $script:docks -Uuid 'abc' -Url $null).Text | Should -BeExactly '[{"title": "Chat", "url": "https://example.com/chat", "uuid": "1"}]'
     }
 
     It 'removes the dock by address when the uuid is unknown' {
-        (Remove-BrowserDock -DocksJson $script:docks -Uuid $null -Url 'file:///C:/dock/index.html').Json | Should -BeExactly '[{"title": "Chat", "url": "https://example.com/chat", "uuid": "1"}]'
+        (Remove-BrowserDock -DocksJson $script:docks -Uuid $null -Url 'file:///C:/dock/index.html').Text | Should -BeExactly '[{"title": "Chat", "url": "https://example.com/chat", "uuid": "1"}]'
     }
 
     It 'keeps the compact format of the other docks' {
         $original = '[{"title":"StreamoScope","url":"file:///C:/dock/index.html","uuid":"abc"},{"title":"Chat","url":"https://example.com/chat","uuid":"1"}]'
 
-        (Remove-BrowserDock -DocksJson $original -Uuid 'abc' -Url $null).Json | Should -BeExactly '[{"title":"Chat","url":"https://example.com/chat","uuid":"1"}]'
+        (Remove-BrowserDock -DocksJson $original -Uuid 'abc' -Url $null).Text | Should -BeExactly '[{"title":"Chat","url":"https://example.com/chat","uuid":"1"}]'
     }
 
     It 'changes nothing when the dock is gone' {
@@ -351,7 +349,7 @@ Describe 'Enable-WebSocketServer' {
 
 Describe 'ConvertTo-FileUrl' {
     It 'encodes spaces, Cyrillic, # and %' {
-        $url = ConvertTo-FileUrl -Path "C:\$script:cyrillicFolder dir\a#b%c\index.html"
+        $url = ConvertTo-FileUrl -Path "C:\$script:CyrillicFolder dir\a#b%c\index.html"
 
         $url | Should -Be 'file:///C:/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20dir/a%23b%25c/index.html'
     }

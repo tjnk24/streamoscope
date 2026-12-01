@@ -16,7 +16,7 @@
   4. Скачать `streamoscope-<версия>.zip` с процентами, проверить подпись.
   5. Распаковать в `versions/staging-<версия>`, проверить состав (`RequiredPackageFiles`) и версию внутри, переместить в `versions/<версия>` (`Expand-UpdatePackage`).
   6. Записать `update-trial.txt` (`Write-UpdateTrial`).
-  7. Атомарно заменить `current-version.js` (`Set-CurrentVersion`, `File.Replace`): всё до этого шага текущую версию не трогает.
+  7. Атомарно заменить `current-version.js` (`Set-CurrentVersion` через `Write-Utf8File`): всё до этого шага текущую версию не трогает.
   8. Стереть `rolled-back-version.txt`, оставить три новые версии и версию для отката (`Remove-OldVersions`), обновить `DisplayVersion` -> `done`.
 
 <details>
@@ -42,6 +42,8 @@ flowchart TB
 
 </details>
 - **Любое скачивание - `Get-UpdateFile`**: `DownloadTimeoutMilliseconds` (30 с) на ответ и на каждое чтение, целиком не дольше `DownloadDeadlineMilliseconds` (10 минут), длина должна совпасть с `Content-Length`; иначе ошибка `network`, а не `signature`.
+- **Файлы обновлятора (`update-trial.txt`, `current-version.js`, статус) пишет `Write-Utf8File`**: UTF-8 без BOM во временный `<файл>.tmp`, затем `File.Replace` поверх старого, а если файла ещё нет - перенос.
+- **Номер процесса OBS** для пробы (`Get-ObsProcessId`) ищется по `ObsProcessNames` (`obs64`, `obs32`) - тем же именам, что у `Test-ObsRunning` в `ConfigureObs`; списки лежат в `consts.ps1` каждой части, потому что части поставляются по отдельности.
 - **Статус** - JSON `{version, stage, percent, error, updated}`. Этапы: `preparing`, `downloading`, `verifying`, `installing`, `done`, `failed`. Коды ошибок: `invalidVersion`, `notNewer`, `network`, `signature`, `incompatible`, `install`, `unexpected`.
 - **Временные файлы** - `%TEMP%\streamoscope-update-<версия>`, удаляются всегда.
 - **Тесты (`Update-Widget.Tests.ps1`)** - на поддельном выпуске в `TestDrive` по `file:///` с временными ключами, версия OBS и запись в реестр подменяются `Mock`. `npm run test:installer` сначала достаёт `minisign.exe` (`scripts/buildInstaller/fetchMinisign.ts`).

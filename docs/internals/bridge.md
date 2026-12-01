@@ -35,7 +35,7 @@ flowchart TB
 - **`error()` в OBS не останавливает скрипт.** OBS подменяет глобальный `error` (`hook_error` в `obs-scripting-lua.c`): пишет в журнал скриптов и возвращает управление.
   - Поэтому заглушка и загрузчик после `error(сообщение, 0)` сразу возвращают `false`: `false` из файла скрипта OBS считает неудачной загрузкой и закрывает состояние Lua, а заглушка так же понимает `false` от загрузчика версии и откатывается.
   - Настоящие ошибки Lua (индекс `nil`, синтаксис, `assert`) бросаются как обычно и ловятся `pcall`.
-  - Тесты моста подменяют `error` так же (`obs-script/tests/harness/obs_stub.lua`): `false` из файла и ошибка в журнале во время `script_load` - сбой; сломанный мост в тестах падает через `assert`.
+  - Тесты моста подменяют `error` так же (`obs-script/tests/harness/prelude/obs_stub.lua`, перед каждым сценарием вместе с `record.lua` и `fakes.lua` - общими `record` и заглушками строк C): `false` из файла и ошибка в журнале во время `script_load` - сбой; сломанный мост в тестах падает через `assert`.
 
 ## Автооткат
 
@@ -62,7 +62,10 @@ flowchart TB
   - `journal/`: `journal` (класс `Journal`, файл журнала), `journal_stats` (класс `JournalStats`, статистика эфира);
   - `hardware/`: `cpu` (класс `Cpu`: загрузка процессора всей системы по счётчику PDH `% Processor Utility`, как в диспетчере задач), `gpu` (счётчики PDH, загрузка - самый занятый движок, как в диспетчере задач), `gpu_names` (имена видеокарт через DXGI), `system_memory`;
   - `outputs/`: `stream_outputs` (класс `StreamOutputs`: все выходы со службой через `obs_enum_outputs` по FFI к libobs, у каждого - имя, адрес, отпечатки и цифры; отпечаток ключа основной трансляции), `output_fingerprint` (класс `OutputFingerprint`, ниже), `named_outputs` (запасной путь через `obslua`: только `multi-output` по имени, без цифр и отпечатка), `targets` (выбирает путь, обрезает адрес до схемы и хоста и собирает записи для панели);
-  - `utils/`: `json`, `percent` (округление процентов до десятых, не больше 100), `wide_string` (UTF-8 <-> UTF-16 для WinAPI), `environment`, `text_file` (есть ли, чтение, запись, удаление), `process` (запуск без окна), `profile_parameter` (`take`: прочитать параметр профиля и сразу стереть);
+  - `utils/`: `json`, `percent` (округление процентов до десятых, не больше 100);
+    - `utils/windows/`: `wide_string` (UTF-8 <-> UTF-16 для WinAPI), `environment`, `process` (запуск без окна), `pdh_query` (класс `PdhQuery`: запрос PDH со счётчиками для `Cpu` и `Gpu`, одно значение или массив);
+    - `utils/files/`: `text_file` (есть ли, чтение, запись, удаление), `paths` (папка данных `%LOCALAPPDATA%\streamoscope` и пути внутри папки версии);
+    - `utils/obs/`: `libobs` (загрузка libobs и `obs-frontend-api`, общие объявления FFI, строка от libobs с `bfree`), `c_pointer` (указатель C: не `NULL`, непустая строка указателем или строкой Lua), `profile_parameter` (`take`: прочитать параметр профиля и сразу стереть);
   - `update/`: `updater` (класс `Updater`: команды, фоновая проверка, отчёт о здоровье, статус обновления), `release_links` (открыть страницу выпуска);
   - `appearance/`: `obs_theme` (класс `ObsTheme`: какая тема выбрана и где её файлы), `theme_file` (разбор файла темы, ниже).
   - Подключение - полным путём: `require('streamoscope-bridge.hardware.gpu')`. `init.lua` OBS не находит (в `package.path` только `/?.lua`), поэтому у модуля папки - обычное имя.

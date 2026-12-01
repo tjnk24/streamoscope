@@ -2,10 +2,11 @@ local obs = obslua
 
 local consts = require('streamoscope-bridge.consts')
 local JournalStats = require('streamoscope-bridge.journal.journal_stats')
-local environment = require('streamoscope-bridge.utils.environment')
-local process = require('streamoscope-bridge.utils.process')
-local profile_parameter = require('streamoscope-bridge.utils.profile_parameter')
-local text_file = require('streamoscope-bridge.utils.text_file')
+local paths = require('streamoscope-bridge.utils.files.paths')
+local text_file = require('streamoscope-bridge.utils.files.text_file')
+local profile_parameter = require('streamoscope-bridge.utils.obs.profile_parameter')
+local environment = require('streamoscope-bridge.utils.windows.environment')
+local process = require('streamoscope-bridge.utils.windows.process')
 
 local Journal = {}
 
@@ -104,7 +105,7 @@ local function handle_setting(self)
 end
 
 function Journal.new()
-    local local_app_data = environment.get('LOCALAPPDATA')
+    local data_directory = paths.data_directory()
 
     local self = setmetatable({
         is_enabled = false,
@@ -114,11 +115,11 @@ function Journal.new()
         stats = JournalStats.new(),
     }, Journal)
 
-    if local_app_data == nil then
+    if data_directory == nil then
         return self
     end
 
-    self.data_directory = local_app_data .. '\\' .. consts.UPDATE_DATA_DIRECTORY
+    self.data_directory = data_directory
     self.directory = self.data_directory .. '\\' .. consts.JOURNAL_DIRECTORY
     self.path = self.directory .. '\\' .. consts.JOURNAL_FILE
     self.old_path = self.directory .. '\\' .. consts.JOURNAL_OLD_FILE

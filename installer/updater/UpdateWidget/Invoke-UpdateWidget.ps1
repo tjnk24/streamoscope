@@ -38,7 +38,7 @@ function Invoke-UpdateWidget {
     try {
         & $report 'preparing'
 
-        if ($Version -notmatch '^\d+\.\d+\.\d+$') {
+        if ($Version -notmatch $script:SemanticVersionPattern) {
             return & $fail 'invalidVersion'
         }
 

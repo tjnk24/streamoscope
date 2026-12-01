@@ -1,20 +1,17 @@
 import isNumber from 'lodash/isNumber';
 
-import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
 import {RequestResultPairDto} from '__types/obs/requests';
-import {ObsOutputStatusDto, ObsProfileParameterDto} from '__types/obs/responses';
+import {ObsOutputStatusDto} from '__types/obs/responses';
 import {OutputSampleDto} from '__types/stats/tracking';
-import {findResultData} from '__utils/requests/findResultData';
-import {isRequestOfType} from '__utils/requests/isRequestOfType';
 import {formatOutputTimecode} from '__utils/stats/formatOutputTimecode';
 
-import {getMeasuredOutputs} from './getMeasuredOutputs';
-import {parseBridgeData} from './parseBridgeData';
+import {getMeasuredOutputs} from '../getMeasuredOutputs';
+
+import {getBridgeData} from './getBridgeData';
 
 export const getBridgeOutputSamples = (pairs: RequestResultPairDto[]) => {
     const samples = new Map<string, OutputSampleDto>();
-    const parameter = findResultData<ObsProfileParameterDto>(pairs, isRequestOfType(ObsRequestTypeEnum.GetProfileParameter));
-    const bridgeData = parseBridgeData(parameter);
+    const bridgeData = getBridgeData(pairs);
     const sampledAtMs = bridgeData?.sampledAtMs;
 
     if (!isNumber(sampledAtMs)) {

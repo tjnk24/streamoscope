@@ -1,5 +1,5 @@
 import requirements from '../../../config/compatibility.json' with {type: 'json'};
-import {VERSION} from '../consts.ts';
+import {VERSION} from '../../common/consts.ts';
 
 import {readNumberFromSource} from './readNumberFromSource.ts';
 import {readRequiredRequests} from './readRequiredRequests.ts';

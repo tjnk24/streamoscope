@@ -1,6 +1,7 @@
 import type {PointerSensorOptions} from '@dnd-kit/core';
 import type {ParseKeys} from 'i18next';
 
+import {ActionToastOptionsDto} from '__types/app/actionToast';
 import {AdviceEnum} from '__types/stats/views';
 
 import {AdviceTextKeysDto, CardDragAccessibilityDto} from './types';
@@ -79,5 +80,8 @@ export const CARD_DRAG_ACCESSIBILITY: CardDragAccessibilityDto = {
     },
 };
 
-export const HIDDEN_CARD_TOAST_KEY = 'hidden-card';
-export const HIDDEN_CARD_TOAST_DURATION_SEC = 6;
+export const HIDDEN_CARD_TOAST: ActionToastOptionsDto = {
+    key: 'hidden-card',
+    type: 'info',
+    duration: 6,
+};

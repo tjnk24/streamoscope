@@ -11,7 +11,7 @@ function New-TestRelease {
         [switch]$WithoutBridge
     )
 
-    $root = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+    $root = New-TestRoot
     $release = Join-Path $root "release\v$Version"
     $install = Join-Path $root 'install'
 

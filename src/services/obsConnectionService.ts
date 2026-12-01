@@ -29,8 +29,8 @@ import {ObsThemeDto} from '__types/theme';
 import {getObsTheme} from '__utils/appearance/getObsTheme';
 import {parseObsTheme} from '__utils/appearance/parseObsTheme';
 import {getAuthString} from '__utils/auth/getAuthString';
-import {getBridgeUpdate} from '__utils/bridge/getBridgeUpdate';
-import {getHardware} from '__utils/bridge/getHardware';
+import {getBridgeUpdate} from '__utils/bridge/batch/getBridgeUpdate';
+import {getHardware} from '__utils/bridge/batch/getHardware';
 import {
     AUTHENTICATION_FAILED_CLOSE_CODE,
     COLLECTION_SWITCH_TIMEOUT_MS,
@@ -51,8 +51,8 @@ import {MockObsSimulator} from '__utils/mock/MockObsSimulator';
 import {buildRequests} from '__utils/requests/buildRequests';
 import {getObsVersion} from '__utils/requests/getObsVersion';
 import {getSceneCollection} from '__utils/requests/getSceneCollection';
-import {isRequestOfType} from '__utils/requests/isRequestOfType';
 import {ProfileParameterQueue} from '__utils/requests/ProfileParameterQueue';
+import {hasSucceeded} from '__utils/requests/results/hasSucceeded';
 import {StatsTracker} from '__utils/stats/StatsTracker';
 import {discoverTargets} from '__utils/targets/discoverTargets';
 import {hasStreamOutput} from '__utils/targets/hasStreamOutput';
@@ -423,7 +423,7 @@ class ObsConnectionService {
         this.updateSceneCollection(getSceneCollection(pairs));
         this.finishCollectionSwitch(pairs);
 
-        if (pairs.some(({request, result}) => isRequestOfType(GetProfileParameter)(request) && result?.requestStatus.result)) {
+        if (hasSucceeded(pairs, GetProfileParameter)) {
             const {sceneCollection} = connectionSelector(getStore());
             this.showHardware(getHardware(pairs, sceneCollection));
             this.updateObsTheme(getObsTheme(pairs, sceneCollection));
@@ -550,7 +550,7 @@ class ObsConnectionService {
             return;
         }
 
-        const isAnswered = pairs.some(({request, result}) => isRequestOfType(GetStats)(request) && result?.requestStatus.result);
+        const isAnswered = hasSucceeded(pairs, GetStats);
         const isTimedOut = Date.now() - collectionSwitchStartedAt > COLLECTION_SWITCH_TIMEOUT_MS;
 
         if ((this.isCollectionSwitchFinished && isAnswered) || isTimedOut) {

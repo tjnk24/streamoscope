@@ -1,10 +1,4 @@
-local results = {}
-
-local function record(name, value)
-    results[#results + 1] = name .. '=' .. tostring(value)
-end
-
-local process = require('streamoscope-bridge.utils.process')
+local process = require('streamoscope-bridge.utils.windows.process')
 local opened_command_lines = {}
 
 process.start_hidden = function(command_line)

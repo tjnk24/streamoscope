@@ -1,12 +1,11 @@
 BeforeAll {
-    Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..\ConfigureObs') -Filter '*.ps1' -Recurse | ForEach-Object { . $_.FullName }
-    Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'helpers\configure') -Filter '*.ps1' | ForEach-Object { . $_.FullName }
-    . (Join-Path $PSScriptRoot 'helpers\consts.ps1')
-    . (Join-Path $PSScriptRoot 'helpers\updater\run\Invoke-TestEntry.ps1')
+    . (Join-Path $PSScriptRoot 'helpers\Import-Sources.ps1') -SourcePaths @(
+        (Join-Path $PSScriptRoot '..\ConfigureObs'),
+        (Join-Path $PSScriptRoot 'helpers\configure'),
+        (Join-Path $PSScriptRoot 'helpers\updater\run\Invoke-TestEntry.ps1')
+    )
 
     $script:fixtures = Join-Path $PSScriptRoot 'fixtures'
-    $script:cyrillicFolder = -join [char[]](0x041F, 0x0440, 0x043E, 0x0433, 0x0440, 0x0430, 0x043C, 0x043C, 0x044B)
-    $script:cyrillicCollection = (-join [char[]](0x041C, 0x043E, 0x0438, 0x0020, 0x0441, 0x0446, 0x0435, 0x043D, 0x044B)) + '.json'
 }
 
 Describe 'Invoke-ConfigureObs' {
@@ -125,7 +124,7 @@ Describe 'Invoke-ConfigureObs' {
     Context 'OBS 33: user.ini, [Locations], several collections and profiles' {
         BeforeAll {
             $script:fixture = New-ObsFixture -Name 'obs-33'
-            Copy-Item -LiteralPath (Join-Path $script:fixture.Config 'basic\scenes\Stream.json') -Destination (Join-Path $script:fixture.Config "basic\scenes\$script:cyrillicCollection")
+            Copy-Item -LiteralPath (Join-Path $script:fixture.Config 'basic\scenes\Stream.json') -Destination (Join-Path $script:fixture.Config "basic\scenes\$script:CyrillicCollection")
             $script:globalHash = (Get-FileHash -LiteralPath (Join-Path $script:fixture.Config 'global.ini')).Hash
             $script:userIni = (Read-TextFile -Path (Join-Path $script:fixture.Config 'user.ini')).Text
             $script:streamCanonical = ConvertTo-Canonical -Path (Join-Path $script:fixture.Config 'basic\scenes\Stream.json')
@@ -158,7 +157,7 @@ Describe 'Invoke-ConfigureObs' {
                 'C:/Program Files/obs-studio/data/obs-plugins/frontend-tools/scripts/clock-source.lua',
                 $script:fixture.BridgePath
             )
-            Get-BridgePaths -Path (Join-Path $script:fixture.Config "basic\scenes\$script:cyrillicCollection") | Should -Contain $script:fixture.BridgePath
+            Get-BridgePaths -Path (Join-Path $script:fixture.Config "basic\scenes\$script:CyrillicCollection") | Should -Contain $script:fixture.BridgePath
         }
 
         It 'records what it added in the manifest' {
@@ -371,7 +370,10 @@ Describe 'Enter-ConfigureLock' {
 
 Describe 'configure-obs.ps1 in a version folder' {
     BeforeDiscovery {
-        $isObsRunning = $null -ne (Get-Process -Name 'obs64', 'obs32' -ErrorAction SilentlyContinue | Select-Object -First 1)
+        . (Join-Path $PSScriptRoot '..\ConfigureObs\consts.ps1')
+        . (Join-Path $PSScriptRoot '..\ConfigureObs\paths\Test-ObsRunning.ps1')
+
+        $isObsRunning = Test-ObsRunning
     }
 
     BeforeEach {

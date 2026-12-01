@@ -1,4 +1,3 @@
-import {useSelector} from 'react-redux';
 import {
     afterAll,
     beforeAll,
@@ -8,7 +7,7 @@ import {
     vi,
 } from 'vitest';
 
-import {BaseStore} from '__reducers';
+import {storeState} from '__tests/mocks/reactRedux';
 
 import {useBridgeNoticeView} from '../useBridgeNoticeView';
 
@@ -21,7 +20,7 @@ import {
     WORKING_BRIDGE_STATE,
 } from './consts';
 
-vi.mock('react-redux', () => ({useSelector: vi.fn()}));
+vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
 
 describe('useBridgeNoticeView', () => {
     beforeAll(() => {
@@ -33,25 +32,25 @@ describe('useBridgeNoticeView', () => {
     });
 
     it('shows the notice with the script path when the bridge did not answer', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(STATE));
+        storeState.mockReturnValue(STATE);
 
         expect(useBridgeNoticeView()).toEqual(SCRIPT_NOTICE_VIEW);
     });
 
     it('waits for a second check before showing', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(ONE_MISSING_CHECK_STATE));
+        storeState.mockReturnValue(ONE_MISSING_CHECK_STATE);
 
         expect(useBridgeNoticeView().isShown).toBe(false);
     });
 
     it('stays hidden when the bridge works', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(WORKING_BRIDGE_STATE));
+        storeState.mockReturnValue(WORKING_BRIDGE_STATE);
 
         expect(useBridgeNoticeView().isShown).toBe(false);
     });
 
     it('stays hidden while OBS is not connected', () => {
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(CLOSED_STATE));
+        storeState.mockReturnValue(CLOSED_STATE);
 
         expect(useBridgeNoticeView().isShown).toBe(false);
     });

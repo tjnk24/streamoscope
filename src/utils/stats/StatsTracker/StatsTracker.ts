@@ -15,10 +15,10 @@ import {
     StatsViewDto,
 } from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
-import {getBridgeOutputSamples} from '__utils/bridge/getBridgeOutputSamples';
+import {getBridgeOutputSamples} from '__utils/bridge/batch/getBridgeOutputSamples';
 import {GRAPH_SPAN_SEC, OFF_OUTPUT_VIEW} from '__utils/consts';
-import {findResultData} from '__utils/requests/findResultData';
-import {isRequestOfType} from '__utils/requests/isRequestOfType';
+import {findResponseData} from '__utils/requests/results/findResponseData';
+import {findResultData} from '__utils/requests/results/findResultData';
 
 import {AdviceTracker} from '../AdviceTracker';
 import {getHealthLevel} from '../getHealthLevel';
@@ -176,13 +176,13 @@ export class StatsTracker {
     }
 
     private ingestGeneral(pairs: RequestResultPairDto[], now: number): GeneralViewDto | null {
-        const videoSettings = findResultData<ObsVideoSettingsDto>(pairs, isRequestOfType(GetVideoSettings));
+        const videoSettings = findResponseData<ObsVideoSettingsDto>(pairs, GetVideoSettings);
 
         if (videoSettings && videoSettings.fpsDenominator > 0) {
             this.targetFps = videoSettings.fpsNumerator / videoSettings.fpsDenominator;
         }
 
-        const stats = findResultData<ObsStatsDto>(pairs, isRequestOfType(GetStats));
+        const stats = findResponseData<ObsStatsDto>(pairs, GetStats);
 
         if (!stats) {
             this.encoding.resetRecent();
