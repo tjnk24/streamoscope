@@ -18,3 +18,57 @@ export const STATE = {
         targets: [{key: 'main'}],
     },
 } as unknown as BaseStore;
+
+export const CONNECTING_STATE: BaseStore = {
+    ...STATE,
+    connection: {
+        ...STATE.connection,
+        status: ConnectionStatusEnum.Connecting,
+    },
+};
+
+export const SWITCHING_COLLECTION_STATE: BaseStore = {
+    ...STATE,
+    connection: {
+        ...STATE.connection,
+        isSwitchingCollection: true,
+    },
+    stats: {
+        ...STATE.stats,
+        targets: [],
+    },
+    update: {
+        ...STATE.update,
+        bridge: null,
+    },
+};
+
+export const NO_DATA_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        targets: [],
+    },
+    update: {
+        ...STATE.update,
+        bridge: null,
+    },
+};
+
+export const ONE_MISSING_CHECK_STATE: BaseStore = {
+    ...STATE,
+    update: {
+        ...STATE.update,
+        bridge: null,
+        bridgeMissingChecks: 1,
+    },
+};
+
+export const TWO_MISSING_CHECKS_STATE: BaseStore = {
+    ...STATE,
+    update: {
+        ...STATE.update,
+        bridge: null,
+        bridgeMissingChecks: 2,
+    },
+};

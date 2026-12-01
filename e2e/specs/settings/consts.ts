@@ -1,3 +1,5 @@
+import type {Route} from '@playwright/test';
+
 import {DOCK_VERSION} from '__e2e/consts';
 import type {GithubReleaseStubDto} from '__e2e/types';
 
@@ -30,7 +32,7 @@ export const LATEST_RELEASE_URL = 'https://api.github.com/repos/tjnk24/streamosc
 
 export const NEWER_VERSION = '99.0.0';
 
-export const CURRENT_RELEASE: GithubReleaseStubDto = {
+const CURRENT_RELEASE: GithubReleaseStubDto = {
     tag_name: `v${DOCK_VERSION}`,
     draft: false,
     prerelease: false,
@@ -39,7 +41,7 @@ export const CURRENT_RELEASE: GithubReleaseStubDto = {
     published_at: '2026-01-01T00:00:00Z',
 };
 
-export const NEWER_RELEASE: GithubReleaseStubDto = {
+const NEWER_RELEASE: GithubReleaseStubDto = {
     ...CURRENT_RELEASE,
     tag_name: `v${NEWER_VERSION}`,
     html_url: `https://github.com/tjnk24/streamoscope/releases/tag/v${NEWER_VERSION}`,
@@ -47,7 +49,7 @@ export const NEWER_RELEASE: GithubReleaseStubDto = {
 
 export const RELEASES_URL_PATTERN = /^https:\/\/api\.github\.com\/repos\/tjnk24\/streamoscope\/releases\?/;
 
-export const RELEASE_WITH_NOTES: GithubReleaseStubDto = {
+const RELEASE_WITH_NOTES: GithubReleaseStubDto = {
     ...CURRENT_RELEASE,
     body: [
         '## Fixes',
@@ -65,6 +67,26 @@ export const RELEASE_WITH_NOTES: GithubReleaseStubDto = {
     ].join('\n'),
 };
 
-export const CORS_HEADERS: Record<string, string> = {'access-control-allow-origin': '*'};
+const CORS_HEADERS: Record<string, string> = {'access-control-allow-origin': '*'};
 
 export const SERVER_ADDRESS_PATTERN = /(rtmps?|srt|rist):\/\/|mycdn\.me|vkvideo\.ru|goodgame\.ru|youtube\.com|live-video\.net/;
+
+export const CURRENT_RELEASE_RESPONSE: Parameters<Route['fulfill']>[0] = {
+    json: CURRENT_RELEASE,
+    headers: CORS_HEADERS,
+};
+
+export const NEWER_RELEASE_RESPONSE: Parameters<Route['fulfill']>[0] = {
+    json: NEWER_RELEASE,
+    headers: CORS_HEADERS,
+};
+
+export const RELEASE_NOTES_RESPONSE: Parameters<Route['fulfill']>[0] = {
+    json: [RELEASE_WITH_NOTES],
+    headers: CORS_HEADERS,
+};
+
+export const NOTE_ITEMS: string[] = [
+    'The cards keep their order',
+    'See the release page',
+];

@@ -9,12 +9,16 @@ import {
 } from 'vitest';
 
 import {BaseStore} from '__reducers';
-import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 
-import {ConnectionAlertViewDto} from '../../types';
 import {useConnectionAlertView} from '../useConnectionAlertView';
 
-import {NOW, STATE} from './consts';
+import {
+    CONNECTING_ALERT,
+    CONNECTING_STATE,
+    NOW,
+    RETRYING_STATE,
+    STATE,
+} from './consts';
 
 vi.mock('react', () => ({
     useState: (initial: () => number) => [initial(), vi.fn()],
@@ -45,37 +49,14 @@ describe('useConnectionAlertView', () => {
     });
 
     it('says it is retrying once the attempt is running', () => {
-        const state: BaseStore = {
-            ...STATE,
-            connection: {
-                ...STATE.connection,
-                reconnectAt: NOW - 500,
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(RETRYING_STATE));
 
         expect(useConnectionAlertView().title).toBe('connection.closed {"port":4455,"retry":"connection.retrying"}');
     });
 
     it('shows the connecting text before the first failure', () => {
-        const state: BaseStore = {
-            ...STATE,
-            connection: {
-                ...STATE.connection,
-                status: ConnectionStatusEnum.Connecting,
-                reconnectAt: null,
-            },
-        };
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(CONNECTING_STATE));
 
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
-
-        const expectedAlert: ConnectionAlertViewDto = {
-            isClosed: false,
-            title: 'connection.connecting',
-            description: null,
-        };
-
-        expect(useConnectionAlertView()).toEqual(expectedAlert);
+        expect(useConnectionAlertView()).toEqual(CONNECTING_ALERT);
     });
 });

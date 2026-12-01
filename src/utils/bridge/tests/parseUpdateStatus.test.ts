@@ -6,7 +6,7 @@ import {
 
 import {parseUpdateStatus} from '../parseUpdateStatus';
 
-import {UPDATE_STATUS} from './consts';
+import {FAILED_UPDATE_STATUS, UPDATE_STATUS} from './consts';
 
 describe('parseUpdateStatus', () => {
     it('reads the status the updater writes', () => {
@@ -14,13 +14,7 @@ describe('parseUpdateStatus', () => {
     });
 
     it('reads a failed status with an error code', () => {
-        const failed: Record<string, unknown> = {
-            ...UPDATE_STATUS,
-            stage: 'failed',
-            error: 'signature',
-        };
-
-        expect(parseUpdateStatus(JSON.stringify(failed))).toEqual(failed);
+        expect(parseUpdateStatus(JSON.stringify(FAILED_UPDATE_STATUS))).toEqual(FAILED_UPDATE_STATUS);
     });
 
     it.each([

@@ -9,7 +9,11 @@ import {PLATFORM_RULES, SHARED_PLATFORM_RULE} from '__utils/consts';
 
 import {detectPlatform} from '../detectPlatform';
 
-import {SHARED_PLATFORM_CHOICES} from './consts';
+import {
+    NO_GUESS,
+    SHARED_PLATFORM_CHOICES,
+    SHARED_SERVER_PLATFORM,
+} from './consts';
 
 describe('detectPlatform', () => {
     it.each([
@@ -80,12 +84,7 @@ describe('detectPlatform', () => {
         'rtmp://vsu.mycdn.me/input/',
         'rtmp://ovsu.mycdn.me/input/',
     ])('offers VK Video, OK and Boosty for the shared server %s', server => {
-        expect(detectPlatform(null, server, null)).toMatchObject({
-            title: 'VK/OK/Boosty',
-            isKnown: true,
-            choices: SHARED_PLATFORM_CHOICES,
-            guess: null,
-        });
+        expect(detectPlatform(null, server, null)).toMatchObject(SHARED_SERVER_PLATFORM);
     });
 
     it('lets the OBS service win over a shared server', () => {
@@ -126,12 +125,7 @@ describe('detectPlatform', () => {
         'Book club',
         'Вкусный стрим',
     ])('does not guess from the target name %s', targetTitle => {
-        const expectedGuess: Partial<PlatformDto> = {
-            choices: SHARED_PLATFORM_CHOICES,
-            guess: null,
-        };
-
-        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject(expectedGuess);
+        expect(detectPlatform(null, 'rtmp://vsu.mycdn.me/input/', targetTitle)).toMatchObject(NO_GUESS);
     });
 
     it('does not let the target name change a server it recognizes', () => {

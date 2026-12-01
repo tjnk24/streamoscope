@@ -4,15 +4,15 @@ import {
     it,
 } from 'vitest';
 
-import {
-    CompatibilityProblemEnum,
-    CompatibilityWarningEnum,
-    UpdateEnvironmentDto,
-} from '__types/update/compatibility';
+import {CompatibilityProblemEnum, CompatibilityWarningEnum} from '__types/update/compatibility';
 
 import {checkCompatibility} from '../checkCompatibility';
 
-import {COMPATIBILITY, ENVIRONMENT} from './consts';
+import {
+    COMPATIBILITY,
+    ENVIRONMENT,
+    UNKNOWN_ENVIRONMENT,
+} from './consts';
 
 const {ObsTooOld, RpcMismatch, RequestsMissing, ChromiumTooOld} = CompatibilityProblemEnum;
 
@@ -37,15 +37,7 @@ describe('checkCompatibility', () => {
     });
 
     it('skips checks it has no data for', () => {
-        const unknown: UpdateEnvironmentDto = {
-            ...ENVIRONMENT,
-            obsVersion: null,
-            rpcVersion: null,
-            availableRequests: null,
-            chromiumVersion: null,
-        };
-
-        expect(checkCompatibility(COMPATIBILITY, unknown)).toEqual({problems: [], warnings: []});
+        expect(checkCompatibility(COMPATIBILITY, UNKNOWN_ENVIRONMENT)).toEqual({problems: [], warnings: []});
     });
 
     it('warns about a major update', () => {

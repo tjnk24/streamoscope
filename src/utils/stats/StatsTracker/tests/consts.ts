@@ -6,7 +6,8 @@ import {
     RequestResultPairDto,
 } from '__types/obs/requests';
 import {ObsOutputStatusDto, ObsStatsDto} from '__types/obs/responses';
-import {LagViewDto} from '__types/stats/views';
+import {HealthLevelEnum, LagViewDto} from '__types/stats/views';
+import type {GeneralViewDto, OutputViewDto} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 
 const {Main, Plugin} = OutputOriginEnum;
@@ -36,7 +37,7 @@ export const MAIN_TARGET: StreamTargetDto = {
     notes: [],
 };
 
-export const STATS: ObsStatsDto = {
+const STATS: ObsStatsDto = {
     activeFps: 60,
     averageFrameRenderTime: 1.2,
     cpuUsage: 4,
@@ -48,14 +49,14 @@ export const STATS: ObsStatsDto = {
     outputTotalFrames: 0,
 };
 
-export const STATS_REQUEST: ObsRequestDto = {requestType: 'GetStats'};
+const STATS_REQUEST: ObsRequestDto = {requestType: 'GetStats'};
 
 const SUCCESS_STATUS: ObsRequestStatusDto = {
     result: true,
     code: 100,
 };
 
-export const STATS_RESULT: ObsRequestResultDto<ObsStatsDto> = {
+const STATS_RESULT: ObsRequestResultDto<ObsStatsDto> = {
     requestType: 'GetStats',
     requestStatus: SUCCESS_STATUS,
     responseData: STATS,
@@ -107,7 +108,7 @@ export const RECONNECTING_PAIR: RequestResultPairDto = {
     },
 };
 
-export const FAILED_STATUS_PAIR: RequestResultPairDto = {
+const FAILED_STATUS_PAIR: RequestResultPairDto = {
     request: STREAM_STATUS_REQUEST,
     result: {
         requestType: 'GetStreamStatus',
@@ -292,3 +293,208 @@ export const SECOND_STATS_PAIR: RequestResultPairDto = {
         },
     },
 };
+
+export const RESET_GRAPHS_LAG: LagViewDto = {
+    skipped: 2,
+    total: 60,
+    recentSkipped: 0,
+    recentTotal: 0,
+};
+
+export const STATS_PAIR: RequestResultPairDto = {
+    request: STATS_REQUEST,
+    result: STATS_RESULT,
+};
+
+export const BRIDGE_SAMPLE_VIEW: Partial<OutputViewDto> = {
+    kbps: 4000,
+    timecode: '00:00:11.000',
+    congestion: 0.25,
+};
+
+export const LIVE_OUTPUT_VIEW: Partial<OutputViewDto> = {
+    isActive: true,
+    kbps: null,
+    dropped: 0,
+    total: 600,
+};
+
+export const RESTARTED_OUTPUT_VIEW: Partial<OutputViewDto> = {
+    kbps: null,
+    dropped: 0,
+    total: 60,
+    recentDropped: 0,
+    recentTotal: 0,
+};
+
+export const PAIRS_WITH_VIDEO_SETTINGS: RequestResultPairDto[] = [
+    STATS_PAIR,
+    LIVE_PAIR,
+    VIDEO_SETTINGS_PAIR,
+];
+
+export const SECOND_LIVE_VIEW: Partial<OutputViewDto> = {
+    isActive: true,
+    isReconnecting: false,
+    level: HealthLevelEnum.Bad,
+    kbps: 4000,
+    timecode: '00:00:11.000',
+    dropped: 3,
+    total: 660,
+    recentDropped: 3,
+    recentTotal: 60,
+    congestion: 0.2,
+};
+
+export const OBS_GENERAL_VIEW: Partial<GeneralViewDto> = {
+    fps: 59.94,
+    frameTime: STATS.averageFrameRenderTime,
+    memoryInMb: STATS.memoryUsage,
+    encoding: {
+        skipped: 3,
+        total: 60,
+        recentSkipped: 3,
+        recentTotal: 60,
+    },
+    rendering: {
+        skipped: 1,
+        total: 60,
+        recentSkipped: 1,
+        recentTotal: 60,
+    },
+};
+
+export const RENDER_28_OF_1000_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 28,
+                renderTotalFrames: 1000,
+            },
+        },
+    },
+    OFFLINE_PAIR,
+];
+
+export const RENDER_30_OF_1060_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 30,
+                renderTotalFrames: 1060,
+            },
+        },
+    },
+    OFFLINE_PAIR,
+];
+
+export const RENDER_31_OF_1120_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 31,
+                renderTotalFrames: 1120,
+            },
+        },
+    },
+    LIVE_PAIR,
+];
+
+export const RENDER_35_OF_1180_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 35,
+                renderTotalFrames: 1180,
+            },
+        },
+    },
+    LIVE_PAIR,
+];
+
+export const OUTPUT_10_OF_1000_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                outputSkippedFrames: 10,
+                outputTotalFrames: 1000,
+            },
+        },
+    },
+    LIVE_PAIR,
+];
+
+export const OUTPUT_12_OF_1060_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                outputSkippedFrames: 12,
+                outputTotalFrames: 1060,
+            },
+        },
+    },
+    FAILED_STATUS_PAIR,
+];
+
+export const OUTPUT_13_OF_1120_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                outputSkippedFrames: 13,
+                outputTotalFrames: 1120,
+            },
+        },
+    },
+    LIVE_PAIR,
+];
+
+export const RENDER_10_OF_1000_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 10,
+                renderTotalFrames: 1000,
+            },
+        },
+    },
+    LIVE_PAIR,
+];
+
+export const RENDER_12_OF_1060_PAIRS: RequestResultPairDto[] = [
+    {
+        request: STATS_REQUEST,
+        result: {
+            ...STATS_RESULT,
+            responseData: {
+                ...STATS,
+                renderSkippedFrames: 12,
+                renderTotalFrames: 1060,
+            },
+        },
+    },
+    LIVE_PAIR,
+];

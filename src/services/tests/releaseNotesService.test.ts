@@ -8,23 +8,20 @@ import {
 
 import {commonActions} from '__actions';
 import {releaseNotesLoader} from '__loaders/releaseNotesLoader';
-import {ReleaseNotesModalReducer} from '__reducers/releaseNotesModalReducer';
 import {journalService} from '__services/journal/journalService';
 import {JournalLevelEnum} from '__types/journal';
-import {ReleaseNotesModeEnum} from '__types/update/ReleaseNotesModeEnum';
 
 import {releaseNotesService} from '../releaseNotesService';
 
 import {
-    CURRENT_RELEASE_URL,
     CURRENT_VERSION,
     NEWER_RELEASE_URL,
+    NEWER_VERSIONS_MODAL_DATA,
     RELEASES_QUERY,
+    RUNNING_VERSION_MODAL_DATA,
 } from './consts';
 
 const {Info} = JournalLevelEnum;
-
-const {Current, Newer} = ReleaseNotesModeEnum;
 
 vi.mock('__loaders/releaseNotesLoader', () => ({releaseNotesLoader: vi.fn()}));
 
@@ -59,26 +56,14 @@ describe('releaseNotesService', () => {
 
         releaseNotesService.openCurrent();
 
-        const expectedModalData: ReleaseNotesModalReducer = {
-            isVisible: true,
-            mode: Current,
-            url: CURRENT_RELEASE_URL,
-        };
-
-        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(expectedModalData);
+        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(RUNNING_VERSION_MODAL_DATA);
         expect(journalService.log).toHaveBeenCalledWith(Info, 'user', 'opened the release notes current');
     });
 
     it('opens the notes of the newer versions with the given release page', () => {
         releaseNotesService.openNewer(NEWER_RELEASE_URL);
 
-        const expectedModalData: ReleaseNotesModalReducer = {
-            isVisible: true,
-            mode: Newer,
-            url: NEWER_RELEASE_URL,
-        };
-
-        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(expectedModalData);
+        expect(commonActions.releaseNotesModal.setData).toHaveBeenCalledWith(NEWER_VERSIONS_MODAL_DATA);
         expect(journalService.log).toHaveBeenCalledWith(Info, 'user', 'opened the release notes newer');
     });
 });

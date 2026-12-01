@@ -4,30 +4,18 @@ import {
     it,
 } from 'vitest';
 
-import {VersionDto} from '__types/update/release';
-
 import {compareVersions} from '../compareVersions';
 import {parseVersion} from '../parseVersion';
 
+import {PLAIN_VERSION, SUFFIXED_OBS_VERSION} from './consts';
+
 describe('parseVersion', () => {
     it('reads major, minor and patch', () => {
-        const expectedVersion: VersionDto = {
-            major: 20,
-            minor: 1,
-            patch: 3,
-        };
-
-        expect(parseVersion('20.1.3')).toEqual(expectedVersion);
+        expect(parseVersion('20.1.3')).toEqual(PLAIN_VERSION);
     });
 
     it('reads the OBS version with a suffix', () => {
-        const expectedVersion: VersionDto = {
-            major: 31,
-            minor: 0,
-            patch: 0,
-        };
-
-        expect(parseVersion('31.0.0-rc1')).toEqual(expectedVersion);
+        expect(parseVersion('31.0.0-rc1')).toEqual(SUFFIXED_OBS_VERSION);
     });
 
     it.each(['1.2', 'v1.2.3', '', 'abc'])('rejects %j', version => {

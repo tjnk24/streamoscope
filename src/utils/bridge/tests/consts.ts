@@ -82,3 +82,35 @@ export const CONFIGURED_BRIDGE_DATA: BridgeDataDto = {
         },
     ],
 };
+
+const INCOMPLETE_TARGETS: Record<string, unknown>[] = [
+    {
+        id: 'b7c20e11',
+        name: 'multi-output',
+        server: 'rtmp://live.twitch.tv',
+    },
+    {
+        name: 'multi-output',
+        server: 'rtmp://live.youtube.com',
+    },
+    {
+        id: '5d1e88b0',
+        name: 'multi-output',
+    },
+];
+
+export const BRIDGE_DATA_WITHOUT_TARGETS: BridgeDataDto = {
+    ...CONFIGURED_BRIDGE_DATA,
+    configuredTargets: undefined,
+};
+
+export const INCOMPLETE_BRIDGE_DATA: Record<string, unknown> = {
+    ...CONFIGURED_BRIDGE_DATA,
+    configuredTargets: INCOMPLETE_TARGETS,
+};
+
+export const FAILED_UPDATE_STATUS: Record<string, unknown> = {
+    ...UPDATE_STATUS,
+    stage: 'failed',
+    error: 'signature',
+};

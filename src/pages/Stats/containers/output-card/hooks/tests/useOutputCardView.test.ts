@@ -13,33 +13,30 @@ import {
 } from 'vitest';
 
 import {BaseStore} from '__reducers';
-import {HiddenCardDto} from '__types/app/settings';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
-import {HealthLevelEnum} from '__types/stats/views';
 
 import type {Props as CongestionProgressProps} from '../../../../components/congestion-progress/types';
-import {HEALTH_TAGS} from '../../consts';
-import {OutputCardViewDto} from '../../types';
 import {useOutputCardView} from '../useOutputCardView';
 
 import {
-    LIVE_VIEW,
+    FIRST_SAMPLE_STATE,
+    HIDDEN_CARD_STATE,
+    HIDDEN_ROWS_STATE,
+    HIDDEN_ROWS_VIEW,
+    LIVE_CARD_VIEW,
+    LIVE_VALUES,
     MAIN_TARGET,
     MARKUP_TAG_PATTERN,
+    NO_RECENT_DROPS_STATE,
     PLUGIN_TARGET,
+    RECONNECTING_STATE,
+    RECONNECTING_VIEW,
+    REMEMBERED_HIDDEN_CARD,
     STATE,
+    WAITING_PLUGIN_VIEW,
 } from './consts';
 
-const {
-    Status,
-    Source,
-    Timecode,
-    Dropped,
-    Recent,
-    Congestion,
-} = OutputStatKeyEnum;
-
-const {Ok, Warn} = HealthLevelEnum;
+const {Source, Timecode, Recent, Congestion} = OutputStatKeyEnum;
 
 vi.mock('react-redux', () => ({useSelector: vi.fn()}));
 
@@ -91,43 +88,13 @@ describe('useOutputCardView', () => {
 
         const values = Object.fromEntries(valueEntries);
 
-        expect(view).toMatchObject({
-            isActive: true,
-            isWaitingForStream: false,
-            bitrate: 4000,
-            isBitrateLoading: false,
-            statusKey: 'stats.statuses.warn',
-            healthTag: HEALTH_TAGS[Warn],
-        });
+        expect(view).toMatchObject(LIVE_CARD_VIEW);
 
-        expect(values).toEqual({
-            [Source]: 'stats.mainTag',
-            [Timecode]: '00:00:11',
-            [Dropped]: '3 (0.5%)',
-            [Recent]: '3 (0.5%)',
-            [Congestion]: 'congestion 0.2',
-        });
+        expect(values).toEqual(LIVE_VALUES);
     });
 
     it('shows a plain zero when nothing dropped in the last minute', () => {
-        const state: BaseStore = {
-            ...STATE,
-            stats: {
-                ...STATE.stats,
-                view: {
-                    ...STATE.stats.view,
-                    outputs: {
-                        [MAIN_TARGET.key]: {
-                            ...LIVE_VIEW,
-                            level: Ok,
-                            recentDropped: 0,
-                        },
-                    },
-                },
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(NO_RECENT_DROPS_STATE));
 
         const view = useOutputCardView(MAIN_TARGET);
         const recentItem = view.items.find(({key}) => key === Recent);
@@ -137,23 +104,7 @@ describe('useOutputCardView', () => {
     });
 
     it('shows the bitrate as loading until the second sample', () => {
-        const state: BaseStore = {
-            ...STATE,
-            stats: {
-                ...STATE.stats,
-                view: {
-                    ...STATE.stats.view,
-                    outputs: {
-                        [MAIN_TARGET.key]: {
-                            ...LIVE_VIEW,
-                            kbps: null,
-                        },
-                    },
-                },
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(FIRST_SAMPLE_STATE));
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -161,33 +112,11 @@ describe('useOutputCardView', () => {
     });
 
     it('says reconnecting in the warning colour while the output reconnects', () => {
-        const state: BaseStore = {
-            ...STATE,
-            stats: {
-                ...STATE.stats,
-                view: {
-                    ...STATE.stats.view,
-                    outputs: {
-                        [MAIN_TARGET.key]: {
-                            ...LIVE_VIEW,
-                            level: Ok,
-                            isReconnecting: true,
-                        },
-                    },
-                },
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(RECONNECTING_STATE));
 
         const view = useOutputCardView(MAIN_TARGET);
 
-        const expectedView: Partial<OutputCardViewDto> = {
-            statusKey: 'stats.statuses.reconnecting',
-            healthTag: HEALTH_TAGS[Warn],
-        };
-
-        expect(view).toMatchObject(expectedView);
+        expect(view).toMatchObject(RECONNECTING_VIEW);
     });
 
     it('shows only the source of a plugin stream before its first stream', () => {
@@ -202,57 +131,23 @@ describe('useOutputCardView', () => {
 
         const values = Object.fromEntries(valueEntries);
 
-        expect(view).toMatchObject({
-            isActive: false,
-            isWaitingForStream: true,
-            bitrate: '—',
-            statusKey: 'stats.statuses.off',
-            targetTitle: 'Main channel',
-        });
+        expect(view).toMatchObject(WAITING_PLUGIN_VIEW);
 
         expect(values).toEqual({[Source]: 'multi-rtmp'});
     });
 
     it('leaves out the rows and the status the streamer hid', () => {
-        const state: BaseStore = {
-            ...STATE,
-            settings: {
-                ...STATE.settings,
-                hiddenOutputStats: [Dropped, Status],
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(HIDDEN_ROWS_STATE));
 
         const view = useOutputCardView(MAIN_TARGET);
 
         expect(view.items.map(({key}) => key)).toEqual([Source, Timecode, Recent, Congestion]);
 
-        const expectedView: Partial<OutputCardViewDto> = {
-            isStatusShown: false,
-            isBitrateShown: true,
-        };
-
-        expect(view).toMatchObject(expectedView);
+        expect(view).toMatchObject(HIDDEN_ROWS_VIEW);
     });
 
     it('drops the drag handle when the only other card is hidden', () => {
-        const hiddenPluginCard: HiddenCardDto = {
-            key: PLUGIN_TARGET.key,
-            title: 'YouTube',
-            targetTitle: 'Main channel',
-            origin: PLUGIN_TARGET.origin,
-        };
-
-        const state: BaseStore = {
-            ...STATE,
-            settings: {
-                ...STATE.settings,
-                hiddenCards: [hiddenPluginCard],
-            },
-        };
-
-        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(state));
+        vi.mocked(useSelector).mockImplementation((selector: (state: BaseStore) => unknown) => selector(HIDDEN_CARD_STATE));
 
         const view = useOutputCardView(MAIN_TARGET);
 
@@ -266,11 +161,6 @@ describe('useOutputCardView', () => {
 
         expect(view.hasDragHandle).toBe(true);
 
-        expect(view.hiddenCard).toEqual({
-            key: PLUGIN_TARGET.key,
-            title: 'YouTube',
-            targetTitle: 'Main channel',
-            origin: PLUGIN_TARGET.origin,
-        });
+        expect(view.hiddenCard).toEqual(REMEMBERED_HIDDEN_CARD);
     });
 });

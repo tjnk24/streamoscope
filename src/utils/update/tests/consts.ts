@@ -6,6 +6,7 @@ import {
 import {CompatibilityDto, UpdateEnvironmentDto} from '__types/update/compatibility';
 import {UpdateInstallContextDto} from '__types/update/install';
 import {GithubReleaseDto, ReleaseDto} from '__types/update/release';
+import type {VersionDto} from '__types/update/release';
 
 export const COMPATIBILITY: CompatibilityDto = {
     version: '0.2.0',
@@ -28,7 +29,7 @@ export const ENVIRONMENT: UpdateEnvironmentDto = {
     chromiumVersion: 127,
 };
 
-export const RELEASE_NOTES = 'New things.\n\n---\n\nНовое.';
+const RELEASE_NOTES = 'New things.\n\n---\n\nНовое.';
 
 export const GITHUB_RELEASE: GithubReleaseDto = {
     tag_name: 'v0.2.0',
@@ -78,4 +79,74 @@ export const INSTALL_CONTEXT: UpdateInstallContextDto = {
         warnings: [],
     },
     now: NOW_MS,
+};
+
+export const PLAIN_VERSION: VersionDto = {
+    major: 20,
+    minor: 1,
+    patch: 3,
+};
+
+export const SUFFIXED_OBS_VERSION: VersionDto = {
+    major: 31,
+    minor: 0,
+    patch: 0,
+};
+
+export const PARSED_RELEASE: ReleaseDto = {
+    version: '0.2.0',
+    url: GITHUB_RELEASE.html_url,
+    notes: RELEASE_NOTES,
+    publishedAt: GITHUB_RELEASE.published_at,
+    compatibility: COMPATIBILITY,
+};
+
+export const UNKNOWN_ENVIRONMENT: UpdateEnvironmentDto = {
+    ...ENVIRONMENT,
+    obsVersion: null,
+    rpcVersion: null,
+    availableRequests: null,
+    chromiumVersion: null,
+};
+
+const STALE_UPDATE_STATUS: UpdateStatusDto = {
+    ...RUNNING_UPDATE_STATUS,
+    updated: RUNNING_UPDATE_STATUS.updated - 600,
+};
+
+const FAILED_UPDATE_STATUS: UpdateStatusDto = {
+    ...RUNNING_UPDATE_STATUS,
+    stage: UpdateStageEnum.Failed,
+    error: 'network',
+};
+
+export const NEWER_COMPATIBILITY: Record<string, unknown> = {
+    ...COMPATIBILITY,
+    minWindowsVersion: '10.0.19041',
+};
+
+export const MISSING_FIELD_COMPATIBILITY: Partial<CompatibilityDto> = {
+    ...COMPATIBILITY,
+    minObsVersion: undefined,
+};
+
+export const WRONG_TYPE_COMPATIBILITY: Record<string, unknown> = {
+    ...COMPATIBILITY,
+    requiredRequests: 'GetStats',
+};
+
+export const STALE_STATUS_CONTEXT: UpdateInstallContextDto = {
+    ...INSTALL_CONTEXT,
+    bridge: {
+        ...BRIDGE_UPDATE_STATE,
+        status: STALE_UPDATE_STATUS,
+    },
+};
+
+export const FAILED_UPDATE_CONTEXT: UpdateInstallContextDto = {
+    ...INSTALL_CONTEXT,
+    bridge: {
+        ...BRIDGE_UPDATE_STATE,
+        status: FAILED_UPDATE_STATUS,
+    },
 };

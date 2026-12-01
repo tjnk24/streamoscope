@@ -1,6 +1,7 @@
 BeforeAll {
     Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..\ConfigureObs') -Filter '*.ps1' -Recurse | ForEach-Object { . $_.FullName }
     Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'helpers\configure') -Filter '*.ps1' | ForEach-Object { . $_.FullName }
+    . (Join-Path $PSScriptRoot 'helpers\consts.ps1')
     . (Join-Path $PSScriptRoot 'helpers\updater\run\Invoke-TestEntry.ps1')
 
     $script:fixtures = Join-Path $PSScriptRoot 'fixtures'

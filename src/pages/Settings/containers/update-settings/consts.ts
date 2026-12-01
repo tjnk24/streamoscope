@@ -81,3 +81,14 @@ export const COMPATIBILITY_PROBLEM_TEXTS: Record<CompatibilityProblemEnum, Parse
 export const COMPATIBILITY_WARNING_TEXTS: Record<CompatibilityWarningEnum, ParseKeys> = {
     [CompatibilityWarningEnum.MajorUpdate]: 'update.warnings.majorUpdate',
 };
+
+export const NO_RESPONSE_PROGRESS: UpdateProgressDto = {
+    ...NO_UPDATE_PROGRESS,
+    errorKey: 'update.errors.noResponse',
+};
+
+export const PREPARING_PROGRESS: UpdateProgressDto = {
+    ...NO_UPDATE_PROGRESS,
+    statusKey: 'update.stages.preparing',
+    isRunning: true,
+};

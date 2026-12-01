@@ -6,9 +6,9 @@ import {
     vi,
 } from 'vitest';
 
-import {ObsThemeColorsDto} from '__types/theme';
-
 import connectionSlice from '../connectionReducer';
+
+import {BRIDGE_THEME_WINDOW} from './consts';
 
 describe('connectionReducer', () => {
     afterEach(() => {
@@ -16,21 +16,7 @@ describe('connectionReducer', () => {
     });
 
     it('starts with the theme the bridge wrote next to the dock page', () => {
-        const colors: Partial<ObsThemeColorsDto> = {
-            window: '#d3d3d3',
-            base: '#e5e5e5',
-            text: '#0a0a0a',
-        };
-
-        const obsWindow = {
-            STREAMOSCOPE_OBS_THEME: {
-                id: 'com.obsproject.Yami.Light',
-                isDark: false,
-                colors,
-            },
-        };
-
-        vi.stubGlobal('window', obsWindow);
+        vi.stubGlobal('window', BRIDGE_THEME_WINDOW);
 
         const {obsTheme} = connectionSlice.getInitialState();
 

@@ -1,3 +1,4 @@
+import {BaseStore} from '__reducers';
 import {RequestStateDto, RequestStatusEnum} from '__types/api/request';
 import {GithubReleaseDto, ReleaseDto} from '__types/update/release';
 
@@ -42,8 +43,16 @@ export const RELEASE_NOTES_STATE: RequestStateDto<GithubReleaseDto[]> = {
     error: null,
 };
 
-export const EMPTY_RELEASE_NOTES_STATE: RequestStateDto<GithubReleaseDto[]> = {
+const EMPTY_RELEASE_NOTES_STATE: RequestStateDto<GithubReleaseDto[]> = {
     status: null,
     data: null,
     error: null,
 };
+
+export const EMPTY_NOTES_STORE = {
+    releaseNotes: EMPTY_RELEASE_NOTES_STATE,
+} as BaseStore;
+
+export const NOTES_STORE = {
+    releaseNotes: RELEASE_NOTES_STATE,
+} as BaseStore;

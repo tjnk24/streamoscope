@@ -6,6 +6,8 @@ import {
 } from '__types/journal';
 import {UpdateCheckStatusEnum} from '__types/update/UpdateCheckStatusEnum';
 
+import {BRIDGE_MISSING_ENTRY} from '../../consts';
+
 import {describeOutputChanges} from './describeOutputChanges';
 
 const {Info, Warn, Error} = JournalLevelEnum;
@@ -63,13 +65,7 @@ export const describeJournalChanges = (previous: JournalSnapshotDto, current: Jo
     }
 
     if (previous.isBridgeMissing !== current.isBridgeMissing && current.isBridgeMissing) {
-        const bridgeMissingEntry: JournalEntryDto = {
-            level: Warn,
-            source: 'panel',
-            message: 'bridge missing in this scene collection',
-        };
-
-        entries.push(bridgeMissingEntry);
+        entries.push(BRIDGE_MISSING_ENTRY);
     }
 
     if (previous.checkStatus !== current.checkStatus && current.checkStatus !== Checking) {

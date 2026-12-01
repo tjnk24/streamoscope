@@ -6,6 +6,8 @@ import {
     SettingsMigrationDto,
 } from '__types/app/settings';
 import {LanguageEnum, ObsLanguagePrefixDto} from '__types/i18n/language';
+import {JournalLevelEnum} from '__types/journal';
+import type {JournalEntryDto} from '__types/journal';
 import {ProfileParameterKeyDto} from '__types/obs/requests';
 import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
 import {
@@ -14,6 +16,7 @@ import {
     PlatformSourceEnum,
     SharedPlatformRuleDto,
 } from '__types/targets';
+import type {NoteDto} from '__types/targets';
 import {ThemeModeEnum} from '__types/theme';
 import {UpdateStageEnum} from '__types/update/bridgeUpdate';
 
@@ -483,3 +486,15 @@ export const LIGHT_SHADOW_OPACITY = 0.15;
 export const OBS_DEFAULT_FONT_SCALE = 10;
 export const OBS_MIN_FONT_SCALE = 6;
 export const OBS_MAX_FONT_SCALE = 20;
+
+export const BRIDGE_MISSING_ENTRY: JournalEntryDto = {
+    level: JournalLevelEnum.Warn,
+    source: 'panel',
+    message: 'bridge missing in this scene collection',
+};
+
+export const SAME_KEY_NOTE: NoteDto = {
+    textKey: 'stats.sameKeyAsMain',
+    values: {},
+    type: 'warning',
+};

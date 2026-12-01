@@ -4,6 +4,7 @@ import {
     ANIMATION_WAIT_MS,
     CARD_DRAG_START_SHIFT,
     CARD_DRAG_STEPS,
+    SAME_KEY_FILTER,
 } from '../consts';
 
 export class StatsPage {
@@ -35,11 +36,7 @@ export class StatsPage {
         this.sharedServerCard = this.outputCards.filter({has: page.getByRole('combobox')});
         this.generalCard = page.getByTestId('general-card');
 
-        const sameKeyFilter: Parameters<Locator['filter']>[0] = {
-            hasText: 'already taken by the main OBS stream',
-        };
-
-        this.sameKeyWarning = page.getByRole('alert').filter(sameKeyFilter);
+        this.sameKeyWarning = page.getByRole('alert').filter(SAME_KEY_FILTER);
         this.hiddenCardToast = page.getByRole('alert').filter({hasText: 'Card hidden'});
         this.toastRestoreButton = this.hiddenCardToast.getByRole('button', {name: 'Bring back'});
     }

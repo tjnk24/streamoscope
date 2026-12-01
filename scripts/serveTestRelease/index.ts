@@ -9,11 +9,14 @@ import {
     COMPATIBILITY_FILE_NAME,
     CORS_HEADERS,
     DOWNLOAD_PATH_PATTERN,
+    JSON_HEADERS,
     LATEST_RELEASE_PATH,
     PACKAGE_SIGNATURE_SUFFIX,
     RELEASES_PATH,
     TEST_RELEASE_HOST,
+    TEST_RELEASE_ORIGIN,
     TEST_RELEASE_PORT,
+    TEXT_HEADERS,
     USAGE,
 } from './consts.ts';
 
@@ -24,10 +27,9 @@ if (!releaseDirectory || !fs.existsSync(path.join(releaseDirectory, COMPATIBILIT
 }
 
 const isSignatureBroken = process.argv.includes(BROKEN_SIGNATURE_FLAG);
-const origin = `http://${TEST_RELEASE_HOST}:${TEST_RELEASE_PORT}`;
 
 const server = http.createServer((request, response) => {
-    const {pathname} = new URL(request.url ?? '/', origin);
+    const {pathname} = new URL(request.url ?? '/', TEST_RELEASE_ORIGIN);
     response.on('finish', () => console.log(`${request.method} ${pathname} -> ${response.statusCode}`));
 
     if (request.method === 'OPTIONS') {
@@ -37,26 +39,16 @@ const server = http.createServer((request, response) => {
     }
 
     if (pathname === LATEST_RELEASE_PATH || pathname === RELEASES_PATH) {
-        const release = buildLatestRelease(releaseDirectory, origin);
-
-        const jsonHeaders: OutgoingHttpHeaders = {
-            ...CORS_HEADERS,
-            'Content-Type': 'application/json',
-        };
+        const release = buildLatestRelease(releaseDirectory, TEST_RELEASE_ORIGIN);
 
         const releaseBody = pathname === RELEASES_PATH ? [release] : release;
-        response.writeHead(200, jsonHeaders).end(JSON.stringify(releaseBody));
+        response.writeHead(200, JSON_HEADERS).end(JSON.stringify(releaseBody));
 
         return;
     }
 
     if (pathname === '/') {
-        const textHeaders: OutgoingHttpHeaders = {
-            ...CORS_HEADERS,
-            'Content-Type': 'text/plain; charset=utf-8',
-        };
-
-        response.writeHead(200, textHeaders).end(`Test release from ${path.resolve(releaseDirectory)}\n`);
+        response.writeHead(200, TEXT_HEADERS).end(`Test release from ${path.resolve(releaseDirectory)}\n`);
 
         return;
     }
@@ -85,5 +77,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(TEST_RELEASE_PORT, TEST_RELEASE_HOST, () => {
-    console.log(`Test release ${isSignatureBroken ? 'with a broken package signature ' : ''}at ${origin}`);
+    console.log(`Test release ${isSignatureBroken ? 'with a broken package signature ' : ''}at ${TEST_RELEASE_ORIGIN}`);
 });

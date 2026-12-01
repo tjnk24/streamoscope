@@ -6,11 +6,8 @@ import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
 import {ObsRequestDto, ObsRequestResultDto} from '__types/obs/requests';
 import {
     ObsOutputListItemDto,
-    ObsSceneCollectionListDto,
     ObsStatsDto,
-    ObsStreamServiceDto,
     ObsVersionDto,
-    ObsVideoSettingsDto,
 } from '__types/obs/responses';
 import {OBS_RPC_VERSION} from '__utils/consts';
 
@@ -24,12 +21,14 @@ import {
     MOCK_MAIN_OUTPUT_NAME,
     MOCK_OFF_STREAM_STATUS,
     MOCK_SCENE_COLLECTION,
+    MOCK_SCENE_COLLECTION_LIST,
     MOCK_SHARED_SERVER_CARD_KEY,
+    MOCK_SERVICE_SETTINGS,
     MOCK_SYSTEM_MEMORY,
     MOCK_TWITCH_DELAY_SEC,
-    MOCK_TWITCH_OUTPUT_ID,
     MOCK_TWITCH_OUTPUT_NAME,
-    MOCK_TWITCH_SERVER,
+    MOCK_TWITCH_TARGET,
+    MOCK_VIDEO_SETTINGS,
     OBS_OUTPUT_NOT_FOUND_CODE,
     OBS_UNKNOWN_REQUEST_CODE,
 } from './consts';
@@ -176,15 +175,7 @@ export class MockObsSimulator {
                 return this.answerOutputStatus(requestType, String(request.requestData?.outputName), now, streamSeconds);
 
             case GetStreamServiceSettings: {
-                const serviceSettings: ObsStreamServiceDto = {
-                    streamServiceType: 'rtmp_common',
-                    streamServiceSettings: {
-                        service: 'YouTube - RTMPS',
-                        server: 'rtmps://a.rtmps.youtube.com:443/live2',
-                    },
-                };
-
-                return successResult(requestType, serviceSettings);
+                return successResult(requestType, MOCK_SERVICE_SETTINGS);
             }
 
             case GetOutputList: {
@@ -216,21 +207,11 @@ export class MockObsSimulator {
             }
 
             case GetVideoSettings: {
-                const videoSettings: ObsVideoSettingsDto = {
-                    fpsNumerator: MOCK_FPS,
-                    fpsDenominator: 1,
-                };
-
-                return successResult(requestType, videoSettings);
+                return successResult(requestType, MOCK_VIDEO_SETTINGS);
             }
 
             case GetSceneCollectionList: {
-                const sceneCollectionList: ObsSceneCollectionListDto = {
-                    currentSceneCollectionName: MOCK_SCENE_COLLECTION,
-                    sceneCollections: [MOCK_SCENE_COLLECTION],
-                };
-
-                return successResult(requestType, sceneCollectionList);
+                return successResult(requestType, MOCK_SCENE_COLLECTION_LIST);
             }
 
             case SetProfileParameter:
@@ -298,16 +279,10 @@ export class MockObsSimulator {
             return extraOutputs;
         }
 
-        const twitchTarget: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
-            name: MOCK_TWITCH_OUTPUT_NAME,
-            server: MOCK_TWITCH_SERVER,
-            id: MOCK_TWITCH_OUTPUT_ID,
-        };
-
         const twitchCongestion = this.getTwitchCongestion(streamSeconds);
 
         const twitchOutput = buildMockBridgeOutput(
-            twitchTarget,
+            MOCK_TWITCH_TARGET,
             this.twitchOutput,
             now,
             twitchCongestion,

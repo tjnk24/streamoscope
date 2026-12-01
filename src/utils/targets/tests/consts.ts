@@ -11,7 +11,18 @@ import {
     RequestResultPairDto,
 } from '__types/obs/requests';
 import {ObsOutputListItemDto} from '__types/obs/responses';
-import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
+import {
+    OutputOriginEnum,
+    PlatformSourceEnum,
+    StreamTargetDto,
+} from '__types/targets';
+import type {
+    NoteDto,
+    PlatformDto,
+    ResolvedPlatformDto,
+} from '__types/targets';
+
+const {TargetTitle, User} = PlatformSourceEnum;
 
 const SUCCESS_STATUS: ObsRequestStatusDto = {
     result: true,
@@ -115,7 +126,7 @@ const KICK_STREAM_OUTPUT: ObsOutputListItemDto = {
     outputName: 'kick-output',
 };
 
-export const STARTED_PLUGINS_PAIR: RequestResultPairDto = {
+const STARTED_PLUGINS_PAIR: RequestResultPairDto = {
     request: OUTPUT_LIST_REQUEST,
     result: {
         requestType: 'GetOutputList',
@@ -294,7 +305,7 @@ export const SERVICE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const THREE_PLUGIN_OUTPUTS_PAIR: RequestResultPairDto = {
+const THREE_PLUGIN_OUTPUTS_PAIR: RequestResultPairDto = {
     request: OUTPUT_LIST_REQUEST,
     result: {
         requestType: 'GetOutputList',
@@ -310,7 +321,7 @@ export const THREE_PLUGIN_OUTPUTS_PAIR: RequestResultPairDto = {
     },
 };
 
-export const MEASURED_BRIDGE_PAIR: RequestResultPairDto = {
+const MEASURED_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -321,7 +332,7 @@ export const MEASURED_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const OLD_BRIDGE_PAIR: RequestResultPairDto = {
+const OLD_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -332,7 +343,7 @@ export const OLD_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const SHORT_BRIDGE_PAIR: RequestResultPairDto = {
+const SHORT_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -343,7 +354,7 @@ export const SHORT_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
+const CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -354,7 +365,7 @@ export const CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const STARTED_BRIDGE_PAIR: RequestResultPairDto = {
+const STARTED_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -387,7 +398,7 @@ export const MAIN_KEY_STARTED_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const WITHOUT_MAIN_KEY_BRIDGE_PAIR: RequestResultPairDto = {
+const WITHOUT_MAIN_KEY_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -398,7 +409,7 @@ export const WITHOUT_MAIN_KEY_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
-export const SHORT_CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
+const SHORT_CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
     request: {requestType: 'GetProfileParameter'},
     result: {
         requestType: 'GetProfileParameter',
@@ -433,3 +444,189 @@ export const BOOSTY_CHOICE: CardPlatformDto = {
     platform: 'Boosty',
     keyId: 'c4d8e2f1',
 };
+
+export const SAME_NAME_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    THREE_PLUGIN_OUTPUTS_PAIR,
+    MEASURED_BRIDGE_PAIR,
+];
+
+export const NO_STATS_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    THREE_PLUGIN_OUTPUTS_PAIR,
+    OLD_BRIDGE_PAIR,
+];
+
+export const SAME_NAME_NOTE: NoteDto = {
+    textKey: 'stats.sameOutputName',
+    values: {name: 'multi-output', count: 3},
+    type: 'warning',
+};
+
+export const SAME_NAME_TARGET: Partial<StreamTargetDto> = {
+    key: 'plugin:multi-output',
+    outputId: null,
+};
+
+export const FEWER_OUTPUTS_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    THREE_PLUGIN_OUTPUTS_PAIR,
+    SHORT_BRIDGE_PAIR,
+];
+
+export const CONFIGURED_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    OFFLINE_OUTPUTS_PAIR,
+    CONFIGURED_BRIDGE_PAIR,
+];
+
+export const STARTED_TARGET_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    PLUGIN_STREAM_PAIR,
+    SHORT_CONFIGURED_BRIDGE_PAIR,
+];
+
+export const STARTED_TARGET_KEYS: string[] = [
+    'main',
+    'plugin:a3f91c07',
+    'plugin:b7c20e11',
+];
+
+export const OTHER_PLUGINS_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    STARTED_PLUGINS_PAIR,
+    STARTED_BRIDGE_PAIR,
+];
+
+export const OTHER_PLUGINS_KEYS: string[] = [
+    'main',
+    'plugin:e27b6a90',
+    'plugin:a3f91c07',
+    'plugin:b7c20e11',
+];
+
+export const NO_MAIN_KEY_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    OFFLINE_OUTPUTS_PAIR,
+    WITHOUT_MAIN_KEY_BRIDGE_PAIR,
+];
+
+export const FEWER_OUTPUTS_BY_NAME_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    THREE_PLUGIN_OUTPUTS_PAIR,
+    SHORT_CONFIGURED_BRIDGE_PAIR,
+];
+
+export const SAME_NAME_PLUGINS = [
+    {
+        key: 'plugin:a3f91c07',
+        outputId: 'a3f91c07',
+        title: 'GoodGame',
+        notes: [],
+    },
+    {
+        key: 'plugin:0f6d93aa',
+        outputId: '0f6d93aa',
+        title: 'Twitch',
+        notes: [],
+    },
+    {
+        key: 'plugin:b7c20e11',
+        outputId: 'b7c20e11',
+        title: 'Twitch',
+        notes: [],
+    },
+];
+
+export const CONFIGURED_PLUGINS = [
+    {
+        key: 'plugin:a3f91c07',
+        outputId: 'a3f91c07',
+        targetTitle: null,
+        title: 'GoodGame',
+    },
+    {
+        key: 'plugin:b7c20e11',
+        outputId: 'b7c20e11',
+        targetTitle: 'Main channel',
+        title: 'Twitch',
+    },
+];
+
+export const ASKED_PLATFORM: Partial<ResolvedPlatformDto> = {
+    title: 'VK/OK/Boosty',
+    color: '#2787f5',
+    selected: null,
+    source: null,
+};
+
+export const GUESSED_PLATFORM: Partial<ResolvedPlatformDto> = {
+    title: 'OK',
+    color: '#ff7700',
+    selected: 'OK',
+    source: TargetTitle,
+};
+
+export const CHOSEN_PLATFORM: Partial<ResolvedPlatformDto> = {
+    title: 'Boosty',
+    color: '#f15f2c',
+    selected: 'Boosty',
+    source: User,
+};
+
+export const DETECTED_TWITCH_PLATFORM: ResolvedPlatformDto = {
+    title: 'Twitch',
+    color: '#a970ff',
+    choices: [],
+    selected: null,
+    source: null,
+};
+
+export const GUESSED_TARGET: StreamTargetDto = {
+    ...SHARED_TARGET,
+    platform: {...SHARED_TARGET.platform, guess: 'OK'},
+};
+
+export const DETECTED_TWITCH_TARGET: StreamTargetDto = {
+    ...SHARED_TARGET,
+    platform: {
+        title: 'Twitch',
+        color: '#a970ff',
+        isKnown: true,
+        choices: [],
+        guess: null,
+    },
+};
+
+export const BOOSTY_CARD_PLATFORMS: Record<string, CardPlatformDto> = {[SHARED_TARGET.key]: BOOSTY_CHOICE};
+
+export const CHANGED_KEY_TARGET: StreamTargetDto = {...SHARED_TARGET, keyId: '0b1e2f3a'};
+
+export const NO_GUESS: Partial<PlatformDto> = {
+    choices: SHARED_PLATFORM_CHOICES,
+    guess: null,
+};
+
+export const SHARED_SERVER_PLATFORM: Partial<PlatformDto> = {
+    title: 'VK/OK/Boosty',
+    isKnown: true,
+    choices: SHARED_PLATFORM_CHOICES,
+    guess: null,
+};
+
+export const MAIN_KEY_WARNING_NOTE_KEYS = [
+    {
+        key: 'main',
+        textKeys: [],
+    },
+    {
+        key: 'plugin:a3f91c07',
+        textKeys: [],
+    },
+    {
+        key: 'plugin:b7c20e11',
+        textKeys: ['stats.sameKeyAsMain'],
+    },
+];
+
+export const CHOSEN_BOOSTY_SELECTION: Partial<ResolvedPlatformDto> = {selected: 'Boosty', source: PlatformSourceEnum.User};

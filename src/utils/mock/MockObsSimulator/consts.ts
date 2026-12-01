@@ -3,15 +3,21 @@ import {
     GpuStatsDto,
     SystemMemoryDto,
 } from '__types/bridge';
+import type {BridgeOutputDto} from '__types/bridge';
 import {MockTargetDto} from '__types/mock';
 import {ObsOutputStatusDto} from '__types/obs/responses';
+import type {
+    ObsSceneCollectionListDto,
+    ObsStreamServiceDto,
+    ObsVideoSettingsDto,
+} from '__types/obs/responses';
 import {BYTES_IN_GIGABYTE} from '__utils/consts';
 
 export const MOCK_FPS = 60;
 export const MOCK_MAIN_OUTPUT_NAME = 'adv_stream';
 export const MOCK_TWITCH_OUTPUT_NAME = 'multi-output';
-export const MOCK_TWITCH_OUTPUT_ID = '5be0c1d2';
-export const MOCK_TWITCH_SERVER = 'rtmp://ingest.global-contribute.live-video.net';
+const MOCK_TWITCH_OUTPUT_ID = '5be0c1d2';
+const MOCK_TWITCH_SERVER = 'rtmp://ingest.global-contribute.live-video.net';
 const MOCK_GOODGAME_OUTPUT_ID = '9a41e7f3';
 const MOCK_GOODGAME_SERVER = 'rtmp://msk.goodgame.ru:1940';
 export const MOCK_MAIN_KEY_ID = 'c4d8e2f1';
@@ -91,3 +97,27 @@ export const MOCK_SYSTEM_MEMORY: SystemMemoryDto = {
 
 export const OBS_OUTPUT_NOT_FOUND_CODE = 600;
 export const OBS_UNKNOWN_REQUEST_CODE = 204;
+
+export const MOCK_SERVICE_SETTINGS: ObsStreamServiceDto = {
+    streamServiceType: 'rtmp_common',
+    streamServiceSettings: {
+        service: 'YouTube - RTMPS',
+        server: 'rtmps://a.rtmps.youtube.com:443/live2',
+    },
+};
+
+export const MOCK_VIDEO_SETTINGS: ObsVideoSettingsDto = {
+    fpsNumerator: MOCK_FPS,
+    fpsDenominator: 1,
+};
+
+export const MOCK_SCENE_COLLECTION_LIST: ObsSceneCollectionListDto = {
+    currentSceneCollectionName: MOCK_SCENE_COLLECTION,
+    sceneCollections: [MOCK_SCENE_COLLECTION],
+};
+
+export const MOCK_TWITCH_TARGET: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
+    name: MOCK_TWITCH_OUTPUT_NAME,
+    server: MOCK_TWITCH_SERVER,
+    id: MOCK_TWITCH_OUTPUT_ID,
+};

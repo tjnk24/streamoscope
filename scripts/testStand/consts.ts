@@ -1,8 +1,10 @@
+import type {SpawnOptions} from 'node:child_process';
 import path from 'node:path';
 
 import {ROOT_DIRECTORY} from '../packageRelease/consts.ts';
 
 import type {BrokenFileDto, BrokenPartType} from './types/brokenRelease.ts';
+import type {DockCommandDto} from './types/dock.ts';
 import type {MultiRtmpConfigDto, MultiRtmpVideoParamDto} from './types/rtmp.ts';
 import type {ScenarioVersionsDto} from './types/ScenarioVersionsDto.ts';
 import type {StandArchiveDto} from './types/StandArchiveDto.ts';
@@ -58,7 +60,7 @@ export const OBS_WEBSOCKET_CONFIG_PATH = path.join(OBS_CONFIG_DIRECTORY, 'plugin
 
 export const OBS_PORTABLE_MARKER = path.join(OBS_DIRECTORY, 'portable_mode.txt');
 
-export const OBS_VERSION_NUMBER = 553648129;
+const OBS_VERSION_NUMBER = 553648129;
 
 export const UTF8_BOM = String.fromCharCode(0xFEFF);
 
@@ -117,9 +119,9 @@ export const MEDIAMTX_CONFIG = [
     '',
 ].join('\n');
 
-export const STAND_RTMP_SERVER = 'rtmp://127.0.0.1:1935/stand';
+const STAND_RTMP_SERVER = 'rtmp://127.0.0.1:1935/stand';
 
-export const STAND_STREAM_KEY = 'stand';
+const STAND_STREAM_KEY = 'stand';
 
 export const STAND_MAIN_BITRATE = 800;
 
@@ -147,7 +149,7 @@ export const MULTI_RTMP_CONFIG_LOADED_PATTERN = /\[obs-multi-rtmp\] Load (\d+) t
 
 export const JOURNAL_MULTI_RTMP_UNREADABLE_TEXT = 'obs-multi-rtmp settings not understood';
 
-export const FAKE_MULTI_RTMP_SCRIPT_PATH = path.join(
+const FAKE_MULTI_RTMP_SCRIPT_PATH = path.join(
     ROOT_DIRECTORY,
     'scripts',
     'testStand',
@@ -390,7 +392,7 @@ export const BROKEN_PART_FLAGS: Record<string, BrokenPartType | undefined> = {
     '--broken-loader': 'loader',
 };
 
-export const FIND_STAND_PROCESSES_SCRIPT = `
+const FIND_STAND_PROCESSES_SCRIPT = `
 $stand = $env:STAND_DIRECTORY + '\\*'
 Get-CimInstance Win32_Process |
     Where-Object { ($_.ExecutablePath -like $stand) -or ($_.CommandLine -like '*serveTestRelease*' -and $_.Name -eq 'node.exe') } |
@@ -480,3 +482,117 @@ evaluate <expression>         run an expression in the dock and print the result
 screenshot <file.png>         save a picture of the dock
 check-plugin                  compare the pinned obs-multi-rtmp with its latest release on GitHub
 scenario [--fake-multi-rtmp]  run everything above and check the results`;
+
+export const SCREENSHOT_COMMANDS: DockCommandDto[] = [
+    {
+        method: 'Page.captureScreenshot',
+        params: {format: 'png'},
+    },
+];
+
+export const SEARCH_ARGUMENTS: string[] = [
+    ...POWERSHELL_ARGUMENTS,
+    '-Command',
+    FIND_STAND_PROCESSES_SCRIPT,
+];
+
+export const SPAWN_OPTIONS: SpawnOptions = {
+    cwd: MEDIAMTX_DIRECTORY,
+    detached: true,
+    stdio: 'ignore',
+};
+
+export const GENERATE_ARGUMENTS: string[] = [
+    '-G',
+    '-W',
+    '-p',
+    TEST_PUBLIC_KEY_PATH,
+    '-s',
+    TEST_SECRET_KEY_PATH,
+];
+
+export const GLOBAL_INI_LINES: string[] = [
+    '[General]',
+    'FirstRun=true',
+    `LastVersion=${OBS_VERSION_NUMBER}`,
+    'Pre31Migrated=true',
+    'Pre33.0Migrated=true',
+    'EnableAutoUpdates=false',
+    '',
+];
+
+export const USER_INI_LINES: string[] = [
+    '[General]',
+    'FirstRun=true',
+    `LastVersion=${OBS_VERSION_NUMBER}`,
+    'Language=en-US',
+    '',
+    '[Basic]',
+    `Profile=${STAND_COLLECTION_NAME}`,
+    `ProfileDir=${STAND_COLLECTION_NAME}`,
+    `SceneCollection=${STAND_COLLECTION_NAME}`,
+    `SceneCollectionFile=${STAND_COLLECTION_NAME}`,
+    '',
+];
+
+export const PROFILE_INI_LINES: string[] = [
+    '[General]',
+    `Name=${STAND_COLLECTION_NAME}`,
+    '',
+    '[Video]',
+    'BaseCX=640',
+    'BaseCY=360',
+    'OutputCX=640',
+    'OutputCY=360',
+    'FPSCommon=30',
+    '',
+    '[Output]',
+    'Mode=Simple',
+    '',
+    '[SimpleOutput]',
+    `VBitrate=${STAND_MAIN_BITRATE}`,
+    'ABitrate=96',
+    'StreamEncoder=x264',
+    'Preset=ultrafast',
+    '',
+];
+
+export const STAND_STREAM_SERVICE = {
+    type: 'rtmp_custom',
+    settings: {
+        server: STAND_RTMP_SERVER,
+        key: STAND_STREAM_KEY,
+        use_auth: false,
+        bwtest: false,
+    },
+};
+
+export const FAKE_MULTI_RTMP_SCRIPT = {
+    path: FAKE_MULTI_RTMP_SCRIPT_PATH.replaceAll('\\', '/'),
+    settings: {},
+};
+
+export const STAND_COLLECTION = {
+    current_scene: STAND_COLLECTION_NAME,
+    current_program_scene: STAND_COLLECTION_NAME,
+    name: STAND_COLLECTION_NAME,
+    scene_order: [{name: STAND_COLLECTION_NAME}],
+    sources: [{
+        id: 'scene',
+        versioned_id: 'scene',
+        name: STAND_COLLECTION_NAME,
+        settings: {
+            id_counter: 0,
+            custom_size: false,
+            items: [],
+        },
+    }],
+};
+
+export const STAND_WEBSOCKET_CONFIG = {
+    alerts_enabled: false,
+    auth_required: true,
+    first_load: false,
+    server_enabled: false,
+    server_port: STAND_WEBSOCKET_PORT,
+};

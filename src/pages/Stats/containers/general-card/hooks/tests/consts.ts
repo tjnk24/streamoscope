@@ -1,7 +1,22 @@
 import {BaseStore} from '__reducers';
 import {HardwareDto} from '__types/bridge';
+import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {GeneralViewDto, OutputViewDto} from '__types/stats/views';
 import {BYTES_IN_GIGABYTE, OFF_OUTPUT_VIEW} from '__utils/consts';
+
+const {
+    Fps,
+    FrameTime,
+    Encoding,
+    Rendering,
+    Memory,
+    TotalBitrate,
+    Gpu,
+    GpuMemory,
+    SystemMemory,
+    Cpu,
+    GpuEncoder,
+} = GeneralStatKeyEnum;
 
 const LIVE_VIEW: OutputViewDto = {
     ...OFF_OUTPUT_VIEW,
@@ -29,7 +44,7 @@ export const GENERAL_VIEW: GeneralViewDto = {
     advices: [],
 };
 
-export const HARDWARE: HardwareDto = {
+const HARDWARE: HardwareDto = {
     cpu: {
         usage: 5.43,
     },
@@ -71,3 +86,80 @@ export const STATE = {
 } as unknown as BaseStore;
 
 export const MARKUP_TAG_PATTERN = /<[^>]+>/g;
+
+export const ONE_STREAM_KEYS: GeneralStatKeyEnum[] = [
+    Fps,
+    FrameTime,
+    Encoding,
+    Rendering,
+    Memory,
+];
+
+export const VISIBLE_KEYS: GeneralStatKeyEnum[] = [
+    TotalBitrate,
+    Fps,
+    FrameTime,
+    Encoding,
+    Rendering,
+    Gpu,
+    GpuMemory,
+    SystemMemory,
+];
+
+export const OBS_CARD_VALUES: Partial<Record<GeneralStatKeyEnum, string>> = {
+    [TotalBitrate]: 'units.megabitsPerSecond 6.5',
+    [Fps]: '59.94',
+    [FrameTime]: 'units.milliseconds 1.2',
+    [Encoding]: '10 of 760, 3 of 60',
+    [Rendering]: '1 of 760, 0 of 60',
+    [Cpu]: '5.4%',
+    [Gpu]: '43.7%',
+    [GpuEncoder]: '19.4%',
+    [GpuMemory]: 'units.gigabytes 5.3',
+    [Memory]: 'units.megabytes 480',
+    [SystemMemory]: 'units.gigabytesOf 14.2 31.9',
+};
+
+export const WAITING_VALUES: Partial<Record<GeneralStatKeyEnum, string>> = {
+    [Fps]: '—',
+    [FrameTime]: '—',
+    [Encoding]: '—',
+    [Rendering]: '—',
+    [Memory]: '—',
+};
+
+export const ONE_STREAM_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        targets: [STATE.stats.targets[0]],
+        hardware: {
+            cpu: null,
+            gpu: null,
+            systemMemory: null,
+        },
+    },
+};
+
+export const WAITING_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        view: {
+            ...STATE.stats.view,
+            general: null,
+        },
+        hardware: {
+            ...HARDWARE,
+            gpu: null,
+        },
+    },
+};
+
+export const HIDDEN_ROWS_STATE: BaseStore = {
+    ...STATE,
+    settings: {
+        ...STATE.settings,
+        hiddenGeneralStats: [Cpu, Memory, GpuEncoder],
+    },
+};

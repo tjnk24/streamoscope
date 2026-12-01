@@ -4,13 +4,14 @@ import {
     it,
 } from 'vitest';
 
-import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
-
 import {getJournalTargetLabel} from '../getJournalTargetLabel';
 
-import {TARGET} from './consts';
-
-const {Plugin} = OutputOriginEnum;
+import {
+    KNOWN_PLATFORM_TARGET,
+    MEASURED_PLUGIN_TARGET,
+    NAMED_PLUGIN_TARGET,
+    TARGET,
+} from './consts';
 
 describe('getJournalTargetLabel', () => {
     it('never shows the host of an unknown server', () => {
@@ -18,38 +19,14 @@ describe('getJournalTargetLabel', () => {
     });
 
     it('names a plugin output of an unknown server by the output', () => {
-        const pluginTarget: StreamTargetDto = {
-            ...TARGET,
-            origin: Plugin,
-            outputName: 'multi-output',
-        };
-
-        expect(getJournalTargetLabel(pluginTarget)).toBe('multi-output');
+        expect(getJournalTargetLabel(NAMED_PLUGIN_TARGET)).toBe('multi-output');
     });
 
     it('names a known platform', () => {
-        const twitchTarget: StreamTargetDto = {
-            ...TARGET,
-            platform: {
-                title: 'Twitch',
-                color: '#000',
-                isKnown: true,
-                choices: [],
-                guess: null,
-            },
-        };
-
-        expect(getJournalTargetLabel(twitchTarget)).toBe('Twitch');
+        expect(getJournalTargetLabel(KNOWN_PLATFORM_TARGET)).toBe('Twitch');
     });
 
     it('adds the fingerprint of the output so that outputs of the same name differ', () => {
-        const measuredTarget: StreamTargetDto = {
-            ...TARGET,
-            origin: Plugin,
-            outputName: 'multi-output',
-            outputId: 'a3f91c07',
-        };
-
-        expect(getJournalTargetLabel(measuredTarget)).toBe('multi-output@a3f91c07');
+        expect(getJournalTargetLabel(MEASURED_PLUGIN_TARGET)).toBe('multi-output@a3f91c07');
     });
 });

@@ -4,59 +4,43 @@ import {
     it,
 } from 'vitest';
 
-import {
-    MigratedSettingsDto,
-    SettingsDto,
-    StoredSettingsDto,
-} from '__types/app/settings';
+import {SettingsDto} from '__types/app/settings';
 import {DEFAULT_SETTINGS} from '__utils/consts';
 
 import {migrateSettings} from '../migrateSettings';
 
-import {MIGRATIONS} from './consts';
+import {
+    AUTO_UPDATE_OFF_SETTINGS,
+    CURRENT_MIGRATION_RESULT,
+    CURRENT_STORED_SETTINGS,
+    DEFAULT_MIGRATION_RESULT,
+    DISCARDED_RESULT,
+    MIGRATED_FROM_ONE,
+    MIGRATED_FROM_TWO,
+    MIGRATIONS,
+    OLD_UPDATE_SETTINGS,
+    STORED_VERSION_ONE,
+    STORED_VERSION_TWO,
+    VERSIONLESS_MIGRATED_SETTINGS,
+} from './consts';
 
 describe('migrateSettings', () => {
     it('gives defaults when nothing is stored', () => {
-        const expectedResult: MigratedSettingsDto = {
-            settings: DEFAULT_SETTINGS,
-            isDiscarded: false,
-            isChanged: false,
-        };
-
-        expect(migrateSettings(null)).toEqual(expectedResult);
+        expect(migrateSettings(null)).toEqual(DEFAULT_MIGRATION_RESULT);
     });
 
     it('treats settings without a version as version 1 and adds the version', () => {
         const result = migrateSettings({port: 4460, isShowGeneralCard: false});
 
-        const expectedSettings: SettingsDto = {
-            ...DEFAULT_SETTINGS,
-            port: 4460,
-            isShowGeneralCard: false,
-        };
-
-        expect(result.settings).toEqual(expectedSettings);
+        expect(result.settings).toEqual(VERSIONLESS_MIGRATED_SETTINGS);
         expect(result.isChanged).toBe(true);
         expect(result.isDiscarded).toBe(false);
     });
 
     it('carries the choice about update checks over to automatic updates and drops the old reminders', () => {
-        const stored: StoredSettingsDto = {
-            settingsVersion: 1,
-            isAutoUpdateCheckEnabled: false,
-            skippedUpdateVersion: '0.2.0',
-            updateRemindAt: 1000,
-            lastSeenVersion: '0.1.0',
-        };
+        const {settings} = migrateSettings(OLD_UPDATE_SETTINGS);
 
-        const {settings} = migrateSettings(stored);
-
-        const expectedSettings: SettingsDto = {
-            ...DEFAULT_SETTINGS,
-            isAutoUpdateEnabled: false,
-        };
-
-        expect(settings).toEqual(expectedSettings);
+        expect(settings).toEqual(AUTO_UPDATE_OFF_SETTINGS);
         expect(settings).not.toHaveProperty('isAutoUpdateCheckEnabled');
         expect(settings).not.toHaveProperty('skippedUpdateVersion');
         expect(settings).not.toHaveProperty('updateRemindAt');
@@ -68,15 +52,7 @@ describe('migrateSettings', () => {
     });
 
     it('keeps current settings as they are', () => {
-        const stored: SettingsDto = {...DEFAULT_SETTINGS, port: 4470};
-
-        const expectedResult: MigratedSettingsDto = {
-            settings: stored,
-            isDiscarded: false,
-            isChanged: false,
-        };
-
-        expect(migrateSettings(stored)).toEqual(expectedResult);
+        expect(migrateSettings(CURRENT_STORED_SETTINGS)).toEqual(CURRENT_MIGRATION_RESULT);
     });
 
     it.each([false, true])('preserves the stream cards choice: %s', isShowOutputCards => {
@@ -92,42 +68,18 @@ describe('migrateSettings', () => {
     });
 
     it('runs every migration in order, whatever order they are listed in', () => {
-        const storedSettings: StoredSettingsDto = {
-            settingsVersion: 1,
-            obsPort: 4480,
-            showCard: false,
-        };
+        const result = migrateSettings(STORED_VERSION_ONE, MIGRATIONS, 3);
 
-        const result = migrateSettings(storedSettings, MIGRATIONS, 3);
-
-        const expectedSettings: StoredSettingsDto = {
-            settingsVersion: 3,
-            port: 4480,
-            cardMode: 'hidden',
-        };
-
-        expect(result.settings).toMatchObject(expectedSettings);
+        expect(result.settings).toMatchObject(MIGRATED_FROM_ONE);
         expect(result.settings).not.toHaveProperty('obsPort');
         expect(result.settings).not.toHaveProperty('showCard');
         expect(result.isChanged).toBe(true);
     });
 
     it('starts from the stored version', () => {
-        const storedSettings: StoredSettingsDto = {
-            settingsVersion: 2,
-            port: 4490,
-            showCard: true,
-        };
+        const result = migrateSettings(STORED_VERSION_TWO, MIGRATIONS, 3);
 
-        const result = migrateSettings(storedSettings, MIGRATIONS, 3);
-
-        const expectedSettings: StoredSettingsDto = {
-            settingsVersion: 3,
-            port: 4490,
-            cardMode: 'full',
-        };
-
-        expect(result.settings).toMatchObject(expectedSettings);
+        expect(result.settings).toMatchObject(MIGRATED_FROM_TWO);
     });
 
     it.each([
@@ -137,13 +89,7 @@ describe('migrateSettings', () => {
         ['a broken version', {settingsVersion: 'two'}],
         ['a version below 1', {settingsVersion: 0}],
     ])('discards %s and gives defaults', (_name, stored) => {
-        const expectedResult: MigratedSettingsDto = {
-            settings: DEFAULT_SETTINGS,
-            isDiscarded: true,
-            isChanged: true,
-        };
-
-        expect(migrateSettings(stored)).toEqual(expectedResult);
+        expect(migrateSettings(stored)).toEqual(DISCARDED_RESULT);
     });
 
     it('discards settings when a migration is missing', () => {

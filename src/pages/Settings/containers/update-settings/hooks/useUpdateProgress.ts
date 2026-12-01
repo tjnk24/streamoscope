@@ -6,7 +6,9 @@ import {UPDATE_STATUS_STALE_SEC} from '__utils/consts';
 import {compareVersions} from '__utils/update/compareVersions';
 
 import {
+    NO_RESPONSE_PROGRESS,
     NO_UPDATE_PROGRESS,
+    PREPARING_PROGRESS,
     UPDATE_BRIDGE_RESPONSE_TIMEOUT_MS,
     UPDATE_ERROR_TEXTS,
     UPDATE_STAGE_TEXTS,
@@ -45,15 +47,8 @@ export const useUpdateProgress = (): UpdateProgressDto => {
         }
 
         return now - request.requestedAt > UPDATE_BRIDGE_RESPONSE_TIMEOUT_MS
-            ? {
-                ...NO_UPDATE_PROGRESS,
-                errorKey: 'update.errors.noResponse',
-            }
-            : {
-                ...NO_UPDATE_PROGRESS,
-                statusKey: 'update.stages.preparing',
-                isRunning: true,
-            };
+            ? NO_RESPONSE_PROGRESS
+            : PREPARING_PROGRESS;
     }
 
     const {

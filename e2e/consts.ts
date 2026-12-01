@@ -1,3 +1,4 @@
+import type {Locator} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -42,3 +43,7 @@ export const CARD_DRAG_START_SHIFT = 20;
 export const CARD_DRAG_STEPS = 10;
 
 export const NETWORK_REQUEST_PATTERN = /^https?:\/\//;
+
+export const SAME_KEY_FILTER: Parameters<Locator['filter']>[0] = {
+    hasText: 'already taken by the main OBS stream',
+};

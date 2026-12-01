@@ -1,13 +1,8 @@
 import {expect, test} from '__e2e/fixtures';
-import type {DockOptionsDto} from '__e2e/types';
 
-import {REFUSED_OBS_CONNECTION_ERROR} from './consts';
+import {CONSOLE_ERROR_OPTIONS} from './consts';
 
-const consoleErrorOptions: DockOptionsDto = {
-    expectedConsoleError: REFUSED_OBS_CONNECTION_ERROR,
-};
-
-test.use(consoleErrorOptions);
+test.use(CONSOLE_ERROR_OPTIONS);
 
 test('a streamer turns the mocks off and the dock looks for the real OBS', async ({mainLayout, settingsPage}) => {
     await test.step('the banner turns the mocks off', async () => {

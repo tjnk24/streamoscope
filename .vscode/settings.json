@@ -11,6 +11,8 @@
         "rspack",
         "Streamo",
         "streamoscope",
+        "unstub",
+        "VERSIONLESS",
         "Стрим"
     ],
 }

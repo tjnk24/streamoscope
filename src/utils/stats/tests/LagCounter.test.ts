@@ -4,31 +4,23 @@ import {
     it,
 } from 'vitest';
 
-import {LagViewDto} from '__types/stats/views';
-
 import {LagCounter} from '../LagCounter';
+
+import {
+    MINUTE_OLD_COUNTS,
+    MINUTE_RESET_COUNTS,
+    RESTART_COUNTS,
+    SECOND_SAMPLE_COUNTS,
+    ZERO_COUNTS,
+} from './consts';
 
 describe('LagCounter', () => {
     it('counts from the first sample', () => {
         const counter = new LagCounter();
 
-        const firstCounts: LagViewDto = {
-            skipped: 0,
-            total: 0,
-            recentSkipped: 0,
-            recentTotal: 0,
-        };
+        expect(counter.add(0, 28, 1000)).toEqual(ZERO_COUNTS);
 
-        expect(counter.add(0, 28, 1000)).toEqual(firstCounts);
-
-        const secondCounts: LagViewDto = {
-            skipped: 2,
-            total: 60,
-            recentSkipped: 2,
-            recentTotal: 60,
-        };
-
-        expect(counter.add(1000, 30, 1060)).toEqual(secondCounts);
+        expect(counter.add(1000, 30, 1060)).toEqual(SECOND_SAMPLE_COUNTS);
     });
 
     it('starts again from the next sample after a restart', () => {
@@ -47,28 +39,14 @@ describe('LagCounter', () => {
         counter.add(10_000, 4, 600);
         counter.restart();
 
-        const expectedCounts: LagViewDto = {
-            skipped: 0,
-            total: 0,
-            recentSkipped: 6,
-            recentTotal: 1200,
-        };
-
-        expect(counter.add(20_000, 6, 1200)).toEqual(expectedCounts);
+        expect(counter.add(20_000, 6, 1200)).toEqual(RESTART_COUNTS);
     });
 
     it('starts again when OBS counters go down', () => {
         const counter = new LagCounter();
         counter.add(0, 50, 5000);
 
-        const expectedCounts: LagViewDto = {
-            skipped: 0,
-            total: 0,
-            recentSkipped: 0,
-            recentTotal: 0,
-        };
-
-        expect(counter.add(1000, 3, 100)).toEqual(expectedCounts);
+        expect(counter.add(1000, 3, 100)).toEqual(ZERO_COUNTS);
     });
 
     it('forgets lag older than a minute', () => {
@@ -77,14 +55,7 @@ describe('LagCounter', () => {
 
         expect(counter.add(30_000, 5, 1800).recentSkipped).toBe(5);
 
-        const expectedCounts: LagViewDto = {
-            skipped: 5,
-            total: 5400,
-            recentSkipped: 0,
-            recentTotal: 3600,
-        };
-
-        expect(counter.add(90_001, 5, 5400)).toEqual(expectedCounts);
+        expect(counter.add(90_001, 5, 5400)).toEqual(MINUTE_OLD_COUNTS);
     });
 
     it('keeps the start when only the last minute is reset', () => {
@@ -93,13 +64,6 @@ describe('LagCounter', () => {
         counter.add(1000, 12, 1060);
         counter.resetRecent();
 
-        const expectedCounts: LagViewDto = {
-            skipped: 3,
-            total: 120,
-            recentSkipped: 0,
-            recentTotal: 0,
-        };
-
-        expect(counter.add(2000, 13, 1120)).toEqual(expectedCounts);
+        expect(counter.add(2000, 13, 1120)).toEqual(MINUTE_RESET_COUNTS);
     });
 });

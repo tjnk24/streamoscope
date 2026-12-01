@@ -1,28 +1,30 @@
-import {MappingAlgorithm, theme} from 'antd';
+import {theme} from 'antd';
 import {
     describe,
     expect,
     it,
 } from 'vitest';
 
-import {ObsThemeDto} from '__types/theme';
 import {DARK_THEME_COLORS} from '__utils/theme';
 
 import {buildTheme} from '../buildTheme';
 import {getContrastRatio} from '../colors/getContrastRatio';
 
-import {ACRI_THEME, LIGHT_THEME} from './consts';
+import {
+    ACRI_THEME,
+    CLASSIC_SEED,
+    CLASSIC_THEME,
+    DARK_ALGORITHMS,
+    LIGHT_ALGORITHMS,
+    LIGHT_THEME,
+    YAMI_SEED,
+} from './consts';
 
 describe('buildTheme', () => {
     it('keeps the dark theme without a theme from OBS', () => {
         const {algorithm, token} = buildTheme(null);
 
-        const expectedAlgorithms: MappingAlgorithm[] = [
-            theme.darkAlgorithm,
-            theme.compactAlgorithm,
-        ];
-
-        expect(algorithm).toEqual(expectedAlgorithms);
+        expect(algorithm).toEqual(DARK_ALGORITHMS);
         expect(token?.colorBgLayout).toBe(DARK_THEME_COLORS.window);
         expect(token?.colorBgContainer).toBe(DARK_THEME_COLORS.base);
         expect(token?.colorBorder).toBe(DARK_THEME_COLORS.border);
@@ -54,30 +56,11 @@ describe('buildTheme', () => {
     });
 
     it('builds the tooltip background from the darker of the window and the cards', () => {
-        const classicTheme: ObsThemeDto = {
-            ...ACRI_THEME,
-            colors: {
-                ...ACRI_THEME.colors,
-                window: '#3a393a',
-                base: '#1f1e1f',
-            },
-        };
+        const classicSpotlight = theme.darkAlgorithm(CLASSIC_SEED).colorBgSpotlight;
 
-        const classicSeed: Parameters<typeof theme.darkAlgorithm>[0] = {
-            ...theme.defaultSeed,
-            colorBgBase: '#1f1e1f',
-        };
+        const yamiSpotlight = theme.darkAlgorithm(YAMI_SEED).colorBgSpotlight;
 
-        const classicSpotlight = theme.darkAlgorithm(classicSeed).colorBgSpotlight;
-
-        const yamiSeed: Parameters<typeof theme.darkAlgorithm>[0] = {
-            ...theme.defaultSeed,
-            colorBgBase: DARK_THEME_COLORS.window,
-        };
-
-        const yamiSpotlight = theme.darkAlgorithm(yamiSeed).colorBgSpotlight;
-
-        expect(buildTheme(classicTheme).token?.colorBgSpotlight).toBe(classicSpotlight);
+        expect(buildTheme(CLASSIC_THEME).token?.colorBgSpotlight).toBe(classicSpotlight);
         expect(buildTheme(null).token?.colorBgSpotlight).toBe(yamiSpotlight);
     });
 
@@ -94,11 +77,6 @@ describe('buildTheme', () => {
     });
 
     it('switches to the light algorithm for a light theme', () => {
-        const expectedAlgorithms: MappingAlgorithm[] = [
-            theme.defaultAlgorithm,
-            theme.compactAlgorithm,
-        ];
-
-        expect(buildTheme(LIGHT_THEME).algorithm).toEqual(expectedAlgorithms);
+        expect(buildTheme(LIGHT_THEME).algorithm).toEqual(LIGHT_ALGORITHMS);
     });
 });

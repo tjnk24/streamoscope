@@ -4,16 +4,17 @@ import {
     it,
 } from 'vitest';
 
-import {UpdateStageEnum, UpdateStatusDto} from '__types/update/bridgeUpdate';
 import {CompatibilityProblemEnum} from '__types/update/compatibility';
-import {UpdateInstallBlockerEnum, UpdateInstallContextDto} from '__types/update/install';
+import {UpdateInstallBlockerEnum} from '__types/update/install';
 
 import {getInstallBlocker} from '../getInstallBlocker';
 
 import {
     BRIDGE_UPDATE_STATE,
+    FAILED_UPDATE_CONTEXT,
     INSTALL_CONTEXT,
     RUNNING_UPDATE_STATUS,
+    STALE_STATUS_CONTEXT,
 } from './consts';
 
 const {
@@ -42,37 +43,10 @@ describe('getInstallBlocker', () => {
     });
 
     it('does not wait for an update status that stopped changing', () => {
-        const staleStatus: UpdateStatusDto = {
-            ...RUNNING_UPDATE_STATUS,
-            updated: RUNNING_UPDATE_STATUS.updated - 600,
-        };
-
-        const context: UpdateInstallContextDto = {
-            ...INSTALL_CONTEXT,
-            bridge: {
-                ...BRIDGE_UPDATE_STATE,
-                status: staleStatus,
-            },
-        };
-
-        expect(getInstallBlocker(context)).toBeNull();
+        expect(getInstallBlocker(STALE_STATUS_CONTEXT)).toBeNull();
     });
 
     it('lets a failed update be tried again', () => {
-        const failedStatus: UpdateStatusDto = {
-            ...RUNNING_UPDATE_STATUS,
-            stage: UpdateStageEnum.Failed,
-            error: 'network',
-        };
-
-        const context: UpdateInstallContextDto = {
-            ...INSTALL_CONTEXT,
-            bridge: {
-                ...BRIDGE_UPDATE_STATE,
-                status: failedStatus,
-            },
-        };
-
-        expect(getInstallBlocker(context)).toBeNull();
+        expect(getInstallBlocker(FAILED_UPDATE_CONTEXT)).toBeNull();
     });
 });

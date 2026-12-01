@@ -3,8 +3,8 @@ import fs from 'node:fs';
 
 import {ensureMinisign} from '../../buildInstaller/ensureMinisign.ts';
 import {
+    GENERATE_ARGUMENTS,
     TEST_KEY_DIRECTORY,
-    TEST_PUBLIC_KEY_PATH,
     TEST_SECRET_KEY_PATH,
 } from '../consts.ts';
 
@@ -15,16 +15,7 @@ export const ensureTestKey = async () => {
 
     fs.mkdirSync(TEST_KEY_DIRECTORY, {recursive: true});
 
-    const generateArguments: string[] = [
-        '-G',
-        '-W',
-        '-p',
-        TEST_PUBLIC_KEY_PATH,
-        '-s',
-        TEST_SECRET_KEY_PATH,
-    ];
-
-    const generation = spawnSync(await ensureMinisign(), generateArguments, {stdio: 'ignore'});
+    const generation = spawnSync(await ensureMinisign(), GENERATE_ARGUMENTS, {stdio: 'ignore'});
 
     if (generation.status !== 0) {
         throw new Error('Generating the test signing key failed');

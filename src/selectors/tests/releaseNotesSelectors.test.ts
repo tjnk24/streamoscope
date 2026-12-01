@@ -16,7 +16,8 @@ import {
 } from '../releaseNotesSelectors';
 
 import {
-    EMPTY_RELEASE_NOTES_STATE,
+    EMPTY_NOTES_STORE,
+    NOTES_STORE,
     RELEASE,
     RELEASE_NOTES_STATE,
 } from './consts';
@@ -41,22 +42,14 @@ describe('releaseNotes status selectors', () => {
 
 describe('parsedReleaseNotesSelector', () => {
     it('keeps only published releases with a version tag and turns them into our releases', () => {
-        const state = {releaseNotes: RELEASE_NOTES_STATE} as BaseStore;
-
-        expect(parsedReleaseNotesSelector(state)).toEqual([RELEASE]);
+        expect(parsedReleaseNotesSelector(NOTES_STORE)).toEqual([RELEASE]);
     });
 
     it('gives an empty list while nothing is loaded', () => {
-        const state = {
-            releaseNotes: EMPTY_RELEASE_NOTES_STATE,
-        } as BaseStore;
-
-        expect(parsedReleaseNotesSelector(state)).toEqual([]);
+        expect(parsedReleaseNotesSelector(EMPTY_NOTES_STORE)).toEqual([]);
     });
 
     it('hands out the same list while the slice stays the same', () => {
-        const state = {releaseNotes: RELEASE_NOTES_STATE} as BaseStore;
-
-        expect(parsedReleaseNotesSelector(state)).toBe(parsedReleaseNotesSelector(state));
+        expect(parsedReleaseNotesSelector(NOTES_STORE)).toBe(parsedReleaseNotesSelector(NOTES_STORE));
     });
 });
