@@ -5,6 +5,7 @@ import {
     Flex,
     Spin,
 } from 'antd';
+import cn from 'classnames';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 import {Outlet, useMatch} from 'react-router';
@@ -123,7 +124,7 @@ const MainLayout = () => {
             <BridgeNotice/>
 
             <Flex
-                className={isSwitchingCollection ? `${style.content} ${style.switching}` : style.content}
+                className={cn(style.content, {[style.switching]: isSwitchingCollection})}
                 vertical
             >
                 <Outlet/>
