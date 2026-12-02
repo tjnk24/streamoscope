@@ -1,8 +1,11 @@
 import {BaseStore} from '__reducers';
 import {HardwareDto} from '__types/bridge';
+import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {GeneralViewDto, OutputViewDto} from '__types/stats/views';
 import {BYTES_IN_GIGABYTE, OFF_OUTPUT_VIEW} from '__utils/consts';
+
+const {Identified, Closed} = ConnectionStatusEnum;
 
 const {
     Fps,
@@ -62,6 +65,9 @@ const HARDWARE: HardwareDto = {
 };
 
 export const STATE = {
+    connection: {
+        status: Identified,
+    },
     stats: {
         targets: [
             {key: 'main'},
@@ -138,6 +144,14 @@ export const ONE_STREAM_STATE: BaseStore = {
             gpu: null,
             systemMemory: null,
         },
+    },
+};
+
+export const CLOSED_STATE: BaseStore = {
+    ...STATE,
+    connection: {
+        ...STATE.connection,
+        status: Closed,
     },
 };
 

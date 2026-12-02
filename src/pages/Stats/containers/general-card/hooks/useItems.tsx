@@ -1,8 +1,10 @@
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
+import {connectionStatusSelector} from '__selectors/connectionSelectors';
 import {settingsHiddenGeneralStatsSelector} from '__selectors/settingsSelectors';
 import {statsSelector} from '__selectors/statsSelectors';
+import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum} from '__types/stats/views';
 
@@ -35,6 +37,7 @@ const {Rendering: RenderingAdvice, Encoding: EncodingAdvice} = AdviceEnum;
 export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
     const {view: {general: view, outputs}, hardware: {cpu, gpu, systemMemory}, targets} = useSelector(statsSelector);
     const hiddenGeneralStats = useSelector(settingsHiddenGeneralStatsSelector);
+    const connectionStatus = useSelector(connectionStatusSelector);
 
     const {t} = useTranslation();
 
@@ -54,7 +57,9 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
                 key: TotalBitrate,
                 label: t('general.totalBitrate'),
                 hint: t('general.hints.totalBitrate'),
-                value: t('units.megabitsPerSecond', {value: totalBitrateValue}),
+                value: connectionStatus === ConnectionStatusEnum.Identified
+                    ? t('units.megabitsPerSecond', {value: totalBitrateValue})
+                    : '—',
             }]
             : []),
         {

@@ -18,6 +18,9 @@ import type {Props as CongestionProgressProps} from '../../../../components/cong
 import {useOutputCardView} from '../useOutputCardView';
 
 import {
+    CLOSED_CARD_VIEW,
+    CLOSED_STATE,
+    CLOSED_VALUES,
     FIRST_SAMPLE_STATE,
     HIDDEN_CARD_STATE,
     HIDDEN_ROWS_STATE,
@@ -81,6 +84,23 @@ describe('useOutputCardView', () => {
         expect(view).toMatchObject(LIVE_CARD_VIEW);
 
         expect(values).toEqual(LIVE_VALUES);
+    });
+
+    it('keeps the graph of a live output but shows dashes while OBS is out of reach', () => {
+        storeState.mockReturnValue(CLOSED_STATE);
+
+        const view = useOutputCardView(MAIN_TARGET);
+
+        const valueEntries = view.items.map(({key, value}) => [
+            key,
+            renderToStaticMarkup(createElement(Fragment, null, value)).replace(MARKUP_TAG_PATTERN, ''),
+        ]);
+
+        const values = Object.fromEntries(valueEntries);
+
+        expect(view).toMatchObject(CLOSED_CARD_VIEW);
+
+        expect(values).toEqual(CLOSED_VALUES);
     });
 
     it('shows a plain zero when nothing dropped in the last minute', () => {

@@ -7,7 +7,11 @@ import {
 } from '__types/obs/requests';
 import {ObsOutputStatusDto, ObsStatsDto} from '__types/obs/responses';
 import {HealthLevelEnum, LagViewDto} from '__types/stats/views';
-import type {GeneralViewDto, OutputViewDto} from '__types/stats/views';
+import type {
+    GeneralViewDto,
+    GraphPointDto,
+    OutputViewDto,
+} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 
 const {Main, Plugin} = OutputOriginEnum;
@@ -214,6 +218,7 @@ export const SECOND_BRIDGE_PAIR: RequestResultPairDto = {
 const FIRST_LIVE_STATUS: ObsOutputStatusDto = {
     ...STREAM_STATUS,
     outputTimecode: '00:00:10.000',
+    outputDuration: 10_000,
     outputCongestion: 0.1,
     outputBytes: 1_000_000,
     outputSkippedFrames: 0,
@@ -223,6 +228,7 @@ const FIRST_LIVE_STATUS: ObsOutputStatusDto = {
 const SECOND_LIVE_STATUS: ObsOutputStatusDto = {
     ...STREAM_STATUS,
     outputTimecode: '00:00:11.000',
+    outputDuration: 11_000,
     outputCongestion: 0.2,
     outputBytes: 1_500_000,
     outputSkippedFrames: 3,
@@ -263,6 +269,75 @@ export const RESTARTED_LIVE_PAIR: RequestResultPairDto = {
         responseData: RESTARTED_LIVE_STATUS,
     },
 };
+
+const RESUMED_LIVE_STATUS: ObsOutputStatusDto = {
+    ...SECOND_LIVE_STATUS,
+    outputTimecode: '00:00:14.000',
+    outputDuration: 14_000,
+    outputBytes: 2_000_000,
+};
+
+const NEXT_RESUMED_LIVE_STATUS: ObsOutputStatusDto = {
+    ...SECOND_LIVE_STATUS,
+    outputTimecode: '00:00:15.000',
+    outputDuration: 15_000,
+    outputBytes: 2_500_000,
+};
+
+const CLOSE_LIVE_STATUS: ObsOutputStatusDto = {
+    ...SECOND_LIVE_STATUS,
+    outputDuration: 11_100,
+};
+
+export const CLOSE_LIVE_PAIR: RequestResultPairDto = {
+    request: STREAM_STATUS_REQUEST,
+    result: {
+        requestType: 'GetStreamStatus',
+        requestStatus: SUCCESS_STATUS,
+        responseData: CLOSE_LIVE_STATUS,
+    },
+};
+
+const STALLED_LIVE_STATUS: ObsOutputStatusDto = {
+    ...SECOND_LIVE_STATUS,
+    outputReconnecting: true,
+};
+
+export const STALLED_LIVE_PAIR: RequestResultPairDto = {
+    request: STREAM_STATUS_REQUEST,
+    result: {
+        requestType: 'GetStreamStatus',
+        requestStatus: SUCCESS_STATUS,
+        responseData: STALLED_LIVE_STATUS,
+    },
+};
+
+export const RESUMED_LIVE_PAIR: RequestResultPairDto = {
+    request: STREAM_STATUS_REQUEST,
+    result: {
+        requestType: 'GetStreamStatus',
+        requestStatus: SUCCESS_STATUS,
+        responseData: RESUMED_LIVE_STATUS,
+    },
+};
+
+export const NEXT_RESUMED_LIVE_PAIR: RequestResultPairDto = {
+    request: STREAM_STATUS_REQUEST,
+    result: {
+        requestType: 'GetStreamStatus',
+        requestStatus: SUCCESS_STATUS,
+        responseData: NEXT_RESUMED_LIVE_STATUS,
+    },
+};
+
+export const SECOND_LIVE_GRAPH: GraphPointDto[] = [
+    {time: 2000, kbps: 4000, isLineStart: false},
+];
+
+export const RESUMED_LIVE_GRAPH: GraphPointDto[] = [
+    {time: 2000, kbps: 4000, isLineStart: false},
+    {time: 6000, kbps: 4000, isLineStart: true},
+];
 
 export const FIRST_STATS_PAIR: RequestResultPairDto = {
     request: STATS_REQUEST,

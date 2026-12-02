@@ -8,13 +8,14 @@ import {
 } from 'vitest';
 
 import {AdviceEnum} from '__types/stats/views';
-import {OFF_OUTPUT_VIEW} from '__utils/consts';
+import {GRAPH_SPAN_SEC, OFF_OUTPUT_VIEW} from '__utils/consts';
 
 import {StatsTracker} from '../StatsTracker';
 
 import {
     BRIDGE_NOW_MS,
     BRIDGE_SAMPLE_VIEW,
+    CLOSE_LIVE_PAIR,
     FIRST_BRIDGE_PAIR,
     FIRST_LIVE_PAIR,
     FIRST_STATS_PAIR,
@@ -22,6 +23,7 @@ import {
     LIVE_PAIR,
     MAIN_TARGET,
     MEASURED_TARGET,
+    NEXT_RESUMED_LIVE_PAIR,
     OBS_GENERAL_VIEW,
     OFFLINE_PAIR,
     OUTPUT_10_OF_1000_PAIRS,
@@ -38,10 +40,14 @@ import {
     RESET_GRAPHS_LAG,
     RESTARTED_LIVE_PAIR,
     RESTARTED_OUTPUT_VIEW,
+    RESUMED_LIVE_GRAPH,
+    RESUMED_LIVE_PAIR,
     SECOND_BRIDGE_PAIR,
+    SECOND_LIVE_GRAPH,
     SECOND_LIVE_PAIR,
     SECOND_LIVE_VIEW,
     SECOND_STATS_PAIR,
+    STALLED_LIVE_PAIR,
     STATS_PAIR,
     VIDEO_SETTINGS_PAIR,
 } from './consts';
@@ -167,7 +173,68 @@ describe('StatsTracker', () => {
 
         expect(secondView).toMatchObject(SECOND_LIVE_VIEW);
 
-        expect(secondView.graph).toEqual([{time: 2000, kbps: 4000}]);
+        expect(secondView.graph).toEqual(SECOND_LIVE_GRAPH);
+    });
+
+    it('keeps the graph while OBS is out of reach and starts a new line after the reconnect', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
+        tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
+
+        tracker.suspend();
+
+        const offlineView = tracker.advance(4000);
+
+        expect(offlineView.outputs[MAIN_TARGET.key]).toMatchObject({kbps: null, graph: SECOND_LIVE_GRAPH});
+        expect(offlineView.now).toBe(4000);
+
+        tracker.ingest([MAIN_TARGET], [RESUMED_LIVE_PAIR], 5000);
+
+        const resumedView = tracker.ingest([MAIN_TARGET], [NEXT_RESUMED_LIVE_PAIR], 6000).outputs[MAIN_TARGET.key];
+
+        expect(resumedView.graph).toEqual(RESUMED_LIVE_GRAPH);
+    });
+
+    it('lets the graph run out while OBS stays out of reach longer than the graph span', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
+        tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
+
+        tracker.suspend();
+
+        const offlineView = tracker.advance(2001 + (GRAPH_SPAN_SEC * 1000));
+
+        expect(offlineView.outputs[MAIN_TARGET.key].graph).toEqual([]);
+    });
+
+    it('counts the bitrate by the stream time from OBS, not by when the answer came', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
+
+        const lateAnswerView = tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 1300).outputs[MAIN_TARGET.key];
+
+        expect(lateAnswerView.kbps).toBe(4000);
+    });
+
+    it('keeps the bitrate and the graph when two answers of OBS come too close together', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
+        tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
+
+        const closeView = tracker.ingest([MAIN_TARGET], [CLOSE_LIVE_PAIR], 2100).outputs[MAIN_TARGET.key];
+
+        expect(closeView.kbps).toBe(4000);
+        expect(closeView.graph).toEqual(SECOND_LIVE_GRAPH);
+    });
+
+    it('shows zero while the stream time from OBS stands still during a reconnect', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
+        tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
+
+        const stalledView = tracker.ingest([MAIN_TARGET], [STALLED_LIVE_PAIR], 3000).outputs[MAIN_TARGET.key];
+
+        expect(stalledView).toMatchObject({isReconnecting: true, kbps: 0});
     });
 
     it('shows a stopped output as off', () => {

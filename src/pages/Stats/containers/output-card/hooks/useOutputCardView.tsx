@@ -2,8 +2,10 @@ import {Tag, theme} from 'antd';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
+import {connectionStatusSelector} from '__selectors/connectionSelectors';
 import {settingsSelector} from '__selectors/settingsSelectors';
 import {statsSelector} from '__selectors/statsSelectors';
+import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
@@ -45,6 +47,7 @@ const {
 export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto => {
     const {view: {outputs, now}, targets} = useSelector(statsSelector);
     const {hiddenOutputStats, cardPlatforms, hiddenCards} = useSelector(settingsSelector);
+    const connectionStatus = useSelector(connectionStatusSelector);
 
     const {t} = useTranslation();
 
@@ -77,7 +80,11 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
 
     const isWaitingForStream = !isActive && !isReconnecting;
 
-    const valueLevel = isActive ? undefined : Off;
+    const isConnected = connectionStatus === ConnectionStatusEnum.Identified;
+
+    const isLive = isActive && isConnected;
+
+    const valueLevel = isLive ? undefined : Off;
 
     const source = getTargetSource(target);
 
@@ -104,21 +111,21 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             key: Timecode,
             label: t('stats.onAir'),
             level: valueLevel,
-            value: isActive ? formatTimecode(timecode) : '—',
+            value: isLive ? formatTimecode(timecode) : '—',
         },
         {
             key: Dropped,
             label: t('stats.dropped'),
             hint: t('stats.hints.dropped'),
             level: valueLevel,
-            value: isActive ? `${formatNumber(dropped)} (${formatPercent(dropped, total)})` : '—',
+            value: isLive ? `${formatNumber(dropped)} (${formatPercent(dropped, total)})` : '—',
         },
         {
             key: Recent,
             label: t('stats.recent'),
             hint: t('stats.hints.recent'),
-            level: isActive ? level : Off,
-            value: isActive
+            level: isLive ? level : Off,
+            value: isLive
                 ? (
                     <AdviceHint
                         advice={DroppedFrames}
@@ -134,7 +141,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             label: t('stats.congestion'),
             hint: t('stats.hints.congestion'),
             level: valueLevel,
-            value: isActive
+            value: isLive
                 ? (
                     <span className={style.congestionValue}>
                         <AdviceHint
@@ -170,13 +177,13 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
         },
         platformMark: PLATFORM_MARKS[platformTitle] ?? null,
         healthTag: HEALTH_TAGS[isReconnecting ? Warn : level],
-        isStatusShown: !hiddenOutputStats.includes(Status),
+        isStatusShown: !hiddenOutputStats.includes(Status) && isConnected,
         statusKey: isReconnecting ? 'stats.statuses.reconnecting' : `stats.statuses.${level}`,
-        isActive,
+        isActive: isLive,
         isWaitingForStream,
         isBitrateShown: !hiddenOutputStats.includes(Bitrate),
-        bitrate: isActive && kbps !== null ? Math.round(kbps) : '—',
-        isBitrateLoading: isActive && kbps === null,
+        bitrate: isLive && kbps !== null ? Math.round(kbps) : '—',
+        isBitrateLoading: isLive && kbps === null,
         graph,
         now,
         items: visibleItems,

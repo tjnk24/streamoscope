@@ -3,6 +3,7 @@ import type {Nullable} from 'infrastructure/common';
 export type GraphPointDto = {
     time: number;
     kbps: number;
+    isLineStart: boolean;
 };
 
 export enum HealthLevelEnum {

@@ -11,12 +11,17 @@ import {
 import {OutputSampleDto, OutputStateDto} from '__types/stats/tracking';
 import {
     GeneralViewDto,
+    GraphPointDto,
     OutputViewDto,
     StatsViewDto,
 } from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
 import {getBridgeOutputSamples} from '__utils/bridge/batch/getBridgeOutputSamples';
-import {GRAPH_SPAN_SEC, OFF_OUTPUT_VIEW} from '__utils/consts';
+import {
+    GRAPH_SPAN_SEC,
+    MIN_BITRATE_INTERVAL_MS,
+    OFF_OUTPUT_VIEW,
+} from '__utils/consts';
 import {findResponseData} from '__utils/requests/results/findResponseData';
 import {findResultData} from '__utils/requests/results/findResultData';
 
@@ -46,11 +51,41 @@ export class StatsTracker {
 
     reset() {
         this.outputs.clear();
-        this.encoding.reset();
-        this.rendering.reset();
-        this.generalAdvice.reset();
-        this.isLive = false;
-        this.targetFps = null;
+        this.resetCounters();
+    }
+
+    suspend() {
+        this.outputs.forEach(output => {
+            output.previous = null;
+            output.isLineBroken = true;
+            output.recent.reset();
+            output.advice.reset();
+        });
+
+        this.resetCounters();
+    }
+
+    advance(now: number): StatsViewDto {
+        const outputs: Record<string, OutputViewDto> = {};
+
+        this.outputs.forEach((output, key) => {
+            output.graph = this.trimGraph(output.graph, now);
+
+            output.view = {
+                ...output.view,
+                kbps: null,
+                graph: output.graph,
+                advices: [],
+            };
+
+            outputs[key] = output.view;
+        });
+
+        return {
+            outputs,
+            general: null,
+            now,
+        };
     }
 
     resetGraphs(): StatsViewDto {
@@ -109,9 +144,22 @@ export class StatsTracker {
         this.isLive = isLive;
     }
 
+    private resetCounters() {
+        this.encoding.reset();
+        this.rendering.reset();
+        this.generalAdvice.reset();
+        this.isLive = false;
+        this.targetFps = null;
+    }
+
+    private trimGraph(graph: GraphPointDto[], now: number) {
+        return graph.filter(({time}) => time >= now - (GRAPH_SPAN_SEC * 1000));
+    }
+
     private resetOutput(output: OutputStateDto) {
         output.previous = null;
         output.graph = [];
+        output.isLineBroken = false;
         output.recent.reset();
         output.advice.reset();
     }
@@ -123,13 +171,16 @@ export class StatsTracker {
             return null;
         }
 
+        const status = findResultData<ObsOutputStatusDto>(pairs, isStatusRequest);
+
         return {
-            status: findResultData<ObsOutputStatusDto>(pairs, isStatusRequest),
+            status,
             time: now,
+            clockMs: status?.outputDuration ?? 0,
         };
     }
 
-    private ingestOutput(output: OutputStateDto, {status, time}: OutputSampleDto, now: number): OutputViewDto {
+    private ingestOutput(output: OutputStateDto, {status, time, clockMs}: OutputSampleDto, now: number): OutputViewDto {
         if (!status?.outputActive) {
             this.resetOutput(output);
 
@@ -143,18 +194,44 @@ export class StatsTracker {
             return output.view;
         }
 
-        let kbps: number | null = null;
+        const clockDeltaMs = previous ? clockMs - previous.clockMs : 0;
+        const isRestarted = previous !== null && (outputBytes < previous.bytes || clockDeltaMs < 0);
 
-        if (previous && outputBytes >= previous.bytes && time > previous.time) {
-            kbps = ((outputBytes - previous.bytes) * 8) / (time - previous.time);
-        } else if (previous) {
+        const isTooClose = previous !== null
+            && !isRestarted
+            && !status.outputReconnecting
+            && clockDeltaMs < MIN_BITRATE_INTERVAL_MS;
+
+        if (isRestarted) {
             output.graph = [];
         }
 
-        output.previous = {time, bytes: outputBytes};
+        let kbps = isTooClose ? output.view.kbps : null;
 
-        const graph = kbps === null ? output.graph : [...output.graph, {time: now, kbps}];
-        output.graph = graph.filter(({time}) => time >= now - (GRAPH_SPAN_SEC * 1000));
+        if (previous && !isRestarted && !isTooClose) {
+            kbps = status.outputReconnecting ? 0 : ((outputBytes - previous.bytes) * 8) / clockDeltaMs;
+        }
+
+        if (!isTooClose) {
+            output.previous = {
+                time,
+                clockMs,
+                bytes: outputBytes,
+            };
+        }
+
+        if (kbps !== null && !isTooClose) {
+            const point: GraphPointDto = {
+                time: now,
+                kbps,
+                isLineStart: output.isLineBroken,
+            };
+
+            output.graph = [...output.graph, point];
+            output.isLineBroken = false;
+        }
+
+        output.graph = this.trimGraph(output.graph, now);
 
         const recent = output.recent.add(now, outputSkippedFrames, outputTotalFrames);
         const level = getHealthLevel(recent.count, recent.total);

@@ -1,5 +1,6 @@
 import {BaseStore} from '__reducers';
 import type {HiddenCardDto} from '__types/app/settings';
+import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
@@ -9,6 +10,8 @@ import {HEALTH_TAGS} from '../../consts';
 import type {OutputCardViewDto} from '../../types';
 
 const {Warn, Ok} = HealthLevelEnum;
+
+const {Identified, Closed} = ConnectionStatusEnum;
 
 const {Main, Plugin} = OutputOriginEnum;
 
@@ -63,6 +66,9 @@ const LIVE_VIEW: OutputViewDto = {
 };
 
 export const STATE = {
+    connection: {
+        status: Identified,
+    },
     stats: {
         targets: [MAIN_TARGET, PLUGIN_TARGET],
         view: {
@@ -129,6 +135,30 @@ export const REMEMBERED_HIDDEN_CARD: HiddenCardDto = {
     title: 'YouTube',
     targetTitle: 'Main channel',
     origin: PLUGIN_TARGET.origin,
+};
+
+export const CLOSED_STATE: BaseStore = {
+    ...STATE,
+    connection: {
+        ...STATE.connection,
+        status: Closed,
+    },
+};
+
+export const CLOSED_CARD_VIEW: Partial<OutputCardViewDto> = {
+    isActive: false,
+    isWaitingForStream: false,
+    isStatusShown: false,
+    bitrate: '—',
+    isBitrateLoading: false,
+};
+
+export const CLOSED_VALUES: Partial<Record<OutputStatKeyEnum, string>> = {
+    [Source]: 'stats.mainTag',
+    [Timecode]: '—',
+    [Dropped]: '—',
+    [Recent]: '—',
+    [Congestion]: '—',
 };
 
 export const NO_RECENT_DROPS_STATE: BaseStore = {

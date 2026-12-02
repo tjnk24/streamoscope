@@ -3,6 +3,8 @@ import {GRAPH_SPAN_SEC} from '__utils/consts';
 import {GRAPH_FILL_ALPHA, GRAPH_HEADROOM} from '../consts';
 import {DrawGraphParams} from '../types';
 
+import {splitGraphLines} from './splitGraphLines';
+
 export const drawGraph = ({
     canvas,
     width,
@@ -44,25 +46,32 @@ export const drawGraph = ({
     const getX = (time: number) => width - (((now - time) / spanMs) * width);
     const getY = (kbps: number) => height - 1 - ((kbps / max) * (height - 3));
 
-    context.beginPath();
-
-    points.forEach(({time, kbps}, index) => {
-        if (index === 0) {
-            context.moveTo(getX(time), getY(kbps));
-        } else {
-            context.lineTo(getX(time), getY(kbps));
-        }
-    });
-
     context.strokeStyle = color;
-    context.lineWidth = 1.5;
-    context.stroke();
-
-    context.lineTo(getX(points[points.length - 1].time), height);
-    context.lineTo(getX(points[0].time), height);
-    context.closePath();
-    context.globalAlpha = GRAPH_FILL_ALPHA;
     context.fillStyle = color;
-    context.fill();
-    context.globalAlpha = 1;
+    context.lineWidth = 1.5;
+
+    splitGraphLines(points).forEach(line => {
+        if (line.length < 2) {
+            return;
+        }
+
+        context.beginPath();
+
+        line.forEach(({time, kbps}, index) => {
+            if (index === 0) {
+                context.moveTo(getX(time), getY(kbps));
+            } else {
+                context.lineTo(getX(time), getY(kbps));
+            }
+        });
+
+        context.stroke();
+
+        context.lineTo(getX(line[line.length - 1].time), height);
+        context.lineTo(getX(line[0].time), height);
+        context.closePath();
+        context.globalAlpha = GRAPH_FILL_ALPHA;
+        context.fill();
+        context.globalAlpha = 1;
+    });
 };

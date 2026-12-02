@@ -20,6 +20,7 @@ import type {Props as LagValueProps} from '../../../../components/lag-value/type
 import {useItems} from '../useItems';
 
 import {
+    CLOSED_STATE,
     GENERAL_VIEW,
     HIDDEN_ROWS_STATE,
     MARKUP_TAG_PATTERN,
@@ -34,7 +35,11 @@ import {
 
 const {Warn, Bad} = HealthLevelEnum;
 
-const {Fps, Gpu} = GeneralStatKeyEnum;
+const {
+    Fps,
+    Gpu,
+    TotalBitrate,
+} = GeneralStatKeyEnum;
 
 vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
 vi.mock('react-i18next', () => import('__tests/mocks/reactI18next'));
@@ -109,6 +114,12 @@ describe('useItems', () => {
         const values = Object.fromEntries(valueEntries);
 
         expect(values).toMatchObject(WAITING_VALUES);
+    });
+
+    it('shows a dash for the total upload while OBS is out of reach', () => {
+        storeState.mockReturnValue(CLOSED_STATE);
+
+        expect(useItems().find(({key}) => key === TotalBitrate)?.value).toBe('—');
     });
 
     it('leaves out the rows the streamer hid', () => {

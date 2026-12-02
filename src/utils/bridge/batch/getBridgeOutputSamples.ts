@@ -30,7 +30,13 @@ export const getBridgeOutputSamples = (pairs: RequestResultPairDto[]) => {
             outputTotalFrames: stats.totalFrames,
         };
 
-        samples.set(id, {status, time: sampledAtMs});
+        const sample: OutputSampleDto = {
+            status,
+            time: sampledAtMs,
+            clockMs: sampledAtMs,
+        };
+
+        samples.set(id, sample);
     });
 
     return samples;

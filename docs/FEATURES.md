@@ -6,6 +6,10 @@ The short list is in the [main README](../README.md#-what-you-can-see). This pag
 
 Plugins often introduce their streams to OBS only when they start, so until something goes live in this OBS session the dock shows one short note instead of a half-complete set of empty cards. obs-multi-rtmp is the exception: the bridge reads its targets from the profile, so their cards are there from the start, empty and signed with the names you gave them, and the first start fills them. Targets switched off in the plugin get no card. After that, every stream OBS knows about keeps its card while offline: platform, source and place in your order, plus a short note instead of a wall of zeros. Go live again and the same card fills with stats.
 
+## 🔌 OBS drops off, the graph stays
+
+If the dock loses OBS mid-stream (WebSocket hiccup, OBS restarting), the cards stay where they were. The numbers turn into dashes, since the dock no longer knows them, and the bitrate graph keeps scrolling with an empty stretch where the data should be. Once OBS answers again, the line picks up after the gap. A gap is not a zero: your stream may well have been fine all along. Changing the port or password, or switching mocks, still starts the cards from scratch.
+
 ## 🪞 One key, two streams
 
 If a plugin target streams with the same key as the main OBS stream, its card says so. Either the platform gets two streams on one key and they trip over each other, or the main stream was copied into the plugin by mistake. Only the keys are compared, so a different server of the same platform doesn't hide the copy (Twitch on **Auto** in OBS, an address typed into the plugin). obs-multi-rtmp targets get the warning before they start, other plugins once they go live. Needs the bridge.

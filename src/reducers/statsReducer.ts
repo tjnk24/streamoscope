@@ -42,6 +42,9 @@ const slice = createSlice({
         setHardware: (state, {payload}: PayloadAction<HardwareDto>) => {
             state.hardware = payload;
         },
+        resetHardware: state => {
+            state.hardware = initialState.hardware;
+        },
         reset: () => initialState,
     },
 });

@@ -37,16 +37,20 @@ const Page = () => {
 
     const isCardGridShown = hasStreamStarted || targets.some(({origin}) => origin === OutputOriginEnum.Plugin);
 
-    if (status !== ConnectionStatusEnum.Identified) {
-        return (
-            <Alert
-                type={isClosed ? 'error' : 'info'}
-                icon={isClosed ? <ApiOutlined/> : <LoadingOutlined/>}
-                title={title}
-                description={description}
-                showIcon
-            />
-        );
+    const isIdentified = status === ConnectionStatusEnum.Identified;
+
+    const connectionAlert = (
+        <Alert
+            type={isClosed ? 'error' : 'info'}
+            icon={isClosed ? <ApiOutlined/> : <LoadingOutlined/>}
+            title={title}
+            description={description}
+            showIcon
+        />
+    );
+
+    if (!isIdentified && !(isClosed && targets.length > 0)) {
+        return connectionAlert;
     }
 
     return (
@@ -55,6 +59,8 @@ const Page = () => {
             gap="small"
             vertical
         >
+            {!isIdentified && connectionAlert}
+
             {isShowOutputCards && isCardGridShown && <CardGrid/>}
 
             {isShowOutputCards && !isCardGridShown && (

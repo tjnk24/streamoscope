@@ -9,6 +9,7 @@ import {GraphPointDto, OutputViewDto} from './views';
 
 type OutputBytesSampleDto = {
     time: number;
+    clockMs: number;
     bytes: number;
 };
 
@@ -26,11 +27,13 @@ export type LagStartDto = {
 export type OutputSampleDto = {
     status: Nullable<ObsOutputStatusDto>;
     time: number;
+    clockMs: number;
 };
 
 export type OutputStateDto = {
     previous: Nullable<OutputBytesSampleDto>;
     graph: GraphPointDto[];
+    isLineBroken: boolean;
     recent: RecentCounter;
     advice: AdviceTracker;
     view: OutputViewDto;

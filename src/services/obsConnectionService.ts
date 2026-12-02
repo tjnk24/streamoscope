@@ -246,13 +246,31 @@ class ObsConnectionService {
         }
 
         this.onDisconnected();
+        this.clearStats();
+    };
+
+    private clearStats = () => {
+        this.tracker.reset();
+
+        commonActions.stats.reset();
+    };
+
+    private suspendStats = () => {
+        this.tracker.suspend();
+
+        commonActions.stats.resetHardware();
+
+        this.advanceView();
+        this.pollTimer = window.setInterval(this.advanceView, POLL_INTERVAL_MS);
+    };
+
+    private advanceView = () => {
+        this.showView(this.tracker.advance(performance.now()));
     };
 
     private onDisconnected = () => {
         this.stopPolling();
-        this.tracker.reset();
 
-        commonActions.stats.reset();
         commonActions.update.resetBridge();
         commonActions.connection.setSceneCollection(null);
         commonActions.connection.setIsSwitchingCollection(false);
@@ -277,6 +295,7 @@ class ObsConnectionService {
         commonActions.connection.setLastCloseCode(code);
 
         if (code === AUTHENTICATION_FAILED_CLOSE_CODE && this.passwordChange) {
+            this.clearStats();
             this.finishPasswordChange(Rejected);
             this.connect();
 
@@ -286,6 +305,8 @@ class ObsConnectionService {
         this.passwordChange && this.finishPasswordChange(NoConnection);
 
         if (code === AUTHENTICATION_FAILED_CLOSE_CODE) {
+            this.clearStats();
+
             storageService.savePassword(null);
             this.password = null;
 
@@ -293,6 +314,8 @@ class ObsConnectionService {
 
             return;
         }
+
+        this.suspendStats();
 
         commonActions.connection.setStatus(Closed);
         commonActions.connection.setReconnectAt(Date.now() + RECONNECT_INTERVAL_MS);
