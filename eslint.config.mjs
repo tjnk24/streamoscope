@@ -7,39 +7,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-const importColumnRule = {
-    meta: {
-        type: 'layout',
-        fixable: 'whitespace',
-        schema: [],
-    },
-    create: context => ({
-        ImportDeclaration: node => {
-            const specifiers = node.specifiers.filter(specifier => specifier.type === 'ImportSpecifier');
-
-            if (specifiers.length < 3) {
-                return;
-            }
-
-            specifiers.slice(1).forEach((specifier, index) => {
-                const previous = specifiers[index];
-
-                if (previous.loc.end.line === specifier.loc.start.line) {
-                    const gapRange = [
-                        previous.range[1] + 1,
-                        specifier.range[0],
-                    ];
-
-                    context.report({
-                        node: specifier,
-                        message: 'Put each of 3 or more imported names on its own line',
-                        fix: fixer => fixer.replaceTextRange(gapRange, '\n    '),
-                    });
-                }
-            });
-        },
-    }),
-};
+import {enumColumnRule} from './eslint/utils/enumColumnRule.mjs';
+import {importColumnRule} from './eslint/utils/importColumnRule.mjs';
 
 export default [
     js.configs.recommended,
@@ -56,6 +25,7 @@ export default [
             'config',
             '.claude',
             'eslint.config.mjs',
+            'eslint',
         ],
     },
     {
@@ -64,7 +34,10 @@ export default [
             "react-hooks": reactHooks,
             '@stylistic': stylistic,
             streamoscope: {
-                rules: {'import-column': importColumnRule},
+                rules: {
+                    'import-column': importColumnRule,
+                    'enum-column': enumColumnRule,
+                },
             },
         },
 
@@ -208,11 +181,12 @@ export default [
                 },
                 ObjectPattern: {
                     minProperties: 5,
-                    consistent: false,
+                    consistent: true,
                 },
             }],
 
             "streamoscope/import-column": "error",
+            "streamoscope/enum-column": "error",
             eqeqeq: "error",
             "@typescript-eslint/no-angle-bracket-type-assertion": 0,
             "@typescript-eslint/camelcase": 0,

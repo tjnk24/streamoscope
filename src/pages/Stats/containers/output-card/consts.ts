@@ -4,7 +4,12 @@ import {PlatformMarkDto} from '../../types';
 
 import {HealthTagDto} from './types';
 
-const {Ok, Warn, Bad, Off} = HealthLevelEnum;
+const {
+    Ok,
+    Warn,
+    Bad,
+    Off,
+} = HealthLevelEnum;
 
 export const PLATFORM_MARKS: Partial<Record<string, PlatformMarkDto>> = {
     'VK Video Live': {

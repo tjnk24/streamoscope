@@ -10,7 +10,11 @@ import {BRIDGE_MISSING_ENTRY} from '../../consts';
 
 import {describeOutputChanges} from './describeOutputChanges';
 
-const {Info, Warn, Error} = JournalLevelEnum;
+const {
+    Info,
+    Warn,
+    Error,
+} = JournalLevelEnum;
 
 const {Closed, WrongPassword} = ConnectionStatusEnum;
 

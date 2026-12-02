@@ -14,7 +14,12 @@ import {SettingsGroupEnum} from './types';
 
 import style from './style.module.scss';
 
-const {Display, Updates, Connection, Diagnostics} = SettingsGroupEnum;
+const {
+    Display,
+    Updates,
+    Connection,
+    Diagnostics,
+} = SettingsGroupEnum;
 
 const Page = () => {
     const {t} = useTranslation();

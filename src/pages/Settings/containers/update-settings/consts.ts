@@ -15,7 +15,12 @@ const {
     Failed,
 } = UpdateCheckStatusEnum;
 
-const {Preparing, Downloading, Verifying, Installing} = UpdateStageEnum;
+const {
+    Preparing,
+    Downloading,
+    Verifying,
+    Installing,
+} = UpdateStageEnum;
 
 const {
     InvalidVersion,
@@ -28,7 +33,12 @@ const {
     Unexpected,
 } = UpdateErrorEnum;
 
-const {ObsTooOld, RpcMismatch, RequestsMissing, ChromiumTooOld} = CompatibilityProblemEnum;
+const {
+    ObsTooOld,
+    RpcMismatch,
+    RequestsMissing,
+    ChromiumTooOld,
+} = CompatibilityProblemEnum;
 
 export const UPDATE_CHECK_TEXTS: Record<UpdateCheckStatusEnum, Nullable<ParseKeys>> = {
     [Idle]: null,

@@ -48,7 +48,11 @@ export const LANGUAGE_OPTIONS: NonNullable<SelectProps<LanguageEnum>['options']>
     {value: Frog, label: 'Жабий'},
 ];
 
-const {Obs, Dark, Light} = ThemeModeEnum;
+const {
+    Obs,
+    Dark,
+    Light,
+} = ThemeModeEnum;
 
 export const THEME_MODE_TEXTS: Record<ThemeModeEnum, ParseKeys> = {
     [Obs]: 'settings.themeModes.obs',

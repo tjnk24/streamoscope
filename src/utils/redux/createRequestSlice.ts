@@ -2,7 +2,11 @@ import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 
 import {RequestStateDto, RequestStatusEnum} from '__types/api/request';
 
-const {Pending, Success, Failed} = RequestStatusEnum;
+const {
+    Pending,
+    Success,
+    Failed,
+} = RequestStatusEnum;
 
 export const createRequestSlice = <Data>(name: string) => {
     const initialState: RequestStateDto<Data> = {

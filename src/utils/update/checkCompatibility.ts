@@ -9,7 +9,12 @@ import {
 import {compareVersions} from './compareVersions';
 import {parseVersion} from './parseVersion';
 
-const {ObsTooOld, RpcMismatch, RequestsMissing, ChromiumTooOld} = CompatibilityProblemEnum;
+const {
+    ObsTooOld,
+    RpcMismatch,
+    RequestsMissing,
+    ChromiumTooOld,
+} = CompatibilityProblemEnum;
 
 export const checkCompatibility = (compatibility: CompatibilityDto, environment: UpdateEnvironmentDto): CompatibilityResultDto => {
     const problems: CompatibilityProblemEnum[] = [];

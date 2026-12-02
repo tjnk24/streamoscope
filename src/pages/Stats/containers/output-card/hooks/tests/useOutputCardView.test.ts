@@ -35,7 +35,12 @@ import {
     WAITING_PLUGIN_VIEW,
 } from './consts';
 
-const {Source, Timecode, Recent, Congestion} = OutputStatKeyEnum;
+const {
+    Source,
+    Timecode,
+    Recent,
+    Congestion,
+} = OutputStatKeyEnum;
 
 vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
 vi.mock('react-i18next', () => import('__tests/mocks/reactI18next'));

@@ -26,7 +26,11 @@ import {getTargetSource} from '../utils/getTargetSource';
 
 const {Off, Warn} = HealthLevelEnum;
 
-const {Reconnecting, DroppedFrames, Congestion: CongestionAdvice} = AdviceEnum;
+const {
+    Reconnecting,
+    DroppedFrames,
+    Congestion: CongestionAdvice,
+} = AdviceEnum;
 
 const {
     Status,

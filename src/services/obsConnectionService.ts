@@ -72,9 +72,18 @@ const {CurrentSceneCollectionChanging, CurrentSceneCollectionChanged} = ObsEvent
 
 const {GetProfileParameter, GetStats} = ObsRequestTypeEnum;
 
-const {Connecting, Closed, NeedPassword, WrongPassword} = ConnectionStatusEnum;
+const {
+    Connecting,
+    Closed,
+    NeedPassword,
+    WrongPassword,
+} = ConnectionStatusEnum;
 
-const {Rejected, NoConnection, Accepted} = PasswordChangeResultEnum;
+const {
+    Rejected,
+    NoConnection,
+    Accepted,
+} = PasswordChangeResultEnum;
 
 class ObsConnectionService {
     private socket: Nullable<WebSocket> = null;

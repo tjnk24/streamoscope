@@ -14,7 +14,12 @@ import {
     UNKNOWN_ENVIRONMENT,
 } from './consts';
 
-const {ObsTooOld, RpcMismatch, RequestsMissing, ChromiumTooOld} = CompatibilityProblemEnum;
+const {
+    ObsTooOld,
+    RpcMismatch,
+    RequestsMissing,
+    ChromiumTooOld,
+} = CompatibilityProblemEnum;
 
 const {MajorUpdate} = CompatibilityWarningEnum;
 

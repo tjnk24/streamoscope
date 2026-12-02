@@ -11,7 +11,11 @@ import {applyThemeMode} from '../applyThemeMode';
 
 import {ACRI_THEME} from './consts';
 
-const {Obs, Dark, Light} = ThemeModeEnum;
+const {
+    Obs,
+    Dark,
+    Light,
+} = ThemeModeEnum;
 
 describe('applyThemeMode', () => {
     it('keeps the OBS theme as it is', () => {

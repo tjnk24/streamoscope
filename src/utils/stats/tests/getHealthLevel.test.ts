@@ -8,7 +8,11 @@ import {HealthLevelEnum} from '__types/stats/views';
 
 import {getHealthLevel} from '../getHealthLevel';
 
-const {Ok, Warn, Bad} = HealthLevelEnum;
+const {
+    Ok,
+    Warn,
+    Bad,
+} = HealthLevelEnum;
 
 describe('getHealthLevel', () => {
     it.each([

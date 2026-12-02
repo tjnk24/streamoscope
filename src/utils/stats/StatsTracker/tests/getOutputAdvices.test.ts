@@ -8,9 +8,17 @@ import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
 
 import {getOutputAdvices} from '../getOutputAdvices';
 
-const {Ok, Warn, Bad} = HealthLevelEnum;
+const {
+    Ok,
+    Warn,
+    Bad,
+} = HealthLevelEnum;
 
-const {Reconnecting, DroppedFrames, Congestion} = AdviceEnum;
+const {
+    Reconnecting,
+    DroppedFrames,
+    Congestion,
+} = AdviceEnum;
 
 describe('getOutputAdvices', () => {
     it.each([

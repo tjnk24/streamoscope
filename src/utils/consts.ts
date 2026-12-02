@@ -44,7 +44,12 @@ const {
 
 const {User, TargetTitle} = PlatformSourceEnum;
 
-const {Preparing, Downloading, Verifying, Installing} = UpdateStageEnum;
+const {
+    Preparing,
+    Downloading,
+    Verifying,
+    Installing,
+} = UpdateStageEnum;
 
 const DEFAULT_OBS_WEBSOCKET_PORT = 4455;
 export const OBS_WEBSOCKET_PROTOCOL = 'obswebsocket.json';

@@ -10,7 +10,11 @@ import {ThemeModeEnum} from '__types/theme';
 import {UpdateStageEnum} from '__types/update/bridgeUpdate';
 import {UpdateCheckStatusEnum} from '__types/update/UpdateCheckStatusEnum';
 
-const {Warn, Info, Error: ErrorLevel} = JournalLevelEnum;
+const {
+    Warn,
+    Info,
+    Error: ErrorLevel,
+} = JournalLevelEnum;
 
 const {Identified, Closed} = ConnectionStatusEnum;
 

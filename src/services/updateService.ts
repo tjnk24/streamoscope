@@ -34,7 +34,12 @@ import {parseRelease} from '__utils/update/parseRelease';
 import {journalService} from './journal/journalService';
 import {obsConnectionService} from './obsConnectionService';
 
-const {Checking, UpToDate, Available, Failed} = UpdateCheckStatusEnum;
+const {
+    Checking,
+    UpToDate,
+    Available,
+    Failed,
+} = UpdateCheckStatusEnum;
 
 class UpdateService {
     private timer: Nullable<number> = null;

@@ -22,7 +22,11 @@ import {
     RELEASE_NOTES_STATE,
 } from './consts';
 
-const {Pending, Success, Failed} = RequestStatusEnum;
+const {
+    Pending,
+    Success,
+    Failed,
+} = RequestStatusEnum;
 
 describe('releaseNotes status selectors', () => {
     it.each([
