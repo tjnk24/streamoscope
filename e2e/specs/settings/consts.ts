@@ -12,7 +12,7 @@ export const SETTINGS_GROUPS: string[] = [
 
 export const HIDDEN_OUTPUT_ROW = 'Source';
 
-export const HIDDEN_GENERAL_ROW = 'CPU';
+export const HIDDEN_GENERAL_ROW = 'CPU Usage';
 
 export const KEPT_GENERAL_ROW = 'FPS';
 

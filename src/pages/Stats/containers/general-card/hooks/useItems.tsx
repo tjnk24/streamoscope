@@ -70,21 +70,6 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
             value: view ? t('units.milliseconds', {value: formatFixed(view.frameTime, 1)}) : '—',
         },
         {
-            key: Encoding,
-            label: t('general.encoding'),
-            hint: t('general.hints.encoding'),
-            value: view
-                ? (
-                    <AdviceHint
-                        advice={EncodingAdvice}
-                        isShown={view.advices.includes(EncodingAdvice)}
-                    >
-                        <LagValue lag={view.encoding}/>
-                    </AdviceHint>
-                )
-                : '—',
-        },
-        {
             key: Rendering,
             label: t('general.rendering'),
             hint: t('general.hints.rendering'),
@@ -95,6 +80,21 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
                         isShown={view.advices.includes(RenderingAdvice)}
                     >
                         <LagValue lag={view.rendering}/>
+                    </AdviceHint>
+                )
+                : '—',
+        },
+        {
+            key: Encoding,
+            label: t('general.encoding'),
+            hint: t('general.hints.encoding'),
+            value: view
+                ? (
+                    <AdviceHint
+                        advice={EncodingAdvice}
+                        isShown={view.advices.includes(EncodingAdvice)}
+                    >
+                        <LagValue lag={view.encoding}/>
                     </AdviceHint>
                 )
                 : '—',

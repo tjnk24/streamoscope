@@ -20,13 +20,13 @@
         - text: ""
     - row /Live for \d+:\d+:\d+/:
       - cell /Live for \d+:\d+:\d+/
-    - row "Dropped frames question-circle 0 (0.0%)":
-      - cell "Dropped frames question-circle 0 (0.0%)":
+    - row "Dropped Frames (Network) question-circle 0 (0.0%)":
+      - cell "Dropped Frames (Network) question-circle 0 (0.0%)":
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Dropped per minute question-circle 0":
-      - cell "Dropped per minute question-circle 0":
+    - row "Dropped frames per minute question-circle 0":
+      - cell "Dropped frames per minute question-circle 0":
         - text: ""
         - img "question-circle"
         - text: ""
@@ -50,13 +50,13 @@
         - text: ""
     - row /Live for \d+:\d+:\d+/:
       - cell /Live for \d+:\d+:\d+/
-    - row "Dropped frames question-circle 0 (0.0%)":
-      - cell "Dropped frames question-circle 0 (0.0%)":
+    - row "Dropped Frames (Network) question-circle 0 (0.0%)":
+      - cell "Dropped Frames (Network) question-circle 0 (0.0%)":
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Dropped per minute question-circle 0":
-      - cell "Dropped per minute question-circle 0":
+    - row "Dropped frames per minute question-circle 0":
+      - cell "Dropped frames per minute question-circle 0":
         - text: ""
         - img "question-circle"
         - text: ""
@@ -80,13 +80,13 @@
         - text: ""
     - row /Live for \d+:\d+:\d+/:
       - cell /Live for \d+:\d+:\d+/
-    - row /Dropped frames question-circle \d+ \(3\.7%\)/:
-      - cell /Dropped frames question-circle \d+ \(3\.7%\)/:
+    - row /Dropped Frames \(Network\) question-circle \d+ \(3\.7%\)/:
+      - cell /Dropped Frames \(Network\) question-circle \d+ \(3\.7%\)/:
         - text: ""
         - img "question-circle"
         - text: ""
-    - row /Dropped per minute question-circle exclamation-circle \d+ \(4\.2%\)/:
-      - cell /Dropped per minute question-circle exclamation-circle \d+ \(4\.2%\)/:
+    - row /Dropped frames per minute question-circle exclamation-circle \d+ \(4\.2%\)/:
+      - cell /Dropped frames per minute question-circle exclamation-circle \d+ \(4\.2%\)/:
         - text: ""
         - img "question-circle"
         - img "exclamation-circle"
@@ -127,13 +127,13 @@
         - text: ""
     - row /Live for \d+:\d+:\d+/:
       - cell /Live for \d+:\d+:\d+/
-    - row "Dropped frames question-circle 0 (0.0%)":
-      - cell "Dropped frames question-circle 0 (0.0%)":
+    - row "Dropped Frames (Network) question-circle 0 (0.0%)":
+      - cell "Dropped Frames (Network) question-circle 0 (0.0%)":
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Dropped per minute question-circle 0":
-      - cell "Dropped per minute question-circle 0":
+    - row "Dropped frames per minute question-circle 0":
+      - cell "Dropped frames per minute question-circle 0":
         - text: ""
         - img "question-circle"
         - text: ""
@@ -157,13 +157,13 @@
         - text: ""
     - row /Live for \d+:\d+:\d+/:
       - cell /Live for \d+:\d+:\d+/
-    - row "Dropped frames question-circle 0 (0.0%)":
-      - cell "Dropped frames question-circle 0 (0.0%)":
+    - row "Dropped Frames (Network) question-circle 0 (0.0%)":
+      - cell "Dropped Frames (Network) question-circle 0 (0.0%)":
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Dropped per minute question-circle 0":
-      - cell "Dropped per minute question-circle 0":
+    - row "Dropped frames per minute question-circle 0":
+      - cell "Dropped frames per minute question-circle 0":
         - text: ""
         - img "question-circle"
         - text: ""
@@ -185,34 +185,49 @@
         - text: ""
     - row /FPS \d+\.\d+/:
       - cell /FPS \d+\.\d+/
-    - row "Frame time 0.8 ms":
-      - cell "Frame time 0.8 ms"
-    - row /Encoder skipped question-circle exclamation-circle \d+ \(1\.3%\) · \+\d+ per min/:
-      - cell /Encoder skipped question-circle exclamation-circle \d+ \(1\.3%\) · \+\d+ per min/:
+    - row "Average time to render frame question-circle 0.8 ms":
+      - cell "Average time to render frame question-circle 0.8 ms":
+        - text: ""
+        - img "question-circle"
+        - text: ""
+    - row "Frames missed due to rendering lag question-circle 0 (0.0%)":
+      - cell "Frames missed due to rendering lag question-circle 0 (0.0%)":
+        - text: ""
+        - img "question-circle"
+        - text: ""
+    - row /Skipped frames due to encoding lag question-circle exclamation-circle \d+ \(1\.3%\) · \+\d+ per min/:
+      - cell /Skipped frames due to encoding lag question-circle exclamation-circle \d+ \(1\.3%\) · \+\d+ per min/:
         - text: ""
         - img "question-circle"
         - img "exclamation-circle"
         - text: ""
-    - row "Rendering missed question-circle 0 (0.0%)":
-      - cell "Rendering missed question-circle 0 (0.0%)":
+- table:
+  - rowgroup:
+    - row /CPU Usage question-circle \d+\.\d+%/:
+      - cell /CPU Usage question-circle \d+\.\d+%/:
         - text: ""
         - img "question-circle"
         - text: ""
-- table:
-  - rowgroup:
-    - row /CPU \d+\.\d+%/:
-      - cell /CPU \d+\.\d+%/
-    - row /GPU \(NVIDIA GeForce RTX \d+ SUPER\) \d+\.\d+%/:
-      - cell /GPU \(NVIDIA GeForce RTX \d+ SUPER\) \d+\.\d+%/
+    - row /GPU \(NVIDIA GeForce RTX \d+ SUPER\) question-circle \d+\.\d+%/:
+      - cell /GPU \(NVIDIA GeForce RTX \d+ SUPER\) question-circle \d+\.\d+%/:
+        - text: ""
+        - img "question-circle"
+        - text: ""
     - row /GPU encoding question-circle \d+\.\d+%/:
       - cell /GPU encoding question-circle \d+\.\d+%/:
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Video memory 5.3 GB":
-      - cell "Video memory 5.3 GB"
-    - row /OBS memory \d+ MB/:
-      - cell /OBS memory \d+ MB/
+    - row "Video memory question-circle 5.3 GB":
+      - cell "Video memory question-circle 5.3 GB":
+        - text: ""
+        - img "question-circle"
+        - text: ""
+    - row /Memory Usage question-circle \d+ MB/:
+      - cell /Memory Usage question-circle \d+ MB/:
+        - text: ""
+        - img "question-circle"
+        - text: ""
     - row /System memory \d+\.\d+ of \d+\.\d+ GB/:
       - cell /System memory \d+\.\d+ of \d+\.\d+ GB/
 - button "reload Reset graphs":

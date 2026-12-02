@@ -1,4 +1,4 @@
-import {spawn} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -10,6 +10,10 @@ const edgePath = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const profileDirectory = path.join(outputDirectory, `profile-${width}`);
 
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+const closeEdge = edgeProcess => {
+    spawnSync('taskkill', ['/pid', String(edgeProcess.pid), '/T', '/F'], {stdio: 'ignore'});
+};
 
 fs.rmSync(profileDirectory, {recursive: true, force: true});
 
@@ -39,7 +43,7 @@ for (let attempt = 0; attempt < 50 && pageTarget === null; attempt++) {
 }
 
 if (pageTarget === null) {
-    edge.kill();
+    closeEdge(edge);
     throw new Error('Edge did not open a page');
 }
 
@@ -196,4 +200,4 @@ fs.writeFileSync(filePath, Buffer.from(shot.result.data, 'base64'));
 console.log(JSON.stringify({saved: filePath, ...state}));
 
 socket.close();
-edge.kill();
+closeEdge(edge);

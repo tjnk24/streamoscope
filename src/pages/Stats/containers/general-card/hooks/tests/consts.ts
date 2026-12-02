@@ -7,8 +7,8 @@ import {BYTES_IN_GIGABYTE, OFF_OUTPUT_VIEW} from '__utils/consts';
 const {
     Fps,
     FrameTime,
-    Encoding,
     Rendering,
+    Encoding,
     Memory,
     TotalBitrate,
     Gpu,
@@ -90,8 +90,8 @@ export const MARKUP_TAG_PATTERN = /<[^>]+>/g;
 export const ONE_STREAM_KEYS: GeneralStatKeyEnum[] = [
     Fps,
     FrameTime,
-    Encoding,
     Rendering,
+    Encoding,
     Memory,
 ];
 
@@ -99,8 +99,8 @@ export const VISIBLE_KEYS: GeneralStatKeyEnum[] = [
     TotalBitrate,
     Fps,
     FrameTime,
-    Encoding,
     Rendering,
+    Encoding,
     Gpu,
     GpuMemory,
     SystemMemory,
