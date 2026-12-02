@@ -1,4 +1,4 @@
-import {spawn, spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -8,14 +8,41 @@ const viewportHeight = Number(heightText);
 const port = Number(portText);
 const edgePath = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const profileDirectory = path.join(outputDirectory, `profile-${width}`);
+const debugAddress = `http://127.0.0.1:${port}`;
+const BROWSER_CLOSE_MESSAGE = {id: 1, method: 'Browser.close'};
 
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
-const closeEdge = edgeProcess => {
-    spawnSync('taskkill', ['/pid', String(edgeProcess.pid), '/T', '/F'], {stdio: 'ignore'});
+const closeEdge = async () => {
+    try {
+        const browserInfo = await (await fetch(`${debugAddress}/json/version`)).json();
+        const browserSocket = new WebSocket(browserInfo.webSocketDebuggerUrl);
+
+        await new Promise(resolve => {
+            browserSocket.onopen = resolve;
+        });
+        browserSocket.send(JSON.stringify(BROWSER_CLOSE_MESSAGE));
+    } catch {
+        return;
+    }
+
+    for (let attempt = 0; attempt < 50; attempt++) {
+        await sleep(200);
+
+        try {
+            await fetch(`${debugAddress}/json/version`);
+        } catch {
+            return;
+        }
+    }
 };
 
-fs.rmSync(profileDirectory, {recursive: true, force: true});
+fs.rmSync(profileDirectory, {
+    recursive: true,
+    force: true,
+    maxRetries: 10,
+    retryDelay: 300,
+});
 
 const edge = spawn(edgePath, [
     '--headless=new',
@@ -34,7 +61,7 @@ for (let attempt = 0; attempt < 50 && pageTarget === null; attempt++) {
     await sleep(300);
 
     try {
-        const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+        const targets = await (await fetch(`${debugAddress}/json/list`)).json();
 
         pageTarget = targets.find(target => target.type === 'page') ?? null;
     } catch {
@@ -43,7 +70,8 @@ for (let attempt = 0; attempt < 50 && pageTarget === null; attempt++) {
 }
 
 if (pageTarget === null) {
-    closeEdge(edge);
+    await closeEdge();
+    edge.kill();
     throw new Error('Edge did not open a page');
 }
 
@@ -143,7 +171,7 @@ const readState = () => evaluate(`(() => {
     const youtube = cards.find(card => (card.querySelector('.ant-card-head')?.innerText || '').startsWith('YouTube') && !card.innerText.includes('Copy of main'));
     const time = youtube ? ((youtube.innerText.match(/\\d\\d:\\d\\d:\\d\\d/) || [''])[0]) : '';
     const recent = cards.find(card => (card.querySelector('.ant-card-head')?.innerText || '').startsWith('Twitch'));
-    const twitchRow = recent ? [...recent.querySelectorAll('.ant-descriptions-item')].find(item => item.innerText.includes('Dropped per minute')) : null;
+    const twitchRow = recent ? [...recent.querySelectorAll('.ant-descriptions-item')].find(item => item.innerText.includes('Dropped frames per minute')) : null;
     return {
         time,
         twitchIcon: Boolean(twitchRow && twitchRow.querySelector('.anticon-exclamation-circle')),
@@ -200,4 +228,4 @@ fs.writeFileSync(filePath, Buffer.from(shot.result.data, 'base64'));
 console.log(JSON.stringify({saved: filePath, ...state}));
 
 socket.close();
-closeEdge(edge);
+await closeEdge();
