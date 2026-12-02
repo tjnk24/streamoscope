@@ -22,11 +22,11 @@ When a stream runs into trouble, a red icon lights up next to the row with the p
 
 | Problem | Where the icon shows | Try this |
 | --- | --- | --- |
-| Frames are being dropped | **Dropped per minute**: at least 1% of frames lost in the last minute | Lower the bitrate in **Settings → Output**; turn on dynamic bitrate in **Settings → Advanced → Network**; use a cable instead of Wi-Fi and pause other uploads; pick a closer server |
+| Frames are being dropped | **Dropped frames per minute**: at least 1% of frames lost in the last minute | Lower the bitrate in **Settings → Output**; turn on dynamic bitrate in **Settings → Advanced → Network**; use a cable instead of Wi-Fi and pause other uploads; pick a closer server |
 | The network is congested | **Network congestion**: the send buffer is at least half full | Same as for dropped frames: the network barely keeps up, and drops are next |
 | OBS is reconnecting | Next to the status of the card | Check the internet connection; if it keeps dropping, pick another server; check on the platform's site that the stream hasn't ended there |
-| The GPU is overloaded | **Rendering missed**: at least 0.5% of frames in the last minute | Cap the game's FPS; run OBS as administrator; close other GPU-heavy apps; lower the **Base (Canvas) Resolution** or FPS in **Settings → Video** |
-| The encoder can't keep up | **Encoder skipped**: at least 0.5% of frames in the last minute | Pick a faster preset in **Settings → Output**; switch from x264 to a hardware encoder (NVENC, AMF, Quick Sync); lower the **Output (Scaled) Resolution** or FPS in **Settings → Video** |
+| The GPU is overloaded | **Frames missed due to rendering lag**: at least 0.5% of frames in the last minute | Cap the game's FPS; run OBS as administrator; close other GPU-heavy apps; lower the **Base (Canvas) Resolution** or FPS in **Settings → Video** |
+| The encoder can't keep up | **Skipped frames due to encoding lag**: at least 0.5% of frames in the last minute | Pick a faster preset in **Settings → Output**; switch from x264 to a hardware encoder (NVENC, AMF, Quick Sync); lower the **Output (Scaled) Resolution** or FPS in **Settings → Video** |
 
 ## 🆘 Still stuck?
 

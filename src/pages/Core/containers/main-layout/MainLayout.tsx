@@ -51,75 +51,81 @@ const MainLayout = () => {
             vertical
         >
             <Flex
-                className={style.header}
-                align="center"
-                justify="space-between"
+                className={style.top}
                 gap="small"
+                vertical
             >
                 <Flex
-                    className={style.status}
+                    className={style.header}
                     align="center"
-                    gap={14}
+                    justify="space-between"
+                    gap="small"
                 >
-                    <Badge
-                        status={badgeStatus}
-                        text={t(textKey)}
+                    <Flex
+                        className={style.status}
+                        align="center"
+                        gap={14}
+                    >
+                        <Badge
+                            status={badgeStatus}
+                            text={t(textKey)}
+                        />
+
+                        {stageKey && (
+                            <Flex
+                                className={style.status}
+                                align="center"
+                                gap="small"
+                            >
+                                <Spin size="small"/>
+
+                                <EnhancedText type="secondary">
+                                    {t(stageKey)}
+                                </EnhancedText>
+                            </Flex>
+                        )}
+                    </Flex>
+
+                    <EnhancedButton
+                        buttonProps={isSettingsPage
+                            ? {
+                                type: 'text',
+                                size: 'small',
+                                icon: <ArrowLeftOutlined/>,
+                                'aria-label': t('header.toStats'),
+                                onClick: () => routerManager.goToStats(),
+                            }
+                            : {
+                                type: 'text',
+                                size: 'small',
+                                icon: <SettingOutlined/>,
+                                'aria-label': t('header.toSettings'),
+                                onClick: () => routerManager.goToSettings(),
+                            }}
+                        withSpinner={false}
                     />
-
-                    {stageKey && (
-                        <Flex
-                            className={style.status}
-                            align="center"
-                            gap="small"
-                        >
-                            <Spin size="small"/>
-
-                            <EnhancedText type="secondary">
-                                {t(stageKey)}
-                            </EnhancedText>
-                        </Flex>
-                    )}
                 </Flex>
 
-                <EnhancedButton
-                    buttonProps={isSettingsPage
-                        ? {
-                            type: 'text',
-                            size: 'small',
-                            icon: <ArrowLeftOutlined/>,
-                            'aria-label': t('header.toStats'),
-                            onClick: () => routerManager.goToStats(),
-                        }
-                        : {
-                            type: 'text',
-                            size: 'small',
-                            icon: <SettingOutlined/>,
-                            'aria-label': t('header.toSettings'),
-                            onClick: () => routerManager.goToSettings(),
-                        }}
-                    withSpinner={false}
-                />
+                {isMockEnabled && (
+                    <Alert
+                        type="warning"
+                        title={t('mock.banner')}
+                        action={(
+                            <EnhancedButton
+                                buttonProps={{
+                                    type: 'link',
+                                    size: 'small',
+                                    onClick: () => obsConnectionService.setMockEnabled(false),
+                                }}
+                                withSpinner={false}
+                            >
+                                {t('mock.disable')}
+                            </EnhancedButton>
+                        )}
+                        showIcon
+                    />
+                )}
             </Flex>
-
-            {isMockEnabled && (
-                <Alert
-                    type="warning"
-                    title={t('mock.banner')}
-                    action={(
-                        <EnhancedButton
-                            buttonProps={{
-                                type: 'link',
-                                size: 'small',
-                                onClick: () => obsConnectionService.setMockEnabled(false),
-                            }}
-                            withSpinner={false}
-                        >
-                            {t('mock.disable')}
-                        </EnhancedButton>
-                    )}
-                    showIcon
-                />
-            )}
 
             <BridgeNotice/>
 

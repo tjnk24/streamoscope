@@ -66,6 +66,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
         {
             key: FrameTime,
             label: t('general.frameTime'),
+            hint: t('general.hints.frameTime'),
             value: view ? t('units.milliseconds', {value: formatFixed(view.frameTime, 1)}) : '—',
         },
         {
@@ -102,6 +103,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
             ? [{
                 key: Cpu,
                 label: t('general.cpu'),
+                hint: t('general.hints.cpu'),
                 value: `${formatFixed(cpu.usage, 1)}%`,
             }]
             : []),
@@ -110,6 +112,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
                 {
                     key: Gpu,
                     label: gpu.name ? t('general.gpuWithName', {name: gpu.name}) : t('general.gpu'),
+                    hint: t('general.hints.gpu'),
                     value: `${formatFixed(gpu.usage, 1)}%`,
                 },
                 {
@@ -121,7 +124,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
                 {
                     key: GpuMemory,
                     label: gpu.isSharedMemory ? t('general.gpuSharedMemory') : t('general.gpuMemory'),
-                    hint: gpu.isSharedMemory ? t('general.hints.gpuSharedMemory') : undefined,
+                    hint: gpu.isSharedMemory ? t('general.hints.gpuSharedMemory') : t('general.hints.gpuMemory'),
                     value: t('units.gigabytes', {value: gpuMemoryValue}),
                 },
             ]
@@ -129,6 +132,7 @@ export const useItems = (): StatItemDto<GeneralStatKeyEnum>[] => {
         {
             key: Memory,
             label: t('general.memory'),
+            hint: t('general.hints.memory'),
             value: view ? formatMemory(view.memoryInMb) : '—',
         },
         ...(systemMemory

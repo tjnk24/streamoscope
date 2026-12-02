@@ -39,7 +39,7 @@ export const frog: DeepPartial<TranslationDto> = {
             off: 'Молчит',
             reconnecting: 'Перепрыгивает',
         },
-        bitrate: 'Кваканье и график',
+        bitrate: 'Кваканье',
         bitrateUnit: 'квабит/с',
         onAir: 'Квакает уже',
         dropped: 'Упущено мух',
