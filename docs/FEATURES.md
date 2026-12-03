@@ -8,7 +8,7 @@ Plugins often introduce their streams to OBS only when they start, so until some
 
 ## 🔌 OBS drops off, the graph stays
 
-If the dock loses OBS mid-stream (WebSocket hiccup, OBS restarting), the cards stay where they were. The numbers turn into dashes, since the dock no longer knows them, and the bitrate graph keeps scrolling with an empty stretch where the data should be. Once OBS answers again, the line picks up after the gap. A gap is not a zero: your stream may well have been fine all along. Changing the port or password, or switching mocks, still starts the cards from scratch.
+If the dock loses OBS mid-stream (WebSocket hiccup, OBS restarting), the cards stay where they were. The numbers turn into dashes, since the dock no longer knows them, and the bitrate graph keeps scrolling with an empty stretch where the data should be. Once OBS answers again, the line picks up after the gap, and the encoding and rendering counters on the OBS card carry on from the stream start instead of counting from zero (unless you restarted the stream in the meantime, then they start over, as they should). A gap is not a zero: your stream may well have been fine all along. Changing the port or password, or switching mocks, still starts the cards from scratch.
 
 ## 🪞 One key, two streams
 

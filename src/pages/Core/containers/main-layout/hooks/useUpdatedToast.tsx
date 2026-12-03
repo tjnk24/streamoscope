@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
@@ -21,12 +21,20 @@ export const useUpdatedToast = () => {
 
     const showActionToast = useActionToast(UPDATED_TOAST);
 
+    const isMockToastShown = useRef(false);
+
     const isToastDue = status === ConnectionStatusEnum.Identified && (isMockEnabled || lastNotifiedVersion !== process.env.APP_VERSION);
 
     useEffect(() => {
-        if (!isToastDue) {
+        if (!isMockEnabled) {
+            isMockToastShown.current = false;
+        }
+
+        if (!isToastDue || isMockToastShown.current) {
             return;
         }
+
+        isMockToastShown.current = isMockEnabled;
 
         commonActions.settings.setLastNotifiedVersion(process.env.APP_VERSION);
 
@@ -38,5 +46,5 @@ export const useUpdatedToast = () => {
         };
 
         showActionToast(updatedToast);
-    }, [isToastDue, showActionToast, t]);
+    }, [isToastDue, isMockEnabled, showActionToast, t]);
 };

@@ -49,12 +49,16 @@ export class StatsTracker {
 
     private targetFps: Nullable<number> = null;
 
+    private suspendedAt: Nullable<number> = null;
+
     reset() {
         this.outputs.clear();
         this.resetCounters();
     }
 
-    suspend() {
+    suspend(now: number) {
+        this.suspendedAt ??= now;
+
         this.outputs.forEach(output => {
             output.previous = null;
             output.isLineBroken = true;
@@ -62,7 +66,9 @@ export class StatsTracker {
             output.advice.reset();
         });
 
-        this.resetCounters();
+        this.encoding.resetRecent();
+        this.rendering.resetRecent();
+        this.generalAdvice.reset();
     }
 
     advance(now: number): StatsViewDto {
@@ -126,7 +132,7 @@ export class StatsTracker {
             outputs[key] = output.view;
         });
 
-        statuses.every(status => status !== null) && this.trackLive(statuses.some(status => status?.outputActive));
+        statuses.every(status => status !== null) && this.trackLive(statuses, now);
 
         return {
             outputs,
@@ -135,13 +141,21 @@ export class StatsTracker {
         };
     }
 
-    private trackLive(isLive: boolean) {
-        if (isLive && !this.isLive) {
+    private trackLive(statuses: Nullable<ObsOutputStatusDto>[], now: number) {
+        const {suspendedAt} = this;
+        const liveStatuses = statuses.filter(status => status?.outputActive);
+        const isLive = liveStatuses.length > 0;
+
+        const isStartedWhileSuspended = suspendedAt !== null
+            && !liveStatuses.some(status => now - (status?.outputDuration ?? 0) <= suspendedAt);
+
+        if (isLive && (!this.isLive || isStartedWhileSuspended)) {
             this.encoding.restart();
             this.rendering.restart();
         }
 
         this.isLive = isLive;
+        this.suspendedAt = null;
     }
 
     private resetCounters() {
@@ -150,6 +164,7 @@ export class StatsTracker {
         this.generalAdvice.reset();
         this.isLive = false;
         this.targetFps = null;
+        this.suspendedAt = null;
     }
 
     private trimGraph(graph: GraphPointDto[], now: number) {

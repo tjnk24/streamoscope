@@ -55,6 +55,7 @@ const DEFAULT_OBS_WEBSOCKET_PORT = 4455;
 export const OBS_WEBSOCKET_PROTOCOL = 'obswebsocket.json';
 export const OBS_RPC_VERSION = 1;
 export const AUTHENTICATION_FAILED_CLOSE_CODE = 4009;
+export const ABNORMAL_CLOSE_CODE = 1006;
 
 export const POLL_INTERVAL_MS = 1000;
 export const OBS_THEME_FILE_NAME = './obs-theme.js';

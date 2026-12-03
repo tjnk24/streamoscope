@@ -32,6 +32,7 @@ import {getAuthString} from '__utils/auth/getAuthString';
 import {getBridgeUpdate} from '__utils/bridge/batch/getBridgeUpdate';
 import {getHardware} from '__utils/bridge/batch/getHardware';
 import {
+    ABNORMAL_CLOSE_CODE,
     AUTHENTICATION_FAILED_CLOSE_CODE,
     COLLECTION_SWITCH_TIMEOUT_MS,
     CONFIG_EVENT_SUBSCRIPTION,
@@ -95,6 +96,8 @@ class ObsConnectionService {
     private inFlight: Nullable<InFlightBatchDto> = null;
 
     private isIdentified = false;
+
+    private isMockAnswering = false;
 
     private requestId = 0;
 
@@ -207,13 +210,7 @@ class ObsConnectionService {
         const state = getStore();
 
         if (settingsSelector(state).isMockEnabled) {
-            this.simulator = new MockObsSimulator();
-
-            commonActions.settings.resetCardPlatform(this.simulator.sharedServerCardKey);
-
-            commonActions.connection.setStatus(ConnectionStatusEnum.Identified);
-
-            this.startPolling();
+            this.connectMock();
 
             return;
         }
@@ -256,7 +253,7 @@ class ObsConnectionService {
     };
 
     private suspendStats = () => {
-        this.tracker.suspend();
+        this.tracker.suspend(performance.now());
 
         commonActions.stats.resetHardware();
 
@@ -315,6 +312,10 @@ class ObsConnectionService {
             return;
         }
 
+        this.waitForReconnect();
+    };
+
+    private waitForReconnect = () => {
         this.suspendStats();
 
         commonActions.connection.setStatus(Closed);
@@ -398,6 +399,33 @@ class ObsConnectionService {
         this.pollTimer = window.setInterval(this.poll, POLL_INTERVAL_MS);
     };
 
+    private connectMock = () => {
+        if (!this.simulator) {
+            this.simulator = new MockObsSimulator();
+
+            commonActions.settings.resetCardPlatform(this.simulator.sharedServerCardKey);
+        }
+
+        if (this.simulator.isConnectionLost()) {
+            this.loseMockConnection();
+
+            return;
+        }
+
+        commonActions.connection.setStatus(ConnectionStatusEnum.Identified);
+
+        this.isIdentified = true;
+        this.startPolling();
+    };
+
+    private loseMockConnection = () => {
+        this.onDisconnected();
+
+        commonActions.connection.setLastCloseCode(ABNORMAL_CLOSE_CODE);
+
+        this.waitForReconnect();
+    };
+
     private stopPolling = () => {
         this.pollTimer !== null && window.clearInterval(this.pollTimer);
         this.pollTimer = null;
@@ -408,8 +436,26 @@ class ObsConnectionService {
         const now = performance.now();
 
         if (this.simulator) {
+            if (!this.isIdentified || this.isMockAnswering) {
+                return;
+            }
+
+            if (this.simulator.isConnectionLost()) {
+                this.loseMockConnection();
+
+                return;
+            }
+
             const requests = this.buildBatch();
-            this.onBatchResults(requests, this.simulator.answer(requests));
+
+            this.isMockAnswering = true;
+
+            try {
+                this.onBatchResults(requests, this.simulator.answer(requests));
+            } finally {
+                this.isMockAnswering = false;
+            }
+
             this.reloadThemeFile(now);
 
             return;

@@ -36,6 +36,7 @@ import {
     RENDER_28_OF_1000_PAIRS,
     RENDER_30_OF_1060_PAIRS,
     RENDER_31_OF_1120_PAIRS,
+    RENDER_35_OF_1180_NEW_STREAM_PAIRS,
     RENDER_35_OF_1180_PAIRS,
     RESET_GRAPHS_LAG,
     RESTARTED_LIVE_PAIR,
@@ -49,6 +50,7 @@ import {
     SECOND_STATS_PAIR,
     STALLED_LIVE_PAIR,
     STATS_PAIR,
+    SUSPENDED_STREAM_LAG,
     VIDEO_SETTINGS_PAIR,
 } from './consts';
 
@@ -102,6 +104,31 @@ describe('StatsTracker', () => {
         const afterReset = tracker.ingest([MAIN_TARGET], RENDER_12_OF_1060_PAIRS, 1000);
 
         expect(afterReset.general?.rendering).toEqual(RESET_GRAPHS_LAG);
+    });
+
+    it('keeps the lag from the stream start while OBS is out of reach', () => {
+        const tracker = new StatsTracker();
+
+        tracker.ingest([MAIN_TARGET], RENDER_31_OF_1120_PAIRS, 0);
+
+        tracker.suspend(500);
+
+        const afterReconnect = tracker.ingest([MAIN_TARGET], RENDER_35_OF_1180_PAIRS, 1000);
+
+        expect(afterReconnect.general?.rendering).toEqual(SUSPENDED_STREAM_LAG);
+    });
+
+    it('counts lag from the new stream start when the stream restarted while OBS was out of reach', () => {
+        const tracker = new StatsTracker();
+
+        tracker.ingest([MAIN_TARGET], RENDER_31_OF_1120_PAIRS, 0);
+
+        tracker.suspend(500);
+        tracker.suspend(10_000);
+
+        const afterReconnect = tracker.ingest([MAIN_TARGET], RENDER_35_OF_1180_NEW_STREAM_PAIRS, 20_000);
+
+        expect(afterReconnect.general?.rendering).toMatchObject({skipped: 0, total: 0});
     });
 
     it('starts counting lag again after a reconnect', () => {
@@ -181,7 +208,7 @@ describe('StatsTracker', () => {
         tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
         tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
 
-        tracker.suspend();
+        tracker.suspend(3000);
 
         const offlineView = tracker.advance(4000);
 
@@ -200,7 +227,7 @@ describe('StatsTracker', () => {
         tracker.ingest([MAIN_TARGET], [FIRST_LIVE_PAIR], 1000);
         tracker.ingest([MAIN_TARGET], [SECOND_LIVE_PAIR], 2000);
 
-        tracker.suspend();
+        tracker.suspend(3000);
 
         const offlineView = tracker.advance(2001 + (GRAPH_SPAN_SEC * 1000));
 

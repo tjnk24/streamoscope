@@ -13,6 +13,8 @@ import {OBS_RPC_VERSION} from '__utils/consts';
 
 import {
     MOCK_CONFIGURED_TARGETS,
+    MOCK_CONNECTION_DROP_PERIOD_SEC,
+    MOCK_CONNECTION_DROPS,
     MOCK_EXTRA_TARGETS,
     MOCK_FIRST_STREAM_DELAY_SEC,
     MOCK_FPS,
@@ -24,6 +26,7 @@ import {
     MOCK_SCENE_COLLECTION_LIST,
     MOCK_SHARED_SERVER_CARD_KEY,
     MOCK_SERVICE_SETTINGS,
+    MOCK_STREAM_RESTART_SEC,
     MOCK_SYSTEM_MEMORY,
     MOCK_TWITCH_DELAY_SEC,
     MOCK_TWITCH_OUTPUT_NAME,
@@ -75,15 +78,47 @@ export class MockObsSimulator {
 
     private encoderTotalFrames = 0;
 
+    private restartedCycle: Nullable<number> = null;
+
     answer = (requests: ObsRequestDto[]): ObsRequestResultDto[] => {
         const now = performance.now();
         const elapsedSeconds = (now - this.lastTickAt) / 1000;
-        const streamSeconds = ((now - this.startedAt) / 1000) - MOCK_FIRST_STREAM_DELAY_SEC;
+        const streamSeconds = this.getStreamSeconds(now);
 
         this.lastTickAt = now;
         this.advance(now, elapsedSeconds, streamSeconds);
 
         return requests.map(request => this.answerRequest(request, now, streamSeconds));
+    };
+
+    isConnectionLost = () => {
+        const streamSeconds = this.getStreamSeconds(performance.now());
+        const phase = streamSeconds % MOCK_CONNECTION_DROP_PERIOD_SEC;
+
+        return streamSeconds >= 0 && MOCK_CONNECTION_DROPS.some(({startSec, endSec}) => phase >= startSec && phase < endSec);
+    };
+
+    private getStreamSeconds = (now: number) => ((now - this.startedAt) / 1000) - MOCK_FIRST_STREAM_DELAY_SEC;
+
+    private restartStreamIfDue = (streamSeconds: number): Nullable<number> => {
+        const cycle = Math.floor(streamSeconds / MOCK_CONNECTION_DROP_PERIOD_SEC);
+        const restartSeconds = (cycle * MOCK_CONNECTION_DROP_PERIOD_SEC) + MOCK_STREAM_RESTART_SEC;
+
+        if (!this.mainOutput || streamSeconds < restartSeconds || this.restartedCycle === cycle) {
+            return null;
+        }
+
+        const restartedAt = this.startedAt + ((MOCK_FIRST_STREAM_DELAY_SEC + restartSeconds) * 1000);
+
+        this.restartedCycle = cycle;
+        this.mainOutput = createMockOutput(restartedAt);
+        this.twitchOutput = createMockOutput(restartedAt);
+        MOCK_EXTRA_TARGETS.forEach(({outputId}) => this.extraOutputs.set(outputId, createMockOutput(restartedAt)));
+
+        this.encoderSkippedFrames = 0;
+        this.encoderTotalFrames = 0;
+
+        return restartedAt;
     };
 
     private isMainDipping = (streamSeconds: number) => streamSeconds % 40 >= 20 && streamSeconds % 40 < 26;
@@ -112,13 +147,19 @@ export class MockObsSimulator {
             return;
         }
 
+        const restartedAt = this.restartStreamIfDue(streamSeconds);
+
+        const growSeconds = restartedAt === null
+            ? elapsedSeconds
+            : Math.min(elapsedSeconds, (now - restartedAt) / 1000);
+
         if (!this.mainOutput) {
             this.mainOutput = createMockOutput(now);
             MOCK_EXTRA_TARGETS.forEach(({outputId}) => this.extraOutputs.set(outputId, createMockOutput(now)));
         }
 
         const mainKbps = this.isMainDipping(streamSeconds) ? 6500 : randomBetween(17700, 18300);
-        growMockOutput(this.mainOutput, elapsedSeconds, mainKbps, 0);
+        growMockOutput(this.mainOutput, growSeconds, mainKbps, 0);
 
         if (streamSeconds >= MOCK_TWITCH_DELAY_SEC && !this.twitchOutput) {
             this.twitchOutput = createMockOutput(now);
@@ -126,18 +167,18 @@ export class MockObsSimulator {
 
         if (this.twitchOutput && !this.isTwitchReconnecting(streamSeconds)) {
             const twitchDroppedFrames = this.isTwitchDropping(streamSeconds) ? 5 : 0;
-            growMockOutput(this.twitchOutput, elapsedSeconds, randomBetween(5800, 6200), twitchDroppedFrames);
+            growMockOutput(this.twitchOutput, growSeconds, randomBetween(5800, 6200), twitchDroppedFrames);
         }
 
         MOCK_EXTRA_TARGETS.forEach(({outputId, minKbps, maxKbps}) => {
             const output = this.extraOutputs.get(outputId);
-            output && growMockOutput(output, elapsedSeconds, randomBetween(minKbps, maxKbps), 0);
+            output && growMockOutput(output, growSeconds, randomBetween(minKbps, maxKbps), 0);
         });
 
-        this.encoderTotalFrames += Math.round(MOCK_FPS * elapsedSeconds);
+        this.encoderTotalFrames += Math.round(MOCK_FPS * growSeconds);
 
         if (streamSeconds % 45 < 2) {
-            this.encoderSkippedFrames += Math.round(10 * elapsedSeconds);
+            this.encoderSkippedFrames += Math.round(10 * growSeconds);
         }
     };
 

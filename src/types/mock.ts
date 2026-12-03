@@ -5,6 +5,11 @@ export type MockOutputStateDto = {
     startedAt: number;
 };
 
+export type MockConnectionDropDto = {
+    startSec: number;
+    endSec: number;
+};
+
 export type MockTargetDto = {
     outputName: string;
     outputId: string;

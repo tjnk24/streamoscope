@@ -4,7 +4,7 @@ import {
     SystemMemoryDto,
 } from '__types/bridge';
 import type {BridgeOutputDto} from '__types/bridge';
-import {MockTargetDto} from '__types/mock';
+import {MockConnectionDropDto, MockTargetDto} from '__types/mock';
 import {ObsOutputStatusDto} from '__types/obs/responses';
 import type {
     ObsSceneCollectionListDto,
@@ -23,6 +23,14 @@ const MOCK_GOODGAME_SERVER = 'rtmp://msk.goodgame.ru:1940';
 export const MOCK_MAIN_KEY_ID = 'c4d8e2f1';
 export const MOCK_TWITCH_DELAY_SEC = 5;
 export const MOCK_FIRST_STREAM_DELAY_SEC = 10;
+export const MOCK_CONNECTION_DROP_PERIOD_SEC = 180;
+export const MOCK_STREAM_RESTART_SEC = 155;
+
+export const MOCK_CONNECTION_DROPS: MockConnectionDropDto[] = [
+    {startSec: 60, endSec: 70},
+    {startSec: 150, endSec: 162},
+];
+
 export const MOCK_SCENE_COLLECTION = 'Mock scenes';
 const MOCK_SHARED_SERVER_OUTPUT_ID = '6f2a9c41';
 export const MOCK_SHARED_SERVER_CARD_KEY = `plugin:${MOCK_SHARED_SERVER_OUTPUT_ID}`;

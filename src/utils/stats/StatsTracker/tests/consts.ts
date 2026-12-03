@@ -88,6 +88,19 @@ export const LIVE_PAIR: RequestResultPairDto = {
     },
 };
 
+const NEW_STREAM_PAIR: RequestResultPairDto = {
+    request: STREAM_STATUS_REQUEST,
+    result: {
+        requestType: 'GetStreamStatus',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            ...STREAM_STATUS,
+            outputTimecode: '00:00:15.000',
+            outputDuration: 15_000,
+        },
+    },
+};
+
 export const OFFLINE_PAIR: RequestResultPairDto = {
     request: STREAM_STATUS_REQUEST,
     result: {
@@ -376,6 +389,13 @@ export const RESET_GRAPHS_LAG: LagViewDto = {
     recentTotal: 0,
 };
 
+export const SUSPENDED_STREAM_LAG: LagViewDto = {
+    skipped: 4,
+    total: 60,
+    recentSkipped: 0,
+    recentTotal: 0,
+};
+
 export const STATS_PAIR: RequestResultPairDto = {
     request: STATS_REQUEST,
     result: STATS_RESULT,
@@ -497,6 +517,11 @@ export const RENDER_35_OF_1180_PAIRS: RequestResultPairDto[] = [
         },
     },
     LIVE_PAIR,
+];
+
+export const RENDER_35_OF_1180_NEW_STREAM_PAIRS: RequestResultPairDto[] = [
+    RENDER_35_OF_1180_PAIRS[0],
+    NEW_STREAM_PAIR,
 ];
 
 export const OUTPUT_10_OF_1000_PAIRS: RequestResultPairDto[] = [
