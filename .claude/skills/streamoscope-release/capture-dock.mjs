@@ -214,6 +214,8 @@ while (toSeconds(state.time || '00:00:00') < targetSeconds - 3) {
 
 while (state.time !== targetTime) {
     if (toSeconds(state.time) > targetSeconds) {
+        socket.close();
+        await closeEdge();
         throw new Error(`overshot: ${state.time}`);
     }
 
