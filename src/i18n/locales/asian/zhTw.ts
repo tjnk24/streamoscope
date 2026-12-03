@@ -108,7 +108,7 @@ export const zhTw: TranslationDto = {
         congestion: '網路壅塞',
         hints: {
             bitrate: '最近 1 秒的位元速率，圖表顯示最近 {{minutes}} 分鐘',
-            dropped: '網路來不及傳送而被 OBS 丟棄的影格',
+            dropped: '整場直播中網路來不及傳送而被 OBS 丟棄的影格。括號內為佔整場直播全部影格的百分比',
             recent: '最近 1 分鐘內丟棄的影格',
             congestion: '等待傳送的影像量：0% 表示全部立刻送出。數值越高，網路越跟不上',
         },

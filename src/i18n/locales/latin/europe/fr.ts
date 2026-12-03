@@ -108,7 +108,7 @@ export const fr: TranslationDto = {
         congestion: 'Congestion réseau',
         hints: {
             bitrate: 'Débit de la dernière seconde ; le graphique montre les {{minutes}} dernières minutes',
-            dropped: 'Images qu\'OBS a abandonnées parce que le réseau n\'a pas pu les envoyer à temps',
+            dropped: 'Images qu\'OBS a abandonnées pendant tout le stream parce que le réseau n\'a pas pu les envoyer à temps. Entre parenthèses, le pourcentage de toutes les images sur tout le stream',
             recent: 'Images perdues cette dernière minute',
             congestion: 'Quelle part de la vidéo attend l\'envoi : 0 % veut dire que tout part aussitôt. Plus c\'est haut, moins le réseau suit',
         },

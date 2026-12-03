@@ -108,7 +108,7 @@ export const tr: TranslationDto = {
         congestion: 'Ağ tıkanıklığı',
         hints: {
             bitrate: 'Son bir saniyenin bit hızı, grafikte son {{minutes}} dk',
-            dropped: 'Ağ zamanında gönderemediği için OBS\'nin attığı kareler',
+            dropped: 'Yayın boyunca ağ zamanında gönderemediği için OBS\'nin attığı kareler. Parantez içinde: yayın boyunca tüm karelere göre yüzde',
             recent: 'Son bir dakikada kaybolan kareler',
             congestion: 'Gönderilmeyi bekleyen video miktarı: %0, her şeyin hemen gittiği anlamına gelir. Ne kadar yüksekse ağ o kadar zor yetişiyor',
         },

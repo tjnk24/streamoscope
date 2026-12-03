@@ -108,7 +108,7 @@ export const it: TranslationDto = {
         congestion: 'Rete congestionata',
         hints: {
             bitrate: 'Bitrate dell\'ultimo secondo; il grafico mostra gli ultimi {{minutes}} min',
-            dropped: 'Fotogrammi che OBS ha scartato perché la rete non riusciva a inviarli in tempo',
+            dropped: 'Fotogrammi che OBS ha scartato durante tutta la diretta perché la rete non riusciva a inviarli in tempo. Tra parentesi: la percentuale su tutti i fotogrammi di tutta la diretta',
             recent: 'Fotogrammi persi nell\'ultimo minuto',
             congestion: 'Quanto video aspetta di essere inviato: 0% vuol dire che parte tutto subito. Più è alto, peggio la rete tiene il passo',
         },

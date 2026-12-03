@@ -108,7 +108,7 @@ export const zhCn: TranslationDto = {
         congestion: '网络拥堵',
         hints: {
             bitrate: '最近 1 秒的码率，图表显示最近 {{minutes}} 分钟',
-            dropped: '由于网络来不及发送而被 OBS 丢弃的帧',
+            dropped: '整个直播中由于网络来不及发送而被 OBS 丢弃的帧。括号内为占整个直播全部帧的百分比',
             recent: '最近 1 分钟内丢弃的帧',
             congestion: '等待发送的视频量：0% 表示全部立即发出。数值越高，网络越跟不上',
         },

@@ -108,7 +108,7 @@ export const id: TranslationDto = {
         congestion: 'Kemacetan jaringan',
         hints: {
             bitrate: 'Bitrate satu detik terakhir; grafik menampilkan {{minutes}} mnt terakhir',
-            dropped: 'Frame yang dibuang OBS karena jaringan tidak sempat mengirimnya',
+            dropped: 'Frame yang dibuang OBS selama seluruh siaran karena jaringan tidak sempat mengirimnya. Dalam kurung: persentase dari semua frame selama seluruh siaran',
             recent: 'Frame yang anjlok dalam satu menit terakhir',
             congestion: 'Banyaknya video yang menunggu dikirim: 0% berarti semuanya langsung terkirim. Makin tinggi, makin kewalahan jaringannya',
         },

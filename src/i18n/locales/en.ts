@@ -106,7 +106,7 @@ export const en = {
         congestion: 'Network congestion',
         hints: {
             bitrate: 'Bitrate over the last second; the graph shows the last {{minutes}} min',
-            dropped: 'Frames OBS dropped because the network could not send them in time',
+            dropped: 'Frames OBS dropped during the whole stream because the network could not send them in time. In brackets: the percentage of all frames over the whole stream',
             recent: 'Frames dropped in the last minute',
             congestion: 'How much video is waiting to be sent: 0% means it all goes out at once. The higher it is, the worse the network keeps up',
         },

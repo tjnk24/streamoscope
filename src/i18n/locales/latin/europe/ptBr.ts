@@ -108,7 +108,7 @@ export const ptBr: TranslationDto = {
         congestion: 'Congestionamento da rede',
         hints: {
             bitrate: 'Bitrate do último segundo; o gráfico mostra os últimos {{minutes}} min',
-            dropped: 'Quadros que o OBS descartou porque a rede não conseguiu enviá-los a tempo',
+            dropped: 'Quadros que o OBS descartou durante toda a transmissão porque a rede não conseguiu enviá-los a tempo. Entre parênteses: a porcentagem do total de quadros de toda a transmissão',
             recent: 'Quadros perdidos no último minuto',
             congestion: 'Quanto vídeo está esperando para ser enviado: 0% significa que tudo sai na hora. Quanto maior, pior a rede dá conta',
         },

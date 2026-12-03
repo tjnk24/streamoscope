@@ -108,7 +108,7 @@ export const de: TranslationDto = {
         congestion: 'Netzwerkstau',
         hints: {
             bitrate: 'Bitrate der letzten Sekunde, die Grafik zeigt die letzten {{minutes}} min',
-            dropped: 'Frames, die OBS verworfen hat, weil das Netzwerk sie nicht rechtzeitig senden konnte',
+            dropped: 'Frames, die OBS während des ganzen Streams verworfen hat, weil das Netzwerk sie nicht rechtzeitig senden konnte. In Klammern: der Prozentsatz aller Frames über den ganzen Stream',
             recent: 'Verlorene Frames in der letzten Minute',
             congestion: 'Wie viel Video auf das Senden wartet: 0% heißt, alles geht sofort raus. Je höher, desto schlechter kommt das Netzwerk mit',
         },

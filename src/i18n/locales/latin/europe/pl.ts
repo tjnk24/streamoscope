@@ -108,7 +108,7 @@ export const pl: TranslationDto = {
         congestion: 'Zator w sieci',
         hints: {
             bitrate: 'Bitrate z ostatniej sekundy; wykres pokazuje ostatnie {{minutes}} min',
-            dropped: 'Klatki, które OBS odrzucił, bo sieć nie zdążyła ich wysłać',
+            dropped: 'Klatki, które OBS odrzucił w trakcie całej transmisji, bo sieć nie zdążyła ich wysłać. W nawiasie: procent wszystkich klatek z całej transmisji',
             recent: 'Klatki zgubione w ostatniej minucie',
             congestion: 'Ile wideo czeka na wysłanie: 0% znaczy, że wszystko idzie od razu. Im więcej, tym gorzej radzi sobie sieć',
         },

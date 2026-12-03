@@ -108,7 +108,7 @@ export const vi: TranslationDto = {
         congestion: 'Mạng tắc nghẽn',
         hints: {
             bitrate: 'Bitrate trong một giây gần nhất; biểu đồ hiện {{minutes}} phút gần nhất',
-            dropped: 'Khung hình OBS bỏ đi vì mạng không gửi kịp',
+            dropped: 'Khung hình OBS bỏ đi trong suốt buổi phát vì mạng không gửi kịp. Trong ngoặc: phần trăm trên tổng số khung hình của cả buổi phát',
             recent: 'Khung hình bị rớt trong một phút gần nhất',
             congestion: 'Lượng video đang chờ gửi: 0% nghĩa là tất cả đi ngay. Càng cao, mạng càng theo không kịp',
         },

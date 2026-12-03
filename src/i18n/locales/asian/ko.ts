@@ -108,7 +108,7 @@ export const ko: TranslationDto = {
         congestion: '네트워크 혼잡',
         hints: {
             bitrate: '최근 1초 동안의 비트레이트. 그래프는 최근 {{minutes}}분',
-            dropped: '네트워크가 제때 보내지 못해 OBS가 버린 프레임',
+            dropped: '방송 전체에서 네트워크가 제때 보내지 못해 OBS가 버린 프레임. 괄호 안은 방송 전체 프레임 대비 비율',
             recent: '최근 1분 동안 손실된 프레임',
             congestion: '전송을 기다리는 영상의 양입니다. 0%면 모두 바로 나갑니다. 높을수록 네트워크가 따라가지 못하는 것입니다',
         },

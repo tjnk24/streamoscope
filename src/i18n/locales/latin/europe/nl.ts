@@ -108,7 +108,7 @@ export const nl: TranslationDto = {
         congestion: 'Netwerkcongestie',
         hints: {
             bitrate: 'Bitrate van de laatste seconde; de grafiek toont de laatste {{minutes}} min',
-            dropped: 'Frames die OBS liet vallen omdat het netwerk ze niet op tijd kon versturen',
+            dropped: 'Frames die OBS tijdens de hele stream liet vallen omdat het netwerk ze niet op tijd kon versturen. Tussen haakjes: het percentage van alle frames over de hele stream',
             recent: 'Frames die de laatste minuut zijn gedropt',
             congestion: 'Hoeveel video wacht op verzending: 0% betekent dat alles meteen weggaat. Hoe hoger, hoe slechter het netwerk het bijhoudt',
         },
