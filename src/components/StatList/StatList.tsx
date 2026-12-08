@@ -33,6 +33,7 @@ const StatList = ({items, secondColumnStart}: Props) => {
                         key,
                         label,
                         hint,
+                        helpKey,
                         level,
                         value,
                     }) => ({
@@ -41,6 +42,7 @@ const StatList = ({items, secondColumnStart}: Props) => {
                             <QuestionTooltipLabel
                                 label={label}
                                 hint={hint}
+                                helpKey={helpKey}
                             />
                         ),
                         children: (

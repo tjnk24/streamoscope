@@ -5,40 +5,45 @@ import {
     useRef,
     useState,
 } from 'react';
+import {useSelector} from 'react-redux';
 
-import {
-    HELP_MOTION_DURATION_MS,
-    HELP_SECTION_SELECTOR,
-    HELP_SECTIONS,
-} from '../consts';
-import style from '../style.module.scss';
+import {helpModalSelector} from '__selectors/helpModalSelectors';
+
+import {HELP_MOTION_DURATION_MS, HELP_SECTION_SELECTOR} from '../consts';
+import {LabelRefsDto} from '../types';
+import {getBodyOffset} from '../utils/getBodyOffset';
+import {getRemainingShare} from '../utils/getRemainingShare';
+import {getSectionKey} from '../utils/getSectionKey';
+import {scrollToOffset} from '../utils/scrollToOffset';
 
 export const useActiveSection = () => {
-    const [activeKey, setActiveKey] = useState<Nullable<string>>(HELP_SECTIONS[0].key);
+    const {statKey} = useSelector(helpModalSelector);
 
-    const labelRefs = useRef<Record<string, Nullable<HTMLSpanElement>>>({});
+    const [activeKey, setActiveKey] = useState<Nullable<string>>(() => getSectionKey(statKey));
+
+    const labelRefs: LabelRefsDto = useRef({});
 
     const startOffsetRef = useRef(0);
 
-    const getSectionOffset = (key: string) => {
-        const section = labelRefs.current[key]?.closest(HELP_SECTION_SELECTOR);
-        const body = section?.closest(`.${style.body}`);
+    const isGlideEnabledRef = useRef(false);
 
-        return section && body ? section.getBoundingClientRect().top - body.getBoundingClientRect().top : null;
+    const getSection = (key: Nullable<string>) => {
+        const label = key ? labelRefs.current[key] : null;
+
+        return label?.closest(HELP_SECTION_SELECTOR) ?? null;
     };
 
     const onSectionChange = (keys: string | string[]) => {
         const [openedKey = null] = castArray(keys);
 
-        startOffsetRef.current = openedKey ? getSectionOffset(openedKey) ?? 0 : 0;
+        startOffsetRef.current = getBodyOffset(getSection(openedKey)) ?? 0;
+        isGlideEnabledRef.current = true;
 
         setActiveKey(openedKey);
     };
 
     useEffect(() => {
-        const body = activeKey ? labelRefs.current[activeKey]?.closest(`.${style.body}`) : null;
-
-        if (!activeKey || !body) {
+        if (!activeKey || !isGlideEnabledRef.current) {
             return;
         }
 
@@ -48,13 +53,9 @@ export const useActiveSection = () => {
 
         const glide = (now: number) => {
             const progress = Math.min((now - startTime) / HELP_MOTION_DURATION_MS, 1);
-            const remainingShare = progress < 0.5
-                ? 1 - (4 * (progress ** 3))
-                : (((2 - (2 * progress)) ** 3) / 2);
-            const targetOffset = startOffsetRef.current * remainingShare;
-            const currentOffset = getSectionOffset(activeKey) ?? 0;
+            const targetOffset = startOffsetRef.current * getRemainingShare(progress);
 
-            body.scrollTop += currentOffset - targetOffset;
+            scrollToOffset(getSection(activeKey), targetOffset);
 
             if (progress < 1) {
                 frameId = requestAnimationFrame(glide);

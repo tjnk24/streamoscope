@@ -253,6 +253,7 @@ export const id: TranslationDto = {
         open: 'Cara memakai StreamoScope',
         title: 'Cara memakai StreamoScope',
         close: 'Mengerti',
+        more: 'Selengkapnya',
         ratings: {
             good: 'Baik',
             warn: 'Lumayan',

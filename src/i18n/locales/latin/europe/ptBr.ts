@@ -253,6 +253,7 @@ export const ptBr: TranslationDto = {
         open: 'Como usar o StreamoScope',
         title: 'Como usar o StreamoScope',
         close: 'Entendi',
+        more: 'Mais',
         ratings: {
             good: 'Bom',
             warn: 'Mais ou menos',

@@ -253,6 +253,7 @@ export const zhTw: TranslationDto = {
         open: '如何使用 StreamoScope',
         title: '如何使用 StreamoScope',
         close: '知道了',
+        more: '更多',
         ratings: {
             good: '好',
             warn: '普通',

@@ -101,6 +101,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             key: Source,
             label: t('stats.source'),
             hint: source.hint,
+            helpKey: Source,
             value: (
                 <Tag
                     className={style.sourceTag}
@@ -121,6 +122,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             key: Dropped,
             label: t('stats.dropped'),
             hint: t('stats.hints.dropped'),
+            helpKey: Dropped,
             level: valueLevel,
             value: isLive ? `${formatNumber(dropped)} (${formatPercent(dropped, total)})` : '—',
         },
@@ -128,6 +130,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             key: Recent,
             label: t('stats.recent'),
             hint: t('stats.hints.recent'),
+            helpKey: Recent,
             level: isLive ? level : Off,
             value: isLive
                 ? (
@@ -144,6 +147,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             key: Congestion,
             label: t('stats.congestion'),
             hint: t('stats.hints.congestion'),
+            helpKey: Congestion,
             level: valueLevel,
             value: isLive
                 ? (

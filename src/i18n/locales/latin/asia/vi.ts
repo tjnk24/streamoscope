@@ -253,6 +253,7 @@ export const vi: TranslationDto = {
         open: 'Cách dùng StreamoScope',
         title: 'Cách dùng StreamoScope',
         close: 'Đã hiểu',
+        more: 'Xem thêm',
         ratings: {
             good: 'Tốt',
             warn: 'Tạm được',

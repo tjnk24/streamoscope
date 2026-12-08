@@ -14,8 +14,12 @@ import {
 import style from '../style.module.scss';
 import {LabelRefsDto} from '../types';
 
+import {useStatScroll} from './useStatScroll';
+
 export const useItems = (labelRefs: LabelRefsDto): CollapseProps['items'] => {
     const {t} = useTranslation();
+
+    const statRefs = useStatScroll();
 
     return HELP_SECTIONS.map(({
         key,
@@ -47,6 +51,9 @@ export const useItems = (labelRefs: LabelRefsDto): CollapseProps['items'] => {
                 {stats?.map(stat => (
                     <div
                         key={stat.key}
+                        ref={element => {
+                            statRefs.current[stat.key] = element;
+                        }}
                         className={style.stat}
                     >
                         <Typography.Title

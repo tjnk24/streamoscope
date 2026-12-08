@@ -253,6 +253,7 @@ export const nl: TranslationDto = {
         open: 'Zo gebruik je StreamoScope',
         title: 'Zo gebruik je StreamoScope',
         close: 'Begrepen',
+        more: 'Meer',
         ratings: {
             good: 'Goed',
             warn: 'Matig',

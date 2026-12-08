@@ -253,6 +253,7 @@ export const tr: TranslationDto = {
         open: 'StreamoScope nasıl kullanılır',
         title: 'StreamoScope nasıl kullanılır',
         close: 'Anladım',
+        more: 'Daha fazla',
         ratings: {
             good: 'İyi',
             warn: 'İdare eder',

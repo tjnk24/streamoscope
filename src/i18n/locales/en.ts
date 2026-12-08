@@ -251,6 +251,7 @@ export const en = {
         open: 'How to use StreamoScope',
         title: 'How to use StreamoScope',
         close: 'Got it',
+        more: 'More',
         ratings: {
             good: 'Good',
             warn: 'So-so',

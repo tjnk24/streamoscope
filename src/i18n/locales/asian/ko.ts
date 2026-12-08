@@ -253,6 +253,7 @@ export const ko: TranslationDto = {
         open: 'StreamoScope 사용법',
         title: 'StreamoScope 사용법',
         close: '알겠어요',
+        more: '더 보기',
         ratings: {
             good: '좋음',
             warn: '보통',

@@ -2,6 +2,7 @@ import type {ParseKeys} from 'i18next';
 import type {Nullable} from 'infrastructure/common';
 import {RefObject} from 'react';
 
+import {StatKey} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 
 import {ExampleValueDto} from './components/example-value/types';
@@ -19,7 +20,7 @@ type HelpExampleDto = {
 };
 
 type HelpStatDto = {
-    key: string;
+    key: StatKey;
     titleKey: ParseKeys;
     textKey: ParseKeys;
     noteKey?: ParseKeys;
@@ -35,3 +36,5 @@ export type HelpSectionDto = {
 };
 
 export type LabelRefsDto = RefObject<Record<string, Nullable<HTMLSpanElement>>>;
+
+export type StatRefsDto = RefObject<Partial<Record<StatKey, Nullable<HTMLDivElement>>>>;

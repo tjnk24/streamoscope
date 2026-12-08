@@ -15,6 +15,7 @@ import {commonActions} from '__actions';
 import QuestionTooltipLabel from '__components/QuestionTooltipLabel';
 import StatList from '__components/StatList';
 import {CardPlatformChoiceDto} from '__types/app/settings';
+import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum} from '__types/stats/views';
 import {GRAPH_SPAN_SEC} from '__utils/consts';
 import {formatNumber} from '__utils/format/formatNumber';
@@ -65,6 +66,7 @@ const OutputCard = ({target, isDragging, listeners, setActivatorNodeRef}: Props)
         <QuestionTooltipLabel
             label={t('stats.bitrateUnit')}
             hint={t('stats.hints.bitrate', {minutes: GRAPH_SPAN_SEC / 60})}
+            helpKey={OutputStatKeyEnum.Bitrate}
         />
     );
 

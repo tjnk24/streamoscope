@@ -1,11 +1,13 @@
 import {ReactNode} from 'react';
 
+import {StatKey} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 
-export type StatItemDto<StatKey extends string = string> = {
-    key: StatKey;
+export type StatItemDto<ItemKey extends string = string> = {
+    key: ItemKey;
     label: string;
     hint?: string;
+    helpKey?: StatKey;
     level?: HealthLevelEnum;
     value: ReactNode;
 };

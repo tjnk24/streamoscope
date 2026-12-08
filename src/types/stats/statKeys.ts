@@ -21,3 +21,5 @@ export enum GeneralStatKeyEnum {
     GpuMemory = 'gpuMemory',
     SystemMemory = 'systemMemory',
 }
+
+export type StatKey = OutputStatKeyEnum | GeneralStatKeyEnum;

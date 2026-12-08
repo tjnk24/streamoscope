@@ -2,6 +2,7 @@ import {QuestionCircleOutlined} from '@ant-design/icons';
 import {ThemeConfig} from 'antd';
 import {MarkdownToJSX} from 'markdown-to-jsx/react';
 
+import {GeneralStatKeyEnum, OutputStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 import {GRAPH_SPAN_SEC} from '__utils/consts';
 
@@ -10,6 +11,8 @@ import LevelText from './components/level-text';
 import SourceTag from './components/source-tag';
 import StatusTag from './components/status-tag';
 import {HelpRatingEnum, HelpSectionDto} from './types';
+
+import style from './style.module.scss';
 
 const {
     Good,
@@ -33,6 +36,30 @@ const {
     Percent,
 } = ExampleValueKindEnum;
 
+const {
+    Status,
+    Bitrate,
+    Source,
+    Timecode,
+    Dropped,
+    Recent,
+    Congestion: CongestionStat,
+} = OutputStatKeyEnum;
+
+const {
+    TotalBitrate,
+    Fps: FpsStat,
+    FrameTime,
+    Encoding,
+    Rendering,
+    Cpu,
+    Memory,
+    Gpu,
+    GpuEncoder,
+    GpuMemory,
+    SystemMemory,
+} = GeneralStatKeyEnum;
+
 export const HELP_MARKDOWN_OPTIONS: MarkdownToJSX.Options = {
     forceBlock: true,
     overrides: {
@@ -54,6 +81,8 @@ export const HELP_COLLAPSE_THEME: ThemeConfig = {
 
 export const HELP_SECTION_SELECTOR = '.ant-collapse-item';
 
+export const HELP_BODY_SELECTOR = `.${style.body}`;
+
 export const HELP_TEXT_VALUES = {
     minutes: GRAPH_SPAN_SEC / 60,
 };
@@ -71,29 +100,29 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
         textKey: 'help.outputCard.text',
         stats: [
             {
-                key: 'status',
+                key: Status,
                 titleKey: 'stats.status',
                 textKey: 'help.outputCard.status',
             },
             {
-                key: 'bitrate',
+                key: Bitrate,
                 titleKey: 'stats.bitrate',
                 textKey: 'help.outputCard.bitrate',
                 noteKey: 'help.outputCard.bitrateNote',
             },
             {
-                key: 'source',
+                key: Source,
                 titleKey: 'stats.source',
                 textKey: 'help.outputCard.source',
                 noteKey: 'help.outputCard.sourceNote',
             },
             {
-                key: 'onAir',
+                key: Timecode,
                 titleKey: 'stats.onAir',
                 textKey: 'help.outputCard.onAir',
             },
             {
-                key: 'dropped',
+                key: Dropped,
                 titleKey: 'stats.dropped',
                 textKey: 'help.outputCard.dropped',
                 examples: [
@@ -102,7 +131,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'recent',
+                key: Recent,
                 titleKey: 'stats.recent',
                 textKey: 'help.outputCard.recent',
                 examples: [
@@ -112,7 +141,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'congestion',
+                key: CongestionStat,
                 titleKey: 'stats.congestion',
                 textKey: 'help.outputCard.congestion',
                 examples: [
@@ -130,12 +159,12 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
         noteKey: 'help.generalCard.note',
         stats: [
             {
-                key: 'totalBitrate',
+                key: TotalBitrate,
                 titleKey: 'general.totalBitrate',
                 textKey: 'help.generalCard.totalBitrate',
             },
             {
-                key: 'fps',
+                key: FpsStat,
                 titleKey: 'general.fps',
                 textKey: 'help.generalCard.fps',
                 examples: [
@@ -145,7 +174,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'frameTime',
+                key: FrameTime,
                 titleKey: 'general.frameTime',
                 textKey: 'help.generalCard.frameTime',
                 examples: [
@@ -154,7 +183,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'rendering',
+                key: Rendering,
                 titleKey: 'general.rendering',
                 textKey: 'help.generalCard.rendering',
                 noteKey: 'help.generalCard.renderingNote',
@@ -186,12 +215,12 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'encoding',
+                key: Encoding,
                 titleKey: 'general.encoding',
                 textKey: 'help.generalCard.encoding',
             },
             {
-                key: 'cpu',
+                key: Cpu,
                 titleKey: 'general.cpu',
                 textKey: 'help.generalCard.cpu',
                 examples: [
@@ -200,7 +229,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'gpu',
+                key: Gpu,
                 titleKey: 'general.gpu',
                 textKey: 'help.generalCard.gpu',
                 examples: [
@@ -209,23 +238,23 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 ],
             },
             {
-                key: 'gpuEncoder',
+                key: GpuEncoder,
                 titleKey: 'general.gpuEncoder',
                 textKey: 'help.generalCard.gpuEncoder',
             },
             {
-                key: 'gpuMemory',
+                key: GpuMemory,
                 titleKey: 'general.gpuMemory',
                 textKey: 'help.generalCard.gpuMemory',
                 noteKey: 'help.generalCard.gpuMemoryNote',
             },
             {
-                key: 'memory',
+                key: Memory,
                 titleKey: 'general.memory',
                 textKey: 'help.generalCard.memory',
             },
             {
-                key: 'systemMemory',
+                key: SystemMemory,
                 titleKey: 'general.systemMemory',
                 textKey: 'help.generalCard.systemMemory',
             },

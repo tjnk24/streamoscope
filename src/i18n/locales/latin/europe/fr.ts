@@ -253,6 +253,7 @@ export const fr: TranslationDto = {
         open: 'Comment utiliser StreamoScope',
         title: 'Comment utiliser StreamoScope',
         close: 'Compris',
+        more: 'Détails',
         ratings: {
             good: 'Bien',
             warn: 'Moyen',

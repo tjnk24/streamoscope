@@ -253,6 +253,7 @@ export const uk: TranslationDto = {
         open: 'Як користуватися StreamoScope',
         title: 'Як користуватися StreamoScope',
         close: 'Зрозуміло',
+        more: 'Ще',
         ratings: {
             good: 'Добре',
             warn: 'Так собі',

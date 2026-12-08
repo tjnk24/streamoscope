@@ -12,7 +12,10 @@ const AboutSettings = () => {
             <EnhancedButton
                 buttonProps={{
                     icon: <QuestionCircleOutlined/>,
-                    onClick: () => commonActions.helpModal.setData({isVisible: true}),
+                    onClick: () => commonActions.helpModal.setData({
+                        isVisible: true,
+                        statKey: null,
+                    }),
                 }}
                 withSpinner={false}
             >

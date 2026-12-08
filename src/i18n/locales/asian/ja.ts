@@ -253,6 +253,7 @@ export const ja: TranslationDto = {
         open: 'StreamoScopeの使い方',
         title: 'StreamoScopeの使い方',
         close: 'わかりました',
+        more: '詳しく',
         ratings: {
             good: '良い',
             warn: 'まあまあ',

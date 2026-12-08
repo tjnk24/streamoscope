@@ -32,7 +32,7 @@ Got carried away with the scissors? **Reset view settings** at the bottom of **S
 
 ## 📖 Help without leaving OBS
 
-**Settings → About → How to use StreamoScope** opens a guide to every row of every card: what it counts, what is good and what is bad, with example values drawn by the same components as the real cards, and the same coloured status and source tags. A short list of what to check when the stream lags and how to tame the dock itself closes it. Sections open one at a time and slide into place, so you don't lose the line you were reading. It speaks all the dock's languages.
+**Settings → About → How to use StreamoScope** opens a guide to every row of every card (or click **More** in any row's **?** hint to land right on that row's part): what it counts, what is good and what is bad, with example values drawn by the same components as the real cards, and the same coloured status and source tags. A short list of what to check when the stream lags and how to tame the dock itself closes it. Sections open one at a time and slide into place, so you don't lose the line you were reading. It speaks all the dock's languages.
 
 ## 📺 Platforms
 
