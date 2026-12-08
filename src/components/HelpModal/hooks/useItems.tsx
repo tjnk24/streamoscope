@@ -1,35 +1,23 @@
-import {
-    Collapse,
-    ConfigProvider,
-    Typography,
-} from 'antd';
+import {CollapseProps, Typography} from 'antd';
 import Markdown from 'markdown-to-jsx/react';
 import {useTranslation} from 'react-i18next';
 
-import EnhancedButton from '__components/EnhancedButton';
-import EnhancedModal from '__components/EnhancedModal';
 import StatList from '__components/StatList';
 
-import {actions} from '../../actions';
-
-import ExampleValue from './components/example-value';
-import HelpNote from './components/help-note';
+import ExampleValue from '../components/example-value';
+import HelpNote from '../components/help-note';
 import {
-    HELP_COLLAPSE_THEME,
     HELP_MARKDOWN_OPTIONS,
     HELP_SECTIONS,
     HELP_TEXT_VALUES,
-} from './consts';
-import {useActiveSection} from './hooks/useActiveSection';
+} from '../consts';
+import style from '../style.module.scss';
+import {LabelRefsDto} from '../types';
 
-import style from './style.module.scss';
-
-const HelpModal = () => {
+export const useItems = (labelRefs: LabelRefsDto): CollapseProps['items'] => {
     const {t} = useTranslation();
 
-    const {activeKey, labelRefs, onSectionChange} = useActiveSection();
-
-    const items = HELP_SECTIONS.map(({
+    return HELP_SECTIONS.map(({
         key,
         titleKey,
         textKey,
@@ -93,41 +81,4 @@ const HelpModal = () => {
             </>
         ),
     }));
-
-    const onClose = () => actions.helpModal.reset();
-
-    return (
-        <EnhancedModal
-            className={style.modal}
-            classNames={{body: style.body}}
-            title={t('help.title')}
-            footer={(
-                <EnhancedButton
-                    buttonProps={{
-                        type: 'primary',
-                        onClick: onClose,
-                    }}
-                    withSpinner={false}
-                >
-                    {t('help.close')}
-                </EnhancedButton>
-            )}
-            onCancel={onClose}
-            open
-            centered
-            width={800}
-        >
-            <ConfigProvider theme={HELP_COLLAPSE_THEME}>
-                <Collapse
-                    size="small"
-                    activeKey={activeKey ?? undefined}
-                    onChange={onSectionChange}
-                    items={items}
-                    accordion
-                />
-            </ConfigProvider>
-        </EnhancedModal>
-    );
 };
-
-export default HelpModal;

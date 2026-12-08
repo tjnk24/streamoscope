@@ -1,4 +1,6 @@
 import type {ParseKeys} from 'i18next';
+import type {Nullable} from 'infrastructure/common';
+import {RefObject} from 'react';
 
 import {HealthLevelEnum} from '__types/stats/views';
 
@@ -31,3 +33,5 @@ export type HelpSectionDto = {
     noteKey?: ParseKeys;
     stats?: HelpStatDto[];
 };
+
+export type LabelRefsDto = RefObject<Record<string, Nullable<HTMLSpanElement>>>;

@@ -1,9 +1,8 @@
 import {QuestionCircleOutlined} from '@ant-design/icons';
 import {useTranslation} from 'react-i18next';
 
+import {commonActions} from '__actions';
 import EnhancedButton from '__components/EnhancedButton';
-
-import {actions} from '../../actions';
 
 const AboutSettings = () => {
     const {t} = useTranslation();
@@ -13,7 +12,7 @@ const AboutSettings = () => {
             <EnhancedButton
                 buttonProps={{
                     icon: <QuestionCircleOutlined/>,
-                    onClick: () => actions.helpModal.setData({isVisible: true}),
+                    onClick: () => commonActions.helpModal.setData({isVisible: true}),
                 }}
                 withSpinner={false}
             >

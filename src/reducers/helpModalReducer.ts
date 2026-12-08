@@ -1,6 +1,6 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 
-type HelpModalReducer = {
+export type HelpModalReducer = {
     isVisible: boolean;
 };
 

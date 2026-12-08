@@ -12,9 +12,11 @@ import {Outlet, useMatch} from 'react-router';
 
 import EnhancedButton from '__components/EnhancedButton';
 import EnhancedText from '__components/EnhancedText';
+import HelpModal from '__components/HelpModal';
 import ReleaseNotesModal from '__components/ReleaseNotesModal';
 import {ROUTES} from '__routes/app';
 import {connectionIsSwitchingCollectionSelector, connectionStatusSelector} from '__selectors/connectionSelectors';
+import {helpModalSelector} from '__selectors/helpModalSelectors';
 import {releaseNotesModalSelector} from '__selectors/releaseNotesModalSelectors';
 import {settingsIsMockEnabledSelector} from '__selectors/settingsSelectors';
 import {obsConnectionService} from '__services/obsConnectionService';
@@ -33,6 +35,7 @@ const MainLayout = () => {
     const isMockEnabled = useSelector(settingsIsMockEnabledSelector);
     const isSwitchingCollection = useSelector(connectionIsSwitchingCollectionSelector);
     const {isVisible: isReleaseNotesVisible} = useSelector(releaseNotesModalSelector);
+    const {isVisible: isHelpVisible} = useSelector(helpModalSelector);
 
     const {t} = useTranslation();
 
@@ -137,6 +140,8 @@ const MainLayout = () => {
             </Flex>
 
             {isReleaseNotesVisible && <ReleaseNotesModal/>}
+
+            {isHelpVisible && <HelpModal/>}
         </Flex>
     );
 };

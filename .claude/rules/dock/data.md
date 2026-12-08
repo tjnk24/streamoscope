@@ -14,9 +14,10 @@ paths:
   - `stats` - найденные выходы и данные карточек;
   - `update` - последний выпуск, состояние проверки, обновлятор и статус от моста, запрос установки `request` (версия и время);
   - `releaseNotes` - сырой ответ GitHub для «Что нового», `releaseNotesModal` - модалка заметок (её открывают и настройки, и тост после обновления);
+  - `helpModal` - модалка справки (`src/components/HelpModal`, решение пользователя: глобальная);
   - `@localStorage/settings` - сохраняет в localStorage мидлвара из `store.ts`.
-- **Любая модалка открывается и закрывается через слайс, не через `useState`** (решение пользователя). Модалка страницы - слайс этой страницы (`adviceModal` в `pages/Stats`, `helpModal` в `pages/Settings`), модалка из `src/components` - общий слайс (`releaseNotesModal`). Открывает `setData`, закрывает `reset`, его же зовёт `onDispose` в `preload` контейнера модалки.
-- **Образцы**: вынесенное в общее - модалка «Что нового» (`src/components/ReleaseNotesModal`); слайс модалки - `adviceModal` в `pages/Stats`, общий `releaseNotesModal` рисует `MainLayout`; точечные селекторы - `connectionStatusSelector`, `statsTargetsSelector`, `settingsCardOrderSelector`, `settingsPortSelector`.
+- **Любая модалка открывается и закрывается через слайс, не через `useState`** (решение пользователя). Модалка страницы - слайс этой страницы (`adviceModal` в `pages/Stats`), модалка из `src/components` - общий слайс (`releaseNotesModal`, `helpModal`). Открывает `setData`, закрывает `reset`, его же зовёт `onDispose` в `preload` контейнера модалки.
+- **Образцы**: вынесенное в общее - модалка «Что нового» (`src/components/ReleaseNotesModal`); слайс модалки - `adviceModal` в `pages/Stats`, общие `releaseNotesModal` и `helpModal` рисует `MainLayout`; точечные селекторы - `connectionStatusSelector`, `statsTargetsSelector`, `settingsCardOrderSelector`, `settingsPortSelector`.
 - **Лишние перерисовки от чужих полей слайса** неважны для `update`, `settings` и компонентов на частых полях `stats` (`useItems`).
 
 ## HTTP-запросы

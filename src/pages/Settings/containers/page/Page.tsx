@@ -1,13 +1,10 @@
 import {Collapse, Flex} from 'antd';
 import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
 
 import {SETTINGS_BLOCK_GAP} from '../../consts';
-import {helpModalSelector} from '../../selectors/helpModalSelectors';
 import AboutSettings from '../about-settings';
 import DiagnosticsSettings from '../diagnostics-settings';
 import DisplaySettings from '../display-settings';
-import HelpModal from '../help-modal';
 import PasswordSettings from '../password-settings';
 import PortSettings from '../port-settings';
 import UpdateSettings from '../update-settings';
@@ -27,8 +24,6 @@ const {
 } = SettingsGroupEnum;
 
 const Page = () => {
-    const {isVisible: isHelpModalVisible} = useSelector(helpModalSelector);
-
     const {t} = useTranslation();
 
     const {openGroups, toggleGroup} = useOpenGroups();
@@ -94,8 +89,6 @@ const Page = () => {
                     items={[{...group, forceRender: true}]}
                 />
             ))}
-
-            {isHelpModalVisible && <HelpModal/>}
         </Flex>
     );
 };
