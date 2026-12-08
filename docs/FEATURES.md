@@ -30,6 +30,10 @@ One card too many? Click the × in its top right corner. A toast with **Bring ba
 
 Got carried away with the scissors? **Reset view settings** at the bottom of **Settings → Display** turns both switches back on, ticks every row and brings back every hidden card in one click. Language, colors and card order stay as they are.
 
+## 📖 Help without leaving OBS
+
+**Settings → About → How to use StreamoScope** opens a guide to every row of every card: what it counts, what is good and what is bad, with example values drawn by the same components as the real cards, and the same coloured status and source tags. A short list of what to check when the stream lags and how to tame the dock itself closes it. Sections open one at a time and slide into place, so you don't lose the line you were reading. It speaks all the dock's languages.
+
 ## 📺 Platforms
 
 The dock knows 27 platforms by name and colour: YouTube, Twitch, Kick, TikTok, Instagram, Facebook, X, Rumble, Steam, Trovo, W.TV, Rutube, VK Video Live, VK Video, OK, Boosty, GoodGame, Telegram, CHZZK, SOOP, Bilibili, niconico, Nimo TV, Picarto, Piczel.tv, Mixcloud and Vaughn Live. Any other destination still gets its card, titled with the service name or server host, and unrecognized plugin outputs can appear as **Plugin**.

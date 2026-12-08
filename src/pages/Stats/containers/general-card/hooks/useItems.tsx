@@ -1,18 +1,18 @@
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
+import LagValue from '__components/LagValue';
+import {StatItemDto} from '__components/StatList';
 import {connectionStatusSelector} from '__selectors/connectionSelectors';
 import {settingsHiddenGeneralStatsSelector} from '__selectors/settingsSelectors';
 import {statsSelector} from '__selectors/statsSelectors';
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum} from '__types/stats/views';
+import {formatFixed} from '__utils/format/formatFixed';
+import {formatGigabytes} from '__utils/format/formatGigabytes';
+import {formatMemory} from '__utils/format/formatMemory';
 
-import LagValue from '../../../components/lag-value';
-import {StatItemDto} from '../../../components/stat-list';
-import {formatFixed} from '../../../utils/formatFixed';
-import {formatGigabytes} from '../../../utils/formatGigabytes';
-import {formatMemory} from '../../../utils/formatMemory';
 import AdviceHint from '../../advice-hint';
 import {KILOBITS_IN_MEGABIT, MIN_TOTAL_BITRATE_STREAMS} from '../consts';
 import {getFpsLevel} from '../utils/getFpsLevel';

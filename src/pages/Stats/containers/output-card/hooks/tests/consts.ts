@@ -4,9 +4,8 @@ import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
 import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
-import {OFF_OUTPUT_VIEW} from '__utils/consts';
+import {HEALTH_TAGS, OFF_OUTPUT_VIEW} from '__utils/consts';
 
-import {HEALTH_TAGS} from '../../consts';
 import type {OutputCardViewDto} from '../../types';
 
 const {Warn, Ok} = HealthLevelEnum;

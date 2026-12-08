@@ -2,6 +2,8 @@ import {Tag, theme} from 'antd';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
+import CongestionProgress from '__components/CongestionProgress';
+import {StatItemDto} from '__components/StatList';
 import {connectionStatusSelector} from '__selectors/connectionSelectors';
 import {settingsSelector} from '__selectors/settingsSelectors';
 import {statsSelector} from '__selectors/statsSelectors';
@@ -10,18 +12,20 @@ import {OutputStatKeyEnum} from '__types/stats/statKeys';
 import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
 import {ensureContrast} from '__utils/appearance/colors/ensureContrast';
-import {GRAPHIC_MIN_CONTRAST, OFF_OUTPUT_VIEW} from '__utils/consts';
+import {
+    GRAPHIC_MIN_CONTRAST,
+    HEALTH_TAGS,
+    OFF_OUTPUT_VIEW,
+} from '__utils/consts';
+import {formatNumber} from '__utils/format/formatNumber';
+import {formatPercent} from '__utils/format/formatPercent';
+import {formatTimecode} from '__utils/format/formatTimecode';
 import {getTargetTitle} from '__utils/targets/getTargetTitle';
 import {resolveTargetPlatform} from '__utils/targets/resolveTargetPlatform';
 
-import CongestionProgress from '../../../components/congestion-progress';
-import {StatItemDto} from '../../../components/stat-list';
-import {formatNumber} from '../../../utils/formatNumber';
-import {formatPercent} from '../../../utils/formatPercent';
-import {formatTimecode} from '../../../utils/formatTimecode';
 import {getVisibleTargets} from '../../../utils/getVisibleTargets';
 import AdviceHint from '../../advice-hint';
-import {HEALTH_TAGS, PLATFORM_MARKS} from '../consts';
+import {PLATFORM_MARKS} from '../consts';
 import style from '../style.module.scss';
 import {OutputCardViewDto} from '../types';
 import {getTargetSource} from '../utils/getTargetSource';

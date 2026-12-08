@@ -5,12 +5,12 @@ import {useTranslation} from 'react-i18next';
 import {commonActions} from '__actions';
 import EnhancedButton from '__components/EnhancedButton';
 import EnhancedText from '__components/EnhancedText';
+import StatList from '__components/StatList';
 import {journalService} from '__services/journal/journalService';
 import {obsConnectionService} from '__services/obsConnectionService';
 import {JournalLevelEnum} from '__types/journal';
 
 import CloseCardButton from '../../components/close-card-button';
-import StatList from '../../components/stat-list';
 import {useHiddenCardToast} from '../../hooks/useHiddenCardToast';
 
 import {COMPUTER_STAT_KEYS} from './consts';

@@ -11,12 +11,12 @@ import {
     vi,
 } from 'vitest';
 
+import type {Props as LagValueProps} from '__components/LagValue/types';
 import {BaseStore} from '__reducers';
 import {storeState} from '__tests/mocks/reactRedux';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
 import {HealthLevelEnum} from '__types/stats/views';
 
-import type {Props as LagValueProps} from '../../../../components/lag-value/types';
 import {useItems} from '../useItems';
 
 import {
@@ -49,7 +49,7 @@ vi.mock('../../../advice-hint', () => ({
     default: ({children}: PropsWithChildren) => children,
 }));
 
-vi.mock('../../../../components/lag-value', () => ({
+vi.mock('__components/LagValue', () => ({
     default: ({lag}: LagValueProps) => `${lag.skipped} of ${lag.total}, ${lag.recentSkipped} of ${lag.recentTotal}`,
 }));
 

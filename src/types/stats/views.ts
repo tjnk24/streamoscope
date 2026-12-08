@@ -1,3 +1,4 @@
+import {TagProps} from 'antd';
 import type {Nullable} from 'infrastructure/common';
 
 export type GraphPointDto = {
@@ -12,6 +13,8 @@ export enum HealthLevelEnum {
     Bad = 'bad',
     Off = 'off',
 }
+
+export type HealthTagDto = Pick<TagProps, 'color' | 'variant'>;
 
 export enum AdviceEnum {
     Reconnecting = 'reconnecting',

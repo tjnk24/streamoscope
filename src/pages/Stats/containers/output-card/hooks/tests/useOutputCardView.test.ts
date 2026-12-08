@@ -11,10 +11,10 @@ import {
     vi,
 } from 'vitest';
 
+import type {Props as CongestionProgressProps} from '__components/CongestionProgress/types';
 import {storeState} from '__tests/mocks/reactRedux';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
 
-import type {Props as CongestionProgressProps} from '../../../../components/congestion-progress/types';
 import {useOutputCardView} from '../useOutputCardView';
 
 import {
@@ -64,7 +64,7 @@ vi.mock('../../../advice-hint', () => ({
     default: ({children}: PropsWithChildren) => children,
 }));
 
-vi.mock('../../../../components/congestion-progress', () => ({
+vi.mock('__components/CongestionProgress', () => ({
     default: ({value}: CongestionProgressProps) => `congestion ${value}`,
 }));
 

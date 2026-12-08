@@ -1,7 +1,7 @@
 import {useTranslation} from 'react-i18next';
 
-import {formatNumber} from '../../utils/formatNumber';
-import {formatPercent} from '../../utils/formatPercent';
+import {formatNumber} from '__utils/format/formatNumber';
+import {formatPercent} from '__utils/format/formatPercent';
 
 import {Props} from './types';
 

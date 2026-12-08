@@ -1,8 +1,9 @@
-import {Modal, Typography} from 'antd';
+import {Typography} from 'antd';
 import {useTranslation} from 'react-i18next';
 import {useSelector} from 'react-redux';
 
 import EnhancedButton from '__components/EnhancedButton';
+import EnhancedModal from '__components/EnhancedModal';
 
 import {actions} from '../../actions';
 import {ADVICE_TEXTS} from '../../consts';
@@ -22,7 +23,7 @@ const AdviceModal = () => {
     const onClose = () => actions.adviceModal.reset();
 
     return (
-        <Modal
+        <EnhancedModal
             title={t(titleKey)}
             footer={(
                 <EnhancedButton
@@ -52,7 +53,7 @@ const AdviceModal = () => {
                     ))}
                 </ol>
             </Typography>
-        </Modal>
+        </EnhancedModal>
     );
 };
 

@@ -15,6 +15,7 @@ paths:
   - `update` - последний выпуск, состояние проверки, обновлятор и статус от моста, запрос установки `request` (версия и время);
   - `releaseNotes` - сырой ответ GitHub для «Что нового», `releaseNotesModal` - модалка заметок (её открывают и настройки, и тост после обновления);
   - `@localStorage/settings` - сохраняет в localStorage мидлвара из `store.ts`.
+- **Любая модалка открывается и закрывается через слайс, не через `useState`** (решение пользователя). Модалка страницы - слайс этой страницы (`adviceModal` в `pages/Stats`, `helpModal` в `pages/Settings`), модалка из `src/components` - общий слайс (`releaseNotesModal`). Открывает `setData`, закрывает `reset`, его же зовёт `onDispose` в `preload` контейнера модалки.
 - **Образцы**: вынесенное в общее - модалка «Что нового» (`src/components/ReleaseNotesModal`); слайс модалки - `adviceModal` в `pages/Stats`, общий `releaseNotesModal` рисует `MainLayout`; точечные селекторы - `connectionStatusSelector`, `statsTargetsSelector`, `settingsCardOrderSelector`, `settingsPortSelector`.
 - **Лишние перерисовки от чужих полей слайса** неважны для `update`, `settings` и компонентов на частых полях `stats` (`useItems`).
 

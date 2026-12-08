@@ -1,6 +1,5 @@
 import {
     Alert,
-    Modal,
     Skeleton,
     Typography,
 } from 'antd';
@@ -10,6 +9,7 @@ import {useSelector} from 'react-redux';
 
 import {commonActions} from '__actions';
 import EnhancedButton from '__components/EnhancedButton';
+import EnhancedModal from '__components/EnhancedModal';
 import {releaseNotesModalSelector} from '__selectors/releaseNotesModalSelectors';
 import {
     parsedReleaseNotesSelector,
@@ -48,7 +48,7 @@ const ReleaseNotesModal = () => {
     };
 
     return (
-        <Modal
+        <EnhancedModal
             className={style.modal}
             classNames={{body: style.body}}
             title={title}
@@ -110,7 +110,7 @@ const ReleaseNotesModal = () => {
                     </Typography>
                 ))}
             </Skeleton>
-        </Modal>
+        </EnhancedModal>
     );
 };
 

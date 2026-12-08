@@ -3,4 +3,5 @@ export enum SettingsGroupEnum {
     Updates = 'updates',
     Connection = 'connection',
     Diagnostics = 'diagnostics',
+    About = 'about',
 }

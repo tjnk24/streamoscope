@@ -12,17 +12,17 @@ import {memo, useCallback} from 'react';
 import {useTranslation} from 'react-i18next';
 
 import {commonActions} from '__actions';
+import QuestionTooltipLabel from '__components/QuestionTooltipLabel';
+import StatList from '__components/StatList';
 import {CardPlatformChoiceDto} from '__types/app/settings';
 import {AdviceEnum} from '__types/stats/views';
 import {GRAPH_SPAN_SEC} from '__utils/consts';
+import {formatNumber} from '__utils/format/formatNumber';
 
 import BitrateGraph from '../../components/bitrate-graph';
 import CardHeading from '../../components/card-heading';
 import CloseCardButton from '../../components/close-card-button';
-import QuestionTooltipLabel from '../../components/question-tooltip-label';
-import StatList from '../../components/stat-list';
 import {useHiddenCardToast} from '../../hooks/useHiddenCardToast';
-import {formatNumber} from '../../utils/formatNumber';
 import AdviceHint from '../advice-hint';
 
 import {useOutputCardView} from './hooks/useOutputCardView';

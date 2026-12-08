@@ -1,4 +1,9 @@
 :global {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--ant-color-border) transparent;
+    }
+
     html {
         scrollbar-width: thin;
         scrollbar-color: var(--ant-color-border) var(--ant-color-bg-container);

@@ -1,7 +1,7 @@
 import {Descriptions} from 'antd';
 import cn from 'classnames';
 
-import QuestionTooltipLabel from '../question-tooltip-label';
+import QuestionTooltipLabel from '__components/QuestionTooltipLabel';
 
 import {LEVEL_CLASS_NAMES} from './consts';
 import {Props} from './types';

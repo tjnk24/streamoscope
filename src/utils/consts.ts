@@ -1,4 +1,5 @@
 import type {ParseKeys} from 'i18next';
+import {Nullable} from 'infrastructure/common';
 
 import {
     MigratedSettingsDto,
@@ -9,7 +10,11 @@ import {LanguageEnum, ObsLanguagePrefixDto} from '__types/i18n/language';
 import {JournalLevelEnum} from '__types/journal';
 import type {JournalEntryDto} from '__types/journal';
 import {ProfileParameterKeyDto} from '__types/obs/requests';
-import {HealthLevelEnum, OutputViewDto} from '__types/stats/views';
+import {
+    HealthLevelEnum,
+    HealthTagDto,
+    OutputViewDto,
+} from '__types/stats/views';
 import {
     OutputOriginEnum,
     PlatformRuleDto,
@@ -43,6 +48,13 @@ const {
 } = LanguageEnum;
 
 const {User, TargetTitle} = PlatformSourceEnum;
+
+const {
+    Ok,
+    Warn,
+    Bad,
+    Off,
+} = HealthLevelEnum;
 
 const {
     Preparing,
@@ -408,10 +420,27 @@ export const FALLBACK_TITLE_KEYS: Record<OutputOriginEnum, ParseKeys> = {
     [Plugin]: 'stats.unknownPlatform',
 };
 
+export const SOURCE_TAG_KEYS: Record<OutputOriginEnum, ParseKeys> = {
+    [Main]: 'stats.mainTag',
+    [Plugin]: 'stats.pluginTag',
+};
+
+export const SOURCE_TAG_COLORS: Record<OutputOriginEnum, Nullable<string>> = {
+    [Main]: 'blue',
+    [Plugin]: null,
+};
+
+export const HEALTH_TAGS: Record<HealthLevelEnum, HealthTagDto> = {
+    [Ok]: {color: 'success', variant: 'solid'},
+    [Warn]: {color: 'warning', variant: 'solid'},
+    [Bad]: {color: 'error', variant: 'solid'},
+    [Off]: {color: 'default', variant: 'filled'},
+};
+
 export const OFF_OUTPUT_VIEW: OutputViewDto = {
     isActive: false,
     isReconnecting: false,
-    level: HealthLevelEnum.Off,
+    level: Off,
     kbps: null,
     timecode: '',
     dropped: 0,

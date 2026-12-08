@@ -1,14 +1,14 @@
 import type {DraggableSyntheticListeners} from '@dnd-kit/core';
-import {StatisticProps, TagProps} from 'antd';
+import {StatisticProps} from 'antd';
 import type {ParseKeys} from 'i18next';
 import type {Nullable} from 'infrastructure/common';
 
+import {StatItemDto} from '__components/StatList';
 import {HiddenCardDto} from '__types/app/settings';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
-import {GraphPointDto} from '__types/stats/views';
+import {GraphPointDto, HealthTagDto} from '__types/stats/views';
 import {NoteDto, StreamTargetDto} from '__types/targets';
 
-import {StatItemDto} from '../../components/stat-list';
 import {PlatformMarkDto} from '../../types';
 
 export type TargetSourceDto = {
@@ -16,8 +16,6 @@ export type TargetSourceDto = {
     hint: string;
     color: Nullable<string>;
 };
-
-export type HealthTagDto = Pick<TagProps, 'color' | 'variant'>;
 
 export type OutputCardViewDto = {
     title: string;

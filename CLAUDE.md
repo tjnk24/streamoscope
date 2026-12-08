@@ -23,6 +23,7 @@ OBS Custom Browser Dock: React 19, antd 6, Redux Toolkit, react-router 8, CSS-м
 ## Код
 
 - **Папки данных, где правило 7 файлов не действует**: образцы OBS в `installer/tests/fixtures`, `installer/loader`, `installer/third-party`. Папки сборки - `build` и `release`.
+- **`src/components` и `src/pages/Settings/containers` по подпапкам не раскладываем** (решение пользователя): компоненты и контейнеры лежат в них плоско, сколько бы их ни было.
 
 ## Безопасность
 

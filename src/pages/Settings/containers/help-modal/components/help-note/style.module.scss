@@ -1,0 +1,11 @@
+.note {
+    margin-top: var(--ant-margin-sm);
+}
+
+.note p {
+    margin: 0;
+}
+
+.note p + p {
+    margin-top: var(--ant-margin-xs);
+}

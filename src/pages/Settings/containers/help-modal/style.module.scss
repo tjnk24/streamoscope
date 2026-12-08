@@ -1,0 +1,28 @@
+.modal .body {
+    max-height: 60vh;
+    padding-inline-end: var(--ant-padding-sm);
+    overflow-y: auto;
+}
+
+.text > :last-child {
+    margin-bottom: 0;
+}
+
+.text li + li {
+    margin-top: var(--ant-margin-xs);
+}
+
+.stat {
+    margin-top: var(--ant-margin-md);
+}
+
+.stat .statTitle {
+    margin-bottom: var(--ant-margin-xxs);
+}
+
+.examples {
+    margin-top: var(--ant-margin-xs);
+    padding: var(--ant-padding-xs) var(--ant-padding-sm);
+    border-radius: var(--ant-border-radius);
+    background: var(--ant-color-fill-quaternary);
+}
