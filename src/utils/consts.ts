@@ -443,6 +443,7 @@ export const OFF_OUTPUT_VIEW: OutputViewDto = {
     level: Off,
     kbps: null,
     timecode: '',
+    durationMs: 0,
     dropped: 0,
     total: 0,
     recentDropped: 0,

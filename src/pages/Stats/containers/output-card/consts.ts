@@ -6,3 +6,5 @@ export const PLATFORM_MARKS: Partial<Record<string, PlatformMarkDto>> = {
         hintKey: 'stats.crappyPlatform',
     },
 };
+
+export const MIN_DROPPED_LEVEL_DURATION_MS = 5 * 60 * 1000;

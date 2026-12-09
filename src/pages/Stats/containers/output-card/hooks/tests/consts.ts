@@ -186,6 +186,24 @@ export const HEAVY_DROPS_STATE: BaseStore = {
             outputs: {
                 [MAIN_TARGET.key]: {
                     ...LIVE_VIEW,
+                    durationMs: 300_000,
+                    dropped: 7,
+                },
+            },
+        },
+    },
+};
+
+export const EARLY_HEAVY_DROPS_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        view: {
+            ...STATE.stats.view,
+            outputs: {
+                [MAIN_TARGET.key]: {
+                    ...LIVE_VIEW,
+                    durationMs: 299_000,
                     dropped: 7,
                 },
             },

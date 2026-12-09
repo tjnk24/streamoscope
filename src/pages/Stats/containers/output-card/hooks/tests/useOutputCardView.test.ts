@@ -22,6 +22,7 @@ import {
     CLOSED_CARD_VIEW,
     CLOSED_STATE,
     CLOSED_VALUES,
+    EARLY_HEAVY_DROPS_STATE,
     FIRST_SAMPLE_STATE,
     HEAVY_DROPS_STATE,
     HIDDEN_CARD_STATE,
@@ -118,7 +119,8 @@ describe('useOutputCardView', () => {
 
     it.each([
         ['under 1% of all frames', STATE, undefined],
-        ['1% of all frames or more', HEAVY_DROPS_STATE, HealthLevelEnum.Bad],
+        ['1% of all frames or more in the first 5 minutes', EARLY_HEAVY_DROPS_STATE, undefined],
+        ['1% of all frames or more after 5 minutes', HEAVY_DROPS_STATE, HealthLevelEnum.Bad],
     ])('colours the dropped frames of the whole stream %s', (_name, state, level) => {
         storeState.mockReturnValue(state);
 

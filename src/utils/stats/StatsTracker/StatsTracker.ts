@@ -257,6 +257,7 @@ export class StatsTracker {
             level,
             kbps,
             timecode: status.outputTimecode,
+            durationMs: status.outputDuration,
             dropped: outputSkippedFrames,
             total: outputTotalFrames,
             recentDropped: recent.count,

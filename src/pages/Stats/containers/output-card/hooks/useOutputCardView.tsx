@@ -26,7 +26,7 @@ import {resolveTargetPlatform} from '__utils/targets/resolveTargetPlatform';
 
 import {getVisibleTargets} from '../../../utils/getVisibleTargets';
 import AdviceHint from '../../advice-hint';
-import {PLATFORM_MARKS} from '../consts';
+import {MIN_DROPPED_LEVEL_DURATION_MS, PLATFORM_MARKS} from '../consts';
 import style from '../style.module.scss';
 import {OutputCardViewDto} from '../types';
 import {getTargetSource} from '../utils/getTargetSource';
@@ -72,6 +72,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
         level,
         kbps,
         timecode,
+        durationMs,
         dropped,
         total,
         recentDropped,
@@ -95,7 +96,9 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
 
     const valueLevel = isLive ? undefined : Off;
 
-    const droppedLevel = isLive && total > 0 && dropped / total >= BAD_DROP_SHARE ? Bad : valueLevel;
+    const isDroppedBad = durationMs >= MIN_DROPPED_LEVEL_DURATION_MS && total > 0 && dropped / total >= BAD_DROP_SHARE;
+
+    const droppedLevel = isLive && isDroppedBad ? Bad : valueLevel;
 
     const source = getTargetSource(target);
 

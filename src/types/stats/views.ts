@@ -47,6 +47,7 @@ export type OutputViewDto = {
     level: HealthLevelEnum;
     kbps: number | null;
     timecode: string;
+    durationMs: number;
     dropped: number;
     total: number;
     recentDropped: number;
