@@ -32,6 +32,7 @@ const CongestionProgress = ({value}: Props) => {
             classNames={{
                 root: style.progress,
                 track: style.track,
+                indicator: share >= CONGESTION_BAD_SHARE ? style.badIndicator : undefined,
             }}
         />
     );

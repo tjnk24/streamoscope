@@ -18,6 +18,8 @@ If a plugin target streams with the same key as the main OBS stream, its card sa
 
 When a value gets its red advice icon (dropped frames, network congestion, an overloaded encoder, rendering lag), the value itself turns red and blinks for a few seconds, then stays red until the trouble passes. Glance away mid-stream and it is still red when you look back. Hover anywhere on the value, icon included, for what to do about it. With animations turned off in Windows, the value turns red without blinking.
 
+Other rows turn red when they hit their limit: CPU from 90%, GPU from 95%, GPU encoder from 90%, system memory from 90% taken, dropped frames from 1% of the whole stream, and the congestion number with its bar from 40%. These change slowly or jump around for harmless reasons, so they don't blink. The two that mean viewers are about to see stutter blink like an advice value: frame time once it reaches the length of a frame (16.7 ms at 60 FPS), and the "+N per minute" of rendering and encoding lag from 0.5% of the minute's frames. Below the limits the colours stay out of your way.
+
 ## 🧲 Your streams, your order
 
 Drag a stream card by its header (the dotted handle shows up once there are two cards to sort) and the dock remembers where you put it. Until you do, the main OBS stream comes first. Changed your mind? Drag them back.

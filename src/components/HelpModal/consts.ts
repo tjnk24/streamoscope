@@ -127,7 +127,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 textKey: 'help.outputCard.dropped',
                 examples: [
                     {rating: Good, value: {kind: Frames, dropped: 0, total: 216000}},
-                    {rating: Bad, value: {kind: Frames, dropped: 2160, total: 216000}},
+                    {rating: Bad, level: BadLevel, value: {kind: Frames, dropped: 2160, total: 216000}},
                 ],
             },
             {
@@ -179,7 +179,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 textKey: 'help.generalCard.frameTime',
                 examples: [
                     {rating: Good, value: {kind: Milliseconds, amount: 3.2}},
-                    {rating: Bad, value: {kind: Milliseconds, amount: 18.4}},
+                    {rating: Bad, level: BadLevel, value: {kind: Milliseconds, amount: 18.4}},
                 ],
             },
             {
@@ -225,7 +225,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 textKey: 'help.generalCard.cpu',
                 examples: [
                     {rating: Good, value: {kind: Percent, amount: 35}},
-                    {rating: Bad, value: {kind: Percent, amount: 97}},
+                    {rating: Bad, level: BadLevel, value: {kind: Percent, amount: 97}},
                 ],
             },
             {
@@ -234,7 +234,7 @@ export const HELP_SECTIONS: HelpSectionDto[] = [
                 textKey: 'help.generalCard.gpu',
                 examples: [
                     {rating: Good, value: {kind: Percent, amount: 60}},
-                    {rating: Bad, value: {kind: Percent, amount: 99}},
+                    {rating: Bad, level: BadLevel, value: {kind: Percent, amount: 99}},
                 ],
             },
             {

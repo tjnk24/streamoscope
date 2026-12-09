@@ -177,6 +177,22 @@ export const NO_RECENT_DROPS_STATE: BaseStore = {
     },
 };
 
+export const HEAVY_DROPS_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        view: {
+            ...STATE.stats.view,
+            outputs: {
+                [MAIN_TARGET.key]: {
+                    ...LIVE_VIEW,
+                    dropped: 7,
+                },
+            },
+        },
+    },
+};
+
 export const FIRST_SAMPLE_STATE: BaseStore = {
     ...STATE,
     stats: {

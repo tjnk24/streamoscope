@@ -2,10 +2,16 @@ import {BaseStore} from '__reducers';
 import {HardwareDto} from '__types/bridge';
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
 import {GeneralStatKeyEnum} from '__types/stats/statKeys';
-import {GeneralViewDto, OutputViewDto} from '__types/stats/views';
+import {
+    GeneralViewDto,
+    HealthLevelEnum,
+    OutputViewDto,
+} from '__types/stats/views';
 import {BYTES_IN_GIGABYTE, OFF_OUTPUT_VIEW} from '__utils/consts';
 
 const {Identified, Closed} = ConnectionStatusEnum;
+
+const {Bad} = HealthLevelEnum;
 
 const {
     Fps,
@@ -176,4 +182,44 @@ export const HIDDEN_ROWS_STATE: BaseStore = {
         ...STATE.settings,
         hiddenGeneralStats: [Cpu, Memory, GpuEncoder],
     },
+};
+
+const LIMIT_HARDWARE: HardwareDto = {
+    cpu: {
+        usage: 90,
+    },
+    gpu: {
+        name: 'NVIDIA GeForce RTX 4070 SUPER',
+        usage: 95,
+        encoder: 90,
+        memoryInBytes: 5.3 * BYTES_IN_GIGABYTE,
+        isSharedMemory: false,
+    },
+    systemMemory: {
+        used: 30 * BYTES_IN_GIGABYTE,
+        total: 32 * BYTES_IN_GIGABYTE,
+    },
+};
+
+export const LIMIT_STATE: BaseStore = {
+    ...STATE,
+    stats: {
+        ...STATE.stats,
+        view: {
+            ...STATE.stats.view,
+            general: {
+                ...GENERAL_VIEW,
+                frameTime: 16.7,
+            },
+        },
+        hardware: LIMIT_HARDWARE,
+    },
+};
+
+export const LIMIT_LEVELS: Partial<Record<GeneralStatKeyEnum, HealthLevelEnum>> = {
+    [FrameTime]: Bad,
+    [Cpu]: Bad,
+    [Gpu]: Bad,
+    [GpuEncoder]: Bad,
+    [SystemMemory]: Bad,
 };

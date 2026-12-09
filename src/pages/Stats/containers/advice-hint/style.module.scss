@@ -1,3 +1,5 @@
+@use '__styles/blink';
+
 .trigger {
     white-space: nowrap;
     cursor: help;
@@ -5,7 +7,8 @@
 
 .trigger.highlighted {
     color: var(--ant-color-error-text);
-    animation: advice-blink 0.5s ease-in-out 12 alternate;
+
+    @include blink.blink;
 }
 
 .trigger.highlighted * {
@@ -15,22 +18,6 @@
 .icon {
     margin-inline-end: var(--ant-margin-xs);
     color: var(--ant-color-error);
-}
-
-@keyframes advice-blink {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0.3;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .trigger.highlighted {
-        animation: none;
-    }
 }
 
 .tooltip .whatToDo {

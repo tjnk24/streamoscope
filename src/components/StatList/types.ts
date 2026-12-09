@@ -9,6 +9,7 @@ export type StatItemDto<ItemKey extends string = string> = {
     hint?: string;
     helpKey?: StatKey;
     level?: HealthLevelEnum;
+    isBadBlinking?: boolean;
     value: ReactNode;
 };
 

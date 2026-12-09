@@ -23,6 +23,8 @@ import {
     CLOSED_STATE,
     GENERAL_VIEW,
     HIDDEN_ROWS_STATE,
+    LIMIT_LEVELS,
+    LIMIT_STATE,
     MARKUP_TAG_PATTERN,
     OBS_CARD_VALUES,
     ONE_STREAM_KEYS,
@@ -37,6 +39,7 @@ const {Warn, Bad} = HealthLevelEnum;
 
 const {
     Fps,
+    FrameTime,
     Gpu,
     TotalBitrate,
 } = GeneralStatKeyEnum;
@@ -93,6 +96,29 @@ describe('useItems', () => {
         storeState.mockReturnValue(state);
 
         expect(useItems().find(({key}) => key === Fps)?.level).toBe(level);
+    });
+
+    it.each([
+        ['the usual load', STATE, {}],
+        ['loads at their limits', LIMIT_STATE, LIMIT_LEVELS],
+    ])('marks the rows red for %s', (_name, state, levels) => {
+        storeState.mockReturnValue(state);
+
+        const levelEntries = useItems()
+            .filter(({level}) => level)
+            .map(({key, level}) => [key, level]);
+
+        expect(Object.fromEntries(levelEntries)).toEqual(levels);
+    });
+
+    it('blinks only the frame time among the red rows', () => {
+        storeState.mockReturnValue(LIMIT_STATE);
+
+        const blinkingKeys = useItems()
+            .filter(({isBadBlinking}) => isBadBlinking)
+            .map(({key}) => key);
+
+        expect(blinkingKeys).toEqual([FrameTime]);
     });
 
     it('leaves out the total upload with one stream and the computer rows without the bridge', () => {

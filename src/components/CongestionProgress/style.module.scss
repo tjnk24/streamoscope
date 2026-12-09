@@ -1,3 +1,7 @@
 .progress .track {
     transition: none;
 }
+
+.progress .badIndicator {
+    color: var(--ant-color-error-text);
+}

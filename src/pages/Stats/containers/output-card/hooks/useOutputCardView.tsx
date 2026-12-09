@@ -13,6 +13,7 @@ import {AdviceEnum, HealthLevelEnum} from '__types/stats/views';
 import {StreamTargetDto} from '__types/targets';
 import {ensureContrast} from '__utils/appearance/colors/ensureContrast';
 import {
+    BAD_DROP_SHARE,
     GRAPHIC_MIN_CONTRAST,
     HEALTH_TAGS,
     OFF_OUTPUT_VIEW,
@@ -30,7 +31,11 @@ import style from '../style.module.scss';
 import {OutputCardViewDto} from '../types';
 import {getTargetSource} from '../utils/getTargetSource';
 
-const {Off, Warn} = HealthLevelEnum;
+const {
+    Off,
+    Warn,
+    Bad,
+} = HealthLevelEnum;
 
 const {
     Reconnecting,
@@ -90,6 +95,8 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
 
     const valueLevel = isLive ? undefined : Off;
 
+    const droppedLevel = isLive && total > 0 && dropped / total >= BAD_DROP_SHARE ? Bad : valueLevel;
+
     const source = getTargetSource(target);
 
     const recentValue = recentDropped > 0
@@ -123,7 +130,7 @@ export const useOutputCardView = (target: StreamTargetDto): OutputCardViewDto =>
             label: t('stats.dropped'),
             hint: t('stats.hints.dropped'),
             helpKey: Dropped,
-            level: valueLevel,
+            level: droppedLevel,
             value: isLive ? `${formatNumber(dropped)} (${formatPercent(dropped, total)})` : '—',
         },
         {

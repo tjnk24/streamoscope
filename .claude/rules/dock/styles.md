@@ -14,6 +14,7 @@ paths:
 - **`ConfigProvider` в `CorePage` - с локалью.** Образец тоста - `main-layout/hooks/useUpdatedToast`, образец загрузки - `ReleaseNotesModal`.
 - **Исключение из «сначала antd» - значения строк статистики** (`StatList`, `LagValue`; решение пользователя): `span` с классом цвета из переменной темы (`var(--ant-color-success-text)`, `var(--ant-color-text-description)`), а не `Typography.Text`. Они перерисовываются каждую секунду, а `Typography.Text` на каждую ячейку - десятки хуков; почему - `docs/internals/dock.md`, «Перерисовка раз в секунду».
 - **Модалки - только `EnhancedModal`** (`__components/EnhancedModal`, решение пользователя: текст в окнах крупнее): antd `Modal` с темой без `compactAlgorithm`, поэтому шрифт в окне на ступень больше, чем в панели. antd `Modal` напрямую не используем.
+- **Общие миксины SCSS - `src/styles`** (мигание красного - `_blink.scss`), подключаются алиасом: `@use '__styles/blink';`, а не относительным путём. Алиас - в `paths` у `tsconfig.app.json`, как остальные: sass-loader ищет файлы тем же поиском Rspack.
 - **Инлайн-стили `useSortable`** - только у `SortableCard`.
 - **Тема собирается из цветов темы OBS** (`utils/appearance/buildTheme.ts`, постоянная часть и запасные палитры - `utils/theme.ts`; как - `docs/internals/dock.md`, «Тема из OBS»).
 - **Смесь для ховера** - в `token` `buildTheme`, доля - `HOVER_WEIGHT`.

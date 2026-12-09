@@ -1,3 +1,5 @@
+@use '__styles/blink';
+
 .list {
     display: grid;
     gap: var(--ant-padding-xs) var(--ant-padding-xl);
@@ -42,6 +44,10 @@
 
 .bad {
     color: var(--ant-color-error-text);
+}
+
+.bad.blinking {
+    @include blink.blink;
 }
 
 .off {

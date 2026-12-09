@@ -35,6 +35,7 @@ const StatList = ({items, secondColumnStart}: Props) => {
                         hint,
                         helpKey,
                         level,
+                        isBadBlinking,
                         value,
                     }) => ({
                         key,
@@ -46,7 +47,7 @@ const StatList = ({items, secondColumnStart}: Props) => {
                             />
                         ),
                         children: (
-                            <span className={level && LEVEL_CLASS_NAMES[level]}>
+                            <span className={cn(level && LEVEL_CLASS_NAMES[level], {[style.blinking]: isBadBlinking})}>
                                 {value}
                             </span>
                         ),

@@ -26,6 +26,7 @@
             "__selectors/*": ["./src/selectors/*"],
             "__services/*": ["./src/services/*"],
             "__store": ["./src/store.ts"],
+            "__styles/*": ["./src/styles/*"],
             "__tests/*": ["./src/tests/*"],
             "__types/*": ["./src/types/*"],
             "__utils/*": ["./src/utils/*"],

@@ -1,3 +1,11 @@
+@use '__styles/blink';
+
 .recentLag {
     color: var(--ant-color-warning-text);
+}
+
+.recentLagBad {
+    color: var(--ant-color-error-text);
+
+    @include blink.blink;
 }

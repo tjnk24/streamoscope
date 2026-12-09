@@ -47,7 +47,7 @@ Running multiple streams from one OBS instance? You shouldn't have to open a sep
 
 - 📺 **All your streams, side by side.** See native OBS and third-party streaming outputs together, even when different plugins started them.
 - 📈 **Live stats per output.** Check bitrate, recent bitrate history, dropped network frames, connection status, uptime and congestion without switching panels.
-- 🆘 **Tells you what to try.** When a stream struggles, a red icon marks the row in trouble, and **What to do?** lists the fixes, naming OBS settings the way your OBS does.
+- 🆘 **Tells you what to try.** When a stream struggles, a red icon marks the row in trouble, and **What to do?** lists the fixes, naming OBS settings the way your OBS does. CPU, GPU, memory and the other rows turn red at their limits too.
 - 🔌 **No plugin-specific setup.** StreamoScope is a monitor, not another multistream manager.
 - 🧩 **Built into OBS.** A dock that stays where you work and adapts from a narrow column to a wide panel.
 - 🩺 **Bonus: OBS and PC health.** Keep an eye on performance problems beyond your network connection.

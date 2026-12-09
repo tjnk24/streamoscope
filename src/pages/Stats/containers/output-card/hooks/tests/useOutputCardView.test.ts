@@ -14,6 +14,7 @@ import {
 import type {Props as CongestionProgressProps} from '__components/CongestionProgress/types';
 import {storeState} from '__tests/mocks/reactRedux';
 import {OutputStatKeyEnum} from '__types/stats/statKeys';
+import {HealthLevelEnum} from '__types/stats/views';
 
 import {useOutputCardView} from '../useOutputCardView';
 
@@ -22,6 +23,7 @@ import {
     CLOSED_STATE,
     CLOSED_VALUES,
     FIRST_SAMPLE_STATE,
+    HEAVY_DROPS_STATE,
     HIDDEN_CARD_STATE,
     HIDDEN_ROWS_STATE,
     HIDDEN_ROWS_VIEW,
@@ -41,6 +43,7 @@ import {
 const {
     Source,
     Timecode,
+    Dropped,
     Recent,
     Congestion,
 } = OutputStatKeyEnum;
@@ -111,6 +114,17 @@ describe('useOutputCardView', () => {
 
         expect(renderToStaticMarkup(createElement(Fragment, null, recentItem?.value))).toBe('0');
         expect(view.statusKey).toBe('stats.statuses.ok');
+    });
+
+    it.each([
+        ['under 1% of all frames', STATE, undefined],
+        ['1% of all frames or more', HEAVY_DROPS_STATE, HealthLevelEnum.Bad],
+    ])('colours the dropped frames of the whole stream %s', (_name, state, level) => {
+        storeState.mockReturnValue(state);
+
+        const view = useOutputCardView(MAIN_TARGET);
+
+        expect(view.items.find(({key}) => key === Dropped)?.level).toBe(level);
     });
 
     it('shows the bitrate as loading until the second sample', () => {
