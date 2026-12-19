@@ -14,6 +14,7 @@ import {MAIN_OUTPUT_NAMES, MAIN_TARGET_KEY} from '__utils/consts';
 import {findResponseData} from '__utils/requests/results/findResponseData';
 
 import {detectPlatform} from '../detectPlatform';
+import {isStreamOutput} from '../isStreamOutput';
 
 import {buildIdentifiedTargets} from './buildIdentifiedTargets';
 import {buildNamedTarget} from './buildNamedTarget';
@@ -57,7 +58,7 @@ export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[
     };
 
     const pluginOutputNames = outputs
-        .filter(({outputName, outputFlags}) => outputFlags?.OBS_OUTPUT_SERVICE && !MAIN_OUTPUT_NAMES.includes(outputName))
+        .filter(output => isStreamOutput(output) && !MAIN_OUTPUT_NAMES.includes(output.outputName))
         .map(({outputName}) => outputName);
 
     const counts = countBy(pluginOutputNames);

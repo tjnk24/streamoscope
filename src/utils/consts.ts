@@ -153,6 +153,7 @@ export const MAIN_OUTPUT_NAMES: string[] = ['adv_stream', 'simple_stream'];
 export const PLUGIN_OUTPUT_NAMES: Record<string, string> = {
     'multi-output': 'multi-rtmp',
 };
+export const TEMPORARY_OUTPUT_NAME_PATTERN = /^tmp_output_/;
 
 export const BRIDGE_SCRIPT_NAME = 'streamoscope-bridge.lua';
 export const BRIDGE_PARAMETER: ProfileParameterKeyDto = {

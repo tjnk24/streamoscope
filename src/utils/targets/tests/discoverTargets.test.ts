@@ -28,6 +28,7 @@ import {
     SAME_NAME_PLUGINS,
     SAME_NAME_TARGET,
     SERVICE_PAIR,
+    SETTINGS_DIALOG_PAIRS,
     STARTED_TARGET_KEYS,
     STARTED_TARGET_PAIRS,
     MAIN_KEY_WARNING_NOTE_KEYS,
@@ -88,6 +89,13 @@ describe('discoverTargets', () => {
             }));
 
         expect(plugins).toEqual(CONFIGURED_PLUGINS);
+    });
+
+    it('adds no card for the temporary output of the obs-multi-rtmp settings dialog', () => {
+        const keysWithoutDialog = discoverTargets(CONFIGURED_PAIRS)?.map(({key}) => key);
+        const keysWithDialog = discoverTargets(SETTINGS_DIALOG_PAIRS)?.map(({key}) => key);
+
+        expect(keysWithDialog).toEqual(keysWithoutDialog);
     });
 
     it('fills the card of a target from its started output', () => {

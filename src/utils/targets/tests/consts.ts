@@ -155,6 +155,25 @@ export const PLUGIN_STREAM_PAIR: RequestResultPairDto = {
     },
 };
 
+const SETTINGS_DIALOG_OUTPUT: ObsOutputListItemDto = {
+    ...MAIN_STREAM_OUTPUT,
+    outputName: 'tmp_output_123456789',
+};
+
+export const SETTINGS_DIALOG_PAIR: RequestResultPairDto = {
+    request: OUTPUT_LIST_REQUEST,
+    result: {
+        requestType: 'GetOutputList',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            outputs: [
+                VIRTUAL_CAMERA_OUTPUT,
+                SETTINGS_DIALOG_OUTPUT,
+            ],
+        },
+    },
+};
+
 const BRIDGE_UPDATED_AT = 1800000000;
 
 export const BRIDGE_NOW_MS = (BRIDGE_UPDATED_AT + 1) * 1000;
@@ -477,6 +496,12 @@ export const FEWER_OUTPUTS_PAIRS: RequestResultPairDto[] = [
 export const CONFIGURED_PAIRS: RequestResultPairDto[] = [
     SERVICE_PAIR,
     OFFLINE_OUTPUTS_PAIR,
+    CONFIGURED_BRIDGE_PAIR,
+];
+
+export const SETTINGS_DIALOG_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    SETTINGS_DIALOG_PAIR,
     CONFIGURED_BRIDGE_PAIR,
 ];
 
