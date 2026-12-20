@@ -149,6 +149,10 @@ en.UninstallSetupRunning=StreamoScope setup is running. Wait for it to finish an
 en.UninstallFilesOnly=Delete only the files and leave the dock and the script in the OBS settings?
 en.UninstallFailed=The dock and the script could not be removed from OBS automatically. Remove the dock in Docks and the script in Tools → Scripts.
 en.Details=Details:
+en.ObsDirectoryCaption=Select OBS Folder
+en.ObsDirectoryDescription=Which OBS should StreamoScope be added to?
+en.ObsDirectoryNote=Setup will add the StreamoScope dock and script to the OBS in the following folder. Using a portable copy of OBS? Choose its folder.
+en.ObsNotFound=OBS was not found in this folder: there is no bin\64bit\obs64.exe in it. Continue anyway?%n%nIf you do, setup tries to find OBS on its own.
 
 ru.ConfiguringObs=Настройка OBS...
 ru.ObsRunning=OBS запущен. Закройте OBS и повторите попытку.%n%nЕсли отменить, установка завершится без настройки OBS.
@@ -164,6 +168,10 @@ ru.UninstallSetupRunning=Идёт установка StreamoScope. Дождит�
 ru.UninstallFilesOnly=Удалить только файлы, а панель и скрипт оставить в настройках OBS?
 ru.UninstallFailed=Не удалось убрать панель и скрипт из OBS автоматически. Удалите панель в меню Док-панели, а скрипт — в Сервис → Скрипты.
 ru.Details=Подробности:
+ru.ObsDirectoryCaption=Выбор папки OBS
+ru.ObsDirectoryDescription=В какой OBS добавить StreamoScope?
+ru.ObsDirectoryNote=Установка добавит панель и скрипт StreamoScope в OBS из этой папки. Пользуетесь портативной версией OBS? Выберите её папку.
+ru.ObsNotFound=В этой папке нет OBS: в ней не найден bin\64bit\obs64.exe. Всё равно продолжить?%n%nЕсли да, установка попробует найти OBS сама.
 
 es.ConfiguringObs=Configurando OBS...
 es.ObsRunning=OBS está abierto. Cierre OBS y vuelva a intentarlo.%n%nSi cancela, la instalación terminará sin configurar OBS.
@@ -179,6 +187,10 @@ es.UninstallSetupRunning=La instalación de StreamoScope está en curso. Espere 
 es.UninstallFilesOnly=¿Eliminar solo los archivos y dejar el panel y el script en la configuración de OBS?
 es.UninstallFailed=No se pudieron quitar el panel y el script de OBS automáticamente. Quite el panel en Paneles y el script en Herramientas → Scripts.
 es.Details=Detalles:
+es.ObsDirectoryCaption=Seleccione la carpeta de OBS
+es.ObsDirectoryDescription=¿A qué OBS se debe añadir StreamoScope?
+es.ObsDirectoryNote=El instalador añadirá el panel y el script de StreamoScope al OBS de la siguiente carpeta. ¿Usa una copia portable de OBS? Elija su carpeta.
+es.ObsNotFound=No se encontró OBS en esta carpeta: no contiene bin\64bit\obs64.exe. ¿Continuar de todos modos?%n%nSi continúa, el instalador intentará encontrar OBS por sí mismo.
 
 de.ConfiguringObs=OBS wird eingerichtet...
 de.ObsRunning=OBS ist geöffnet. Schließen Sie OBS und versuchen Sie es erneut.%n%nBeim Abbrechen wird das Setup ohne Einrichtung von OBS beendet.
@@ -194,6 +206,10 @@ de.UninstallSetupRunning=Das Setup von StreamoScope läuft gerade. Warten Sie, b
 de.UninstallFilesOnly=Nur die Dateien löschen und Dock und Skript in den OBS-Einstellungen lassen?
 de.UninstallFailed=Dock und Skript konnten nicht automatisch aus OBS entfernt werden. Entfernen Sie das Dock unter Docks und das Skript unter Werkzeuge → Skripte.
 de.Details=Details:
+de.ObsDirectoryCaption=OBS-Ordner auswählen
+de.ObsDirectoryDescription=Zu welchem OBS soll StreamoScope hinzugefügt werden?
+de.ObsDirectoryNote=Das Setup fügt Dock und Skript von StreamoScope zu OBS im folgenden Ordner hinzu. Sie nutzen eine portable Version von OBS? Wählen Sie deren Ordner.
+de.ObsNotFound=In diesem Ordner wurde OBS nicht gefunden: bin\64bit\obs64.exe fehlt. Trotzdem fortfahren?%n%nDann versucht das Setup, OBS selbst zu finden.
 
 ptbr.ConfiguringObs=Configurando o OBS...
 ptbr.ObsRunning=O OBS está aberto. Feche o OBS e tente novamente.%n%nSe cancelar, a instalação terminará sem configurar o OBS.
@@ -209,6 +225,10 @@ ptbr.UninstallSetupRunning=A instalação do StreamoScope está em andamento. Ag
 ptbr.UninstallFilesOnly=Excluir apenas os arquivos e deixar o painel e o script nas configurações do OBS?
 ptbr.UninstallFailed=Não foi possível remover o painel e o script do OBS automaticamente. Remova o painel em Painéis e o script em Ferramentas → Scripts.
 ptbr.Details=Detalhes:
+ptbr.ObsDirectoryCaption=Selecione a pasta do OBS
+ptbr.ObsDirectoryDescription=A qual OBS o StreamoScope deve ser adicionado?
+ptbr.ObsDirectoryNote=O instalador adicionará o painel e o script do StreamoScope ao OBS da pasta abaixo. Usa uma cópia portátil do OBS? Escolha a pasta dela.
+ptbr.ObsNotFound=O OBS não foi encontrado nesta pasta: não há bin\64bit\obs64.exe nela. Continuar mesmo assim?%n%nSe continuar, o instalador tentará encontrar o OBS sozinho.
 
 uk.ConfiguringObs=Налаштування OBS...
 uk.ObsRunning=OBS запущено. Закрийте OBS і повторіть спробу.%n%nЯкщо скасувати, встановлення завершиться без налаштування OBS.
@@ -224,6 +244,10 @@ uk.UninstallSetupRunning=Іде встановлення StreamoScope. Доче�
 uk.UninstallFilesOnly=Видалити лише файли, а панель і скрипт залишити в налаштуваннях OBS?
 uk.UninstallFailed=Не вдалося прибрати панель і скрипт з OBS автоматично. Видаліть панель у меню Панелі інтерфейсу, а скрипт — в Інструменти → Скрипти.
 uk.Details=Подробиці:
+uk.ObsDirectoryCaption=Вибір папки OBS
+uk.ObsDirectoryDescription=До якого OBS додати StreamoScope?
+uk.ObsDirectoryNote=Встановлення додасть панель і скрипт StreamoScope в OBS з цієї папки. Користуєтеся портативною версією OBS? Виберіть її папку.
+uk.ObsNotFound=У цій папці немає OBS: у ній не знайдено bin\64bit\obs64.exe. Все одно продовжити?%n%nЯкщо так, встановлення спробує знайти OBS саме.
 
 pl.ConfiguringObs=Konfigurowanie OBS...
 pl.ObsRunning=OBS jest uruchomiony. Zamknij OBS i spróbuj ponownie.%n%nJeśli anulujesz, instalacja zakończy się bez konfiguracji OBS.
@@ -239,6 +263,10 @@ pl.UninstallSetupRunning=Trwa instalacja StreamoScope. Poczekaj, aż się skońc
 pl.UninstallFilesOnly=Usunąć tylko pliki, a panel i skrypt zostawić w ustawieniach OBS?
 pl.UninstallFailed=Nie udało się automatycznie usunąć panelu i skryptu z OBS. Usuń panel w menu Panele, a skrypt w Narzędzia → Skrypty.
 pl.Details=Szczegóły:
+pl.ObsDirectoryCaption=Wybierz folder OBS
+pl.ObsDirectoryDescription=Do którego OBS dodać StreamoScope?
+pl.ObsDirectoryNote=Instalator doda panel i skrypt StreamoScope do OBS z poniższego folderu. Używasz przenośnej wersji OBS? Wybierz jej folder.
+pl.ObsNotFound=W tym folderze nie znaleziono OBS: brak w nim bin\64bit\obs64.exe. Kontynuować mimo to?%n%nJeśli tak, instalator spróbuje sam znaleźć OBS.
 
 fr.ConfiguringObs=Configuration d'OBS...
 fr.ObsRunning=OBS est ouvert. Fermez OBS et réessayez.%n%nSi vous annulez, l'installation se terminera sans configurer OBS.
@@ -254,6 +282,10 @@ fr.UninstallSetupRunning=L'installation de StreamoScope est en cours. Attendez q
 fr.UninstallFilesOnly=Supprimer seulement les fichiers et laisser le dock et le script dans les paramètres d'OBS ?
 fr.UninstallFailed=Impossible de retirer automatiquement le dock et le script d'OBS. Retirez le dock dans Docks et le script dans Outils → Scripts.
 fr.Details=Détails :
+fr.ObsDirectoryCaption=Choisir le dossier d'OBS
+fr.ObsDirectoryDescription=À quel OBS ajouter StreamoScope ?
+fr.ObsDirectoryNote=L'installateur ajoutera le dock et le script de StreamoScope à l'OBS du dossier suivant. Vous utilisez une version portable d'OBS ? Choisissez son dossier.
+fr.ObsNotFound=OBS est introuvable dans ce dossier : il ne contient pas bin\64bit\obs64.exe. Continuer quand même ?%n%nSi oui, l'installateur essaiera de trouver OBS lui-même.
 
 ko.ConfiguringObs=OBS 설정 중...
 ko.ObsRunning=OBS가 실행 중입니다. OBS를 닫고 다시 시도하세요.%n%n취소하면 OBS를 설정하지 않고 설치를 마칩니다.
@@ -269,6 +301,10 @@ ko.UninstallSetupRunning=StreamoScope 설치가 진행 중입니다. 끝날 때�
 ko.UninstallFilesOnly=파일만 삭제하고 독과 스크립트는 OBS 설정에 남겨 둘까요?
 ko.UninstallFailed=독과 스크립트를 OBS에서 자동으로 제거하지 못했습니다. 독 메뉴에서 독을, 도구 → 스크립트에서 스크립트를 제거하세요.
 ko.Details=자세한 정보:
+ko.ObsDirectoryCaption=OBS 폴더 선택
+ko.ObsDirectoryDescription=StreamoScope를 어느 OBS에 추가할까요?
+ko.ObsDirectoryNote=설치 프로그램이 아래 폴더의 OBS에 StreamoScope 독과 스크립트를 추가합니다. 포터블 OBS를 사용한다면 그 폴더를 선택하세요.
+ko.ObsNotFound=이 폴더에서 OBS를 찾지 못했습니다. bin\64bit\obs64.exe가 없습니다. 그래도 계속할까요?%n%n계속하면 설치 프로그램이 직접 OBS를 찾아봅니다.
 
 ja.ConfiguringObs=OBSを設定しています...
 ja.ObsRunning=OBSが起動しています。OBSを閉じてから、もう一度試してください。%n%nキャンセルすると、OBSを設定せずにセットアップを終了します。
@@ -284,6 +320,10 @@ ja.UninstallSetupRunning=StreamoScopeのセットアップを実行中です。�
 ja.UninstallFilesOnly=ファイルだけを削除し、ドックとスクリプトはOBSの設定に残しますか？
 ja.UninstallFailed=ドックとスクリプトをOBSから自動で取り除けませんでした。ドックは「ドック」メニューで、スクリプトは ツール → スクリプト で削除してください。
 ja.Details=詳細:
+ja.ObsDirectoryCaption=OBSのフォルダーの選択
+ja.ObsDirectoryDescription=どのOBSにStreamoScopeを追加しますか？
+ja.ObsDirectoryNote=セットアップは、次のフォルダーにあるOBSにStreamoScopeのドックとスクリプトを追加します。ポータブル版のOBSを使っている場合は、そのフォルダーを選んでください。
+ja.ObsNotFound=このフォルダーにOBSが見つかりません（bin\64bit\obs64.exe がありません）。このまま続けますか？%n%n続ける場合、セットアップがOBSを自動で探します。
 
 it.ConfiguringObs=Configurazione di OBS...
 it.ObsRunning=OBS è aperto. Chiudi OBS e riprova.%n%nSe annulli, l'installazione termina senza configurare OBS.
@@ -299,6 +339,10 @@ it.UninstallSetupRunning=L'installazione di StreamoScope è in corso. Aspetta ch
 it.UninstallFilesOnly=Eliminare solo i file e lasciare il pannello e lo script nelle impostazioni di OBS?
 it.UninstallFailed=Non è stato possibile togliere automaticamente il pannello e lo script da OBS. Togli il pannello in Pannelli e lo script in Strumenti → Script.
 it.Details=Dettagli:
+it.ObsDirectoryCaption=Seleziona la cartella di OBS
+it.ObsDirectoryDescription=A quale OBS aggiungere StreamoScope?
+it.ObsDirectoryNote=L'installazione aggiungerà il pannello e lo script di StreamoScope all'OBS della cartella seguente. Usi una copia portable di OBS? Scegli la sua cartella.
+it.ObsNotFound=In questa cartella OBS non c'è: manca bin\64bit\obs64.exe. Continuare comunque?%n%nSe continui, l'installazione proverà a trovare OBS da sola.
 
 nl.ConfiguringObs=OBS instellen...
 nl.ObsRunning=OBS is geopend. Sluit OBS en probeer het opnieuw.%n%nAls je annuleert, rondt de installatie af zonder OBS in te stellen.
@@ -314,6 +358,10 @@ nl.UninstallSetupRunning=De installatie van StreamoScope loopt. Wacht tot die kl
 nl.UninstallFilesOnly=Alleen de bestanden verwijderen en het dock en het script in de instellingen van OBS laten staan?
 nl.UninstallFailed=Het dock en het script konden niet automatisch uit OBS worden verwijderd. Verwijder het dock in Docks en het script in Tools → Scripts.
 nl.Details=Details:
+nl.ObsDirectoryCaption=OBS-map kiezen
+nl.ObsDirectoryDescription=Aan welke OBS moet StreamoScope worden toegevoegd?
+nl.ObsDirectoryNote=De installatie voegt het dock en het script van StreamoScope toe aan de OBS in de volgende map. Gebruik je een draagbare versie van OBS? Kies dan die map.
+nl.ObsNotFound=In deze map staat geen OBS: bin\64bit\obs64.exe ontbreekt. Toch doorgaan?%n%nZo ja, dan probeert de installatie OBS zelf te vinden.
 
 tr.ConfiguringObs=OBS ayarlanıyor...
 tr.ObsRunning=OBS açık. OBS'yi kapatıp yeniden deneyin.%n%nİptal ederseniz kurulum OBS ayarlanmadan tamamlanır.
@@ -329,6 +377,10 @@ tr.UninstallSetupRunning=StreamoScope kurulumu sürüyor. Bitmesini bekleyip yen
 tr.UninstallFilesOnly=Yalnızca dosyalar silinsin, panel ve betik OBS ayarlarında kalsın mı?
 tr.UninstallFailed=Panel ve betik OBS'den otomatik olarak kaldırılamadı. Paneli Paneller menüsünden, betiği Araçlar → Betikler'den kaldırın.
 tr.Details=Ayrıntılar:
+tr.ObsDirectoryCaption=OBS klasörünü seçin
+tr.ObsDirectoryDescription=StreamoScope hangi OBS'ye eklensin?
+tr.ObsDirectoryNote=Kurulum, StreamoScope panelini ve betiğini aşağıdaki klasördeki OBS'ye ekler. Taşınabilir bir OBS kullanıyorsanız onun klasörünü seçin.
+tr.ObsNotFound=Bu klasörde OBS bulunamadı: içinde bin\64bit\obs64.exe yok. Yine de devam edilsin mi?%n%nDevam ederseniz kurulum OBS'yi kendisi bulmaya çalışır.
 
 th.ConfiguringObs=กำลังตั้งค่า OBS...
 th.ObsRunning=OBS เปิดอยู่ ปิด OBS แล้วลองอีกครั้ง%n%nถ้ายกเลิก การติดตั้งจะจบโดยไม่ตั้งค่า OBS
@@ -344,6 +396,10 @@ th.UninstallSetupRunning=การติดตั้ง StreamoScope กำล�
 th.UninstallFilesOnly=ลบเฉพาะไฟล์ และเก็บแผงกับสคริปต์ไว้ในการตั้งค่า OBS ไหม?
 th.UninstallFailed=นำแผงและสคริปต์ออกจาก OBS โดยอัตโนมัติไม่ได้ นำแผงออกในเมนู ถาดงาน และนำสคริปต์ออกใน เครื่องมือ → Scripts
 th.Details=รายละเอียด:
+th.ObsDirectoryCaption=เลือกโฟลเดอร์ OBS
+th.ObsDirectoryDescription=จะเพิ่ม StreamoScope ลงใน OBS ตัวไหน?
+th.ObsDirectoryNote=การติดตั้งจะเพิ่มแผงและสคริปต์ของ StreamoScope ลงใน OBS ในโฟลเดอร์ด้านล่าง ถ้าใช้ OBS แบบพกพา ให้เลือกโฟลเดอร์ของมัน
+th.ObsNotFound=ไม่พบ OBS ในโฟลเดอร์นี้: ไม่มี bin\64bit\obs64.exe อยู่ข้างใน ดำเนินการต่อไหม?%n%nถ้าดำเนินการต่อ การติดตั้งจะลองหา OBS เอง
 
 [Code]
 const
@@ -363,6 +419,9 @@ const
   WaitObjectSignaled = 0;
   WaitTimedOut = 258;
   PeekMessageRemove = $1;
+  ObsRegistryKey = 'SOFTWARE\OBS Studio';
+  ObsExecutable = 'bin\64bit\obs64.exe';
+  ObsDirectoryDataKey = 'ObsDirectory';
 
 type
   TStartupInfo = record
@@ -407,6 +466,8 @@ type
 var
   ObsSetupNote: String;
   ShouldRemoveFromObs: Boolean;
+  ObsDirectoryPage: TInputDirWizardPage;
+  SelectedObsDirectory: String;
 
 function CreateProcess(ApplicationName, CommandLine: String; ProcessAttributes, ThreadAttributes: Longword; InheritHandles: BOOL; CreationFlags, Environment: Longword; CurrentDirectory: String; var StartupInfo: TStartupInfo; var ProcessInformation: TProcessInformation): BOOL;
   external 'CreateProcessW@kernel32.dll stdcall';
@@ -479,6 +540,46 @@ begin
   Result := Text;
 end;
 
+function IsObsDirectory(const Directory: String): Boolean;
+begin
+  Result := (Directory <> '') and FileExists(AddBackslash(Directory) + ObsExecutable);
+end;
+
+function FindObsDirectory: String;
+begin
+  if RegQueryStringValue(HKLM64, ObsRegistryKey, '', Result) and IsObsDirectory(Result) then
+    Exit;
+
+  if RegQueryStringValue(HKLM32, ObsRegistryKey, '', Result) and IsObsDirectory(Result) then
+    Exit;
+
+  if RegQueryStringValue(HKCU, ObsRegistryKey, '', Result) and IsObsDirectory(Result) then
+    Exit;
+
+  Result := '';
+end;
+
+function GetDefaultObsDirectory: String;
+begin
+  Result := GetPreviousData(ObsDirectoryDataKey, '');
+
+  if IsObsDirectory(Result) then
+    Exit;
+
+  Result := FindObsDirectory;
+
+  if Result = '' then
+    Result := ExpandConstant('{commonpf64}\obs-studio');
+end;
+
+function GetObsDirectoryArgument: String;
+begin
+  Result := SelectedObsDirectory;
+
+  if Copy(Result, Length(Result), 1) = '\' then
+    Result := Result + '.';
+end;
+
 function GetConfigureObsPath: String;
 var
   Version: String;
@@ -549,6 +650,10 @@ begin
   ScriptPath := GetConfigureObsPath;
   PowerShellPath := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
   CommandLine := '"' + PowerShellPath + '" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + ScriptPath + '" -Mode ' + Mode + ' -InstallDirectory "' + ExpandConstant('{app}') + '"';
+
+  if SelectedObsDirectory <> '' then
+    CommandLine := CommandLine + ' -ObsDirectory "' + GetObsDirectoryArgument + '"';
+
   StartupInfo.Size := StartupInfoSize;
   StartupInfo.Flags := StartupUseShowWindow;
   StartupInfo.ShowCommand := SW_HIDE;
@@ -607,6 +712,35 @@ begin
   else
     ObsSetupNote := CustomMessage('SetupFailed') + #13#10 + GuideUrl + #13#10#13#10 + CustomMessage('Details') + ' ' + GetLogPath;
   end;
+end;
+
+procedure InitializeWizard;
+begin
+  ObsDirectoryPage := CreateInputDirPage(wpWelcome, CustomMessage('ObsDirectoryCaption'), CustomMessage('ObsDirectoryDescription'), CustomMessage('ObsDirectoryNote'), False, '');
+  ObsDirectoryPage.Add('');
+  ObsDirectoryPage.Values[0] := GetDefaultObsDirectory;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+
+  if CurPageID <> ObsDirectoryPage.ID then
+    Exit;
+
+  SelectedObsDirectory := RemoveBackslashUnlessRoot(Trim(ObsDirectoryPage.Values[0]));
+  Log('OBS folder: ' + SelectedObsDirectory);
+
+  if IsObsDirectory(SelectedObsDirectory) then
+    Exit;
+
+  SelectedObsDirectory := '';
+  Result := SuppressibleMsgBox(CustomMessage('ObsNotFound'), mbConfirmation, MB_YESNO, IDYES) = IDYES;
+end;
+
+procedure RegisterPreviousData(PreviousDataKey: Integer);
+begin
+  SetPreviousData(PreviousDataKey, ObsDirectoryDataKey, SelectedObsDirectory);
 end;
 
 procedure WriteCurrentVersion;

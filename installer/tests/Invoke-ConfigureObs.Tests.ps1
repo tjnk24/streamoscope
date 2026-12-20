@@ -305,8 +305,8 @@ Describe 'Invoke-ConfigureObs' {
         }
     }
 
-    Context 'portable OBS' {
-        It 'finds the config inside the OBS folder' {
+    Context 'OBS folder chosen in the installer' {
+        It 'finds the config inside a portable OBS folder' {
             $fixture = New-ObsFixture -Name 'obs-30'
             $obsDirectory = Join-Path $fixture.Root 'obs-portable'
 
@@ -317,6 +317,26 @@ Describe 'Invoke-ConfigureObs' {
             Test-PortableObs -ObsDirectory $obsDirectory | Should -BeTrue
             Invoke-ConfigureObs -Mode Install -InstallDirectory $fixture.Install -ObsDirectory $obsDirectory -DataDirectory $fixture.Data | Should -Be ([ConfigureObsResult]::Success)
             @(Get-Docks -Path (Join-Path $obsDirectory 'config\obs-studio\global.ini')).Count | Should -Be 2
+        }
+
+        It 'takes the config from APPDATA for an installed OBS folder' {
+            $fixture = New-ObsFixture -Name 'obs-30'
+            $obsDirectory = Join-Path $fixture.Root 'obs-installed'
+            $appData = $env:APPDATA
+
+            New-Item -ItemType Directory -Path $obsDirectory | Out-Null
+
+            try {
+                $env:APPDATA = $fixture.Root
+
+                Test-PortableObs -ObsDirectory $obsDirectory | Should -BeFalse
+                Invoke-ConfigureObs -Mode Install -InstallDirectory $fixture.Install -ObsDirectory $obsDirectory -DataDirectory $fixture.Data | Should -Be ([ConfigureObsResult]::Success)
+            } finally {
+                $env:APPDATA = $appData
+            }
+
+            @(Get-Docks -Path (Join-Path $fixture.Config 'global.ini')).Count | Should -Be 2
+            Test-Path -LiteralPath (Join-Path $obsDirectory 'config') | Should -BeFalse
         }
     }
 }

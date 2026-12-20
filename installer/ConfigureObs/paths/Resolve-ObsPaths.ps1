@@ -6,17 +6,13 @@ function Resolve-ObsPaths {
 
     if ([string]::IsNullOrEmpty($ConfigDirectory)) {
         if ([string]::IsNullOrEmpty($ObsDirectory)) {
-            $installedObs = Find-ObsDirectory
-
-            if (Test-PortableObs -ObsDirectory $installedObs) {
-                $ObsDirectory = $installedObs
-            }
+            $ObsDirectory = Find-ObsDirectory
         }
 
-        $ConfigDirectory = if ([string]::IsNullOrEmpty($ObsDirectory)) {
-            Join-Path $env:APPDATA 'obs-studio'
-        } else {
+        $ConfigDirectory = if (Test-PortableObs -ObsDirectory $ObsDirectory) {
             Join-Path $ObsDirectory 'config\obs-studio'
+        } else {
+            Join-Path $env:APPDATA 'obs-studio'
         }
     }
 

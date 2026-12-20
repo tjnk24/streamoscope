@@ -100,7 +100,7 @@ More on each: [Features in detail](docs/FEATURES.md).
 **You need:** OBS Studio **28+** and **64-bit Windows 10 or 11**.
 
 1. [Download the latest version](https://github.com/tjnk24/streamoscope/releases/download/v0.18.0/streamoscope-setup-0.18.0.exe).
-2. **Close OBS**, then run the installer.
+2. **Close OBS**, then run the installer. It finds OBS on its own; on a portable copy, point it to that folder.
 3. Open OBS. No dock in sight? Go to **Docks → StreamoScope**.
 4. Enter the WebSocket port and password from **Tools → WebSocket Server Settings → Show Connect Info**.
 5. **Done.** Start your streams as usual. StreamoScope picks up whatever OBS can see.

@@ -40,7 +40,7 @@ The portable archive `streamoscope-portable-<version>.zip` is the same install w
 
 ## 📂 What the installer puts where
 
-The installer places files in `%LOCALAPPDATA%\Programs\streamoscope`, configures the dock and the Lua bridge, keeps backups of the OBS files it changes in `%LOCALAPPDATA%\streamoscope\backups` and writes a setup log to `%LOCALAPPDATA%\streamoscope\configure-obs.log`. The log hides your Windows user folder, so you can attach it to an issue as it is; it still names your scene collections and profiles.
+The installer first asks which OBS to set up, with the folder of the OBS it found (or the one you chose last time) already filled in. A portable OBS keeps its settings in its own folder, a regular one in `%APPDATA%\obs-studio`, and the installer goes wherever the chosen copy looks. Then it places files in `%LOCALAPPDATA%\Programs\streamoscope`, configures the dock and the Lua bridge, keeps backups of the OBS files it changes in `%LOCALAPPDATA%\streamoscope\backups` and writes a setup log to `%LOCALAPPDATA%\streamoscope\configure-obs.log`. The log hides your Windows user folder, so you can attach it to an issue as it is; it still names your scene collections and profiles.
 
 ## 🧰 The installer still has a job
 
