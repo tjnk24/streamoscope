@@ -60,11 +60,11 @@
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Network congestion question-circle 3":
-      - cell "Network congestion question-circle 3":
+    - row "Network congestion question-circle 5":
+      - cell "Network congestion question-circle 5":
         - text: ""
         - img "question-circle"
-        - progressbar: 3%
+        - progressbar: 5%
 - img "holder"
 - text: Twitch Main channel Unstable
 - button "Hide card":
@@ -137,11 +137,11 @@
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Network congestion question-circle 5":
-      - cell "Network congestion question-circle 5":
+    - row "Network congestion question-circle 3":
+      - cell "Network congestion question-circle 3":
         - text: ""
         - img "question-circle"
-        - progressbar: 5%
+        - progressbar: 3%
 - img "holder"
 - text: VK Video Live 💩 Live
 - button "Hide card":
@@ -167,11 +167,11 @@
         - text: ""
         - img "question-circle"
         - text: ""
-    - row "Network congestion question-circle 3":
-      - cell "Network congestion question-circle 3":
+    - row "Network congestion question-circle 2":
+      - cell "Network congestion question-circle 2":
         - text: ""
         - img "question-circle"
-        - progressbar: 3%
+        - progressbar: 2%
 - status
 - text: OBS and PC
 - button "Hide card":
@@ -185,8 +185,8 @@
         - text: ""
     - row /FPS \d+\.\d+/:
       - cell /FPS \d+\.\d+/
-    - row "Average time to render frame question-circle 0.8 ms":
-      - cell "Average time to render frame question-circle 0.8 ms":
+    - row "Average time to render frame question-circle 0.9 ms":
+      - cell "Average time to render frame question-circle 0.9 ms":
         - text: ""
         - img "question-circle"
         - text: ""
