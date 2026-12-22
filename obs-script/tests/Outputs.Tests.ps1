@@ -114,6 +114,36 @@ Describe 'Key fingerprint of the main stream' {
     }
 }
 
+Describe 'Congestion of an output that is still connecting' {
+    BeforeAll {
+        $installRoot = Join-Path $script:WorkDirectory 'congestion-app'
+        $dataDirectory = Join-Path $script:WorkDirectory 'congestion-data'
+
+        New-Item -ItemType Directory -Path $dataDirectory -Force | Out-Null
+        Copy-BridgeFiles -TargetDirectory $installRoot
+
+        $env:LOCALAPPDATA = $dataDirectory
+
+        $result = Invoke-LuaSource -Source (Get-BridgeSource -InstallRoot $installRoot -ScenarioFileName 'outputs/congestion.lua')
+
+        $result.IsFailed | Should -BeFalse -Because $result.Text
+
+        $script:Results = ConvertTo-BridgeResults -Text $result.Text
+    }
+
+    It 'passes zero while OBS has no number for it' {
+        $script:Results.connecting | Should -Be '0'
+    }
+
+    It 'passes the number of OBS once the output streams' {
+        $script:Results.streaming | Should -Be '0.25'
+    }
+
+    It 'writes numbers JSON does not have as null' {
+        $script:Results.unwritableNumbers | Should -Be '[null,null,null,0.5]'
+    }
+}
+
 Describe 'Targets of obs-multi-rtmp known before they start' {
     BeforeAll {
         $installRoot = Join-Path $script:WorkDirectory 'configured-app'

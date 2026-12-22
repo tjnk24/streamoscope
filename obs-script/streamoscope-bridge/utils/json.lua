@@ -17,6 +17,12 @@ local function encode_string(value)
 end
 
 local function encode_number(value)
+    local is_writable = value == value and math.abs(value) ~= math.huge
+
+    if not is_writable then
+        return 'null'
+    end
+
     if value == math.floor(value) then
         return string.format(consts.JSON_INTEGER_TEMPLATE, value)
     end

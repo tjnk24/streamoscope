@@ -104,6 +104,8 @@ local function visit_output(self, output)
         local server = read_service_server(self, service)
         local total_frames = self.libobs.obs_output_get_total_frames(output)
         local fingerprint, key_fingerprint = fingerprint_service(self, service, server)
+        local congestion = self.libobs.obs_output_get_congestion(output)
+        local is_congestion_known = congestion == congestion
 
         self.found[#self.found + 1] = {
             name = name,
@@ -115,7 +117,7 @@ local function visit_output(self, output)
             dropped = self.libobs.obs_output_get_frames_dropped(output),
             total_frames = total_frames,
             duration_ms = read_duration_ms(self, output, total_frames),
-            congestion = self.libobs.obs_output_get_congestion(output),
+            congestion = is_congestion_known and congestion or 0,
             is_reconnecting = self.libobs.obs_output_reconnecting(output),
         }
     end
