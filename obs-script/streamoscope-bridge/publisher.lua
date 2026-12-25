@@ -23,8 +23,8 @@ local function describe_update(updater)
 end
 
 local function build_payload(sources)
-    local outputs_read, outputs, sampled_at_ms = pcall(targets.read, sources.stream_outputs)
     local configured_read, configured_targets = pcall(targets.read_configured, sources.multi_rtmp_targets)
+    local outputs_read, outputs, sampled_at_ms = pcall(targets.read, sources.stream_outputs, sources.multi_rtmp_targets)
     local stream_outputs = sources.stream_outputs
 
     return {

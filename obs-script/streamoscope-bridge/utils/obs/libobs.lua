@@ -12,6 +12,10 @@ end
 
 libobs.declare({
     'const char *obs_data_get_string(void *data, const char *name);',
+    'void *obs_data_get_array(void *data, const char *name);',
+    'size_t obs_data_array_count(void *array);',
+    'void *obs_data_array_item(void *array, size_t index);',
+    'void obs_data_array_release(void *array);',
     'void obs_data_release(void *data);',
     'char *obs_frontend_get_current_profile_path(void);',
     'void bfree(void *pointer);',
@@ -32,6 +36,27 @@ function libobs.take_text(library, pointer)
     end
 
     return text
+end
+
+function libobs.each_item(library, data, name, visit)
+    local array = library.obs_data_get_array(data, name)
+
+    if array == nil then
+        return false
+    end
+
+    for item_index = 0, tonumber(library.obs_data_array_count(array)) - 1 do
+        local item = library.obs_data_array_item(array, item_index)
+
+        if item ~= nil then
+            pcall(visit, item)
+            library.obs_data_release(item)
+        end
+    end
+
+    library.obs_data_array_release(array)
+
+    return true
 end
 
 return libobs

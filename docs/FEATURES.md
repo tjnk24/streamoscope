@@ -4,7 +4,7 @@ The short list is in the [main README](../README.md#-what-you-can-see). This pag
 
 ## ⏳ Cards wait for your first stream
 
-Plugins often introduce their streams to OBS only when they start, so until something goes live in this OBS session the dock shows one short note instead of a half-complete set of empty cards. obs-multi-rtmp is the exception: the bridge reads its targets from the profile, so their cards are there from the start, empty and signed with the names you gave them, and the first start fills them. Targets switched off in the plugin get no card. After that, every stream OBS knows about keeps its card while offline: platform, source and place in your order, plus a short note instead of a wall of zeros. Go live again and the same card fills with stats.
+Plugins often introduce their streams to OBS only when they start, so until something goes live in this OBS session the dock shows one short note instead of a half-complete set of empty cards. obs-multi-rtmp is the exception: the bridge reads its targets from the profile, so their cards are there from the start, empty and signed with the names you gave them, and the first start fills them. Targets switched off in the plugin get no card. Edit a target mid-stream (a new server, a new key, New Socket Loop) and it keeps its one card: the running stream carries on there, and the new settings kick in on the next start. After that, every stream OBS knows about keeps its card while offline: platform, source and place in your order, plus a short note instead of a wall of zeros. Go live again and the same card fills with stats.
 
 ## 🔌 OBS drops off, the graph stays
 
@@ -12,7 +12,7 @@ If the dock loses OBS mid-stream (WebSocket hiccup, OBS restarting), the cards s
 
 ## 🪞 One key, two streams
 
-If a plugin target streams with the same key as the main OBS stream, its card says so. Either the platform gets two streams on one key and they trip over each other, or the main stream was copied into the plugin by mistake. Only the keys are compared, so a different server of the same platform doesn't hide the copy (Twitch on **Auto** in OBS, an address typed into the plugin). obs-multi-rtmp targets get the warning before they start, other plugins once they go live. Needs the bridge.
+If a plugin target streams with the same key as the main OBS stream, its card says so. Either the platform gets two streams on one key and they trip over each other, or the main stream was copied into the plugin by mistake. Only the keys are compared, so a different server of the same platform doesn't hide the copy (Twitch on **Auto** in OBS, an address typed into the plugin). Two plugin targets sharing one key get a warning too, on one of the two cards, naming the other. obs-multi-rtmp targets get the warning before they start, other plugins once they go live. Needs the bridge.
 
 ## 🚨 Trouble you can't miss
 
@@ -40,7 +40,7 @@ Got carried away with the scissors? **Reset view settings** at the bottom of **S
 
 The dock knows 27 platforms by name and colour: YouTube, Twitch, Kick, TikTok, Instagram, Facebook, X, Rumble, Steam, Trovo, W.TV, Rutube, VK Video Live, VK Video, OK, Boosty, GoodGame, Telegram, CHZZK, SOOP, Bilibili, niconico, Nimo TV, Picarto, Piczel.tv, Mixcloud and Vaughn Live. Any other destination still gets its card, titled with the service name or server host, and unrecognized plugin outputs can appear as **Plugin**.
 
-VK Video, OK and Boosty share ingest servers. There only the stream key tells them apart, and the dock never reads it. An obs-multi-rtmp target named after one of them (VK, ВК, OK, Boosty and the like) gets that platform. Any other card on those servers asks **Which platform?** right in its header and remembers the answer until its server or key changes; a guess from the target name can be overruled the same way.
+VK Video, OK and Boosty share ingest servers. There only the stream key tells them apart, and the dock never reads it. An obs-multi-rtmp target named after one of them (VK, ВК, OK, Boosty and the like) gets that platform. Any other card on those servers asks **Which platform?** right in its header and remembers the answer until its key changes (outside obs-multi-rtmp, a new server counts too); a guess from the target name can be overruled the same way.
 
 ## 🎨 Dressed like your OBS
 

@@ -1,4 +1,8 @@
-import {CardPlatformDto} from '__types/app/settings';
+import {
+    CardPlatformDto,
+    HiddenCardDto,
+    SettingsDto,
+} from '__types/app/settings';
 import {
     BridgeConfiguredTargetDto,
     BridgeDataDto,
@@ -21,6 +25,7 @@ import type {
     PlatformDto,
     ResolvedPlatformDto,
 } from '__types/targets';
+import {DEFAULT_SETTINGS} from '__utils/consts';
 
 const {TargetTitle, User} = PlatformSourceEnum;
 
@@ -175,8 +180,6 @@ export const SETTINGS_DIALOG_PAIR: RequestResultPairDto = {
 };
 
 const BRIDGE_UPDATED_AT = 1800000000;
-
-export const BRIDGE_NOW_MS = (BRIDGE_UPDATED_AT + 1) * 1000;
 
 const OUTPUT_STATS: BridgeOutputStatsDto = {
     isActive: true,
@@ -439,6 +442,211 @@ const SHORT_CONFIGURED_BRIDGE_PAIR: RequestResultPairDto = {
     },
 };
 
+const TWITCH_TARGET_ID = '1204816325';
+const GOODGAME_TARGET_ID = '1873350946';
+
+const OWNED_TWITCH_OUTPUT: BridgeOutputDto = {
+    ...TWITCH_OUTPUT,
+    targetId: TWITCH_TARGET_ID,
+};
+
+const OWNED_STOPPED_OUTPUT: BridgeOutputDto = {
+    ...OWNED_TWITCH_OUTPUT,
+    stats: {...OUTPUT_STATS, isActive: false},
+};
+
+const OWNED_TWIN_OUTPUT: BridgeOutputDto = {
+    ...TWITCH_OUTPUT,
+    targetId: GOODGAME_TARGET_ID,
+};
+
+const EDITED_TWITCH_TARGET: BridgeConfiguredTargetDto = {
+    id: '8a754522',
+    targetId: TWITCH_TARGET_ID,
+    name: 'multi-output',
+    server: 'rtmp://a.rtmp.youtube.com',
+    title: 'Main channel',
+};
+
+const WAITING_GOODGAME_TARGET: BridgeConfiguredTargetDto = {
+    ...CONFIGURED_TARGETS[1],
+    targetId: GOODGAME_TARGET_ID,
+    title: 'Night show',
+};
+
+const TWIN_TWITCH_TARGET: BridgeConfiguredTargetDto = {
+    ...CONFIGURED_TARGETS[0],
+    targetId: TWITCH_TARGET_ID,
+};
+
+const TWIN_BACKUP_TARGET: BridgeConfiguredTargetDto = {
+    ...CONFIGURED_TARGETS[0],
+    targetId: GOODGAME_TARGET_ID,
+    title: 'Backup',
+};
+
+const EDITED_LIVE_BRIDGE_DATA: BridgeDataDto = {
+    bridgeVersion: 11,
+    updated: BRIDGE_UPDATED_AT,
+    sampledAtMs: 5000,
+    outputs: [OWNED_TWITCH_OUTPUT],
+    configuredTargets: [EDITED_TWITCH_TARGET, WAITING_GOODGAME_TARGET],
+};
+
+const EDITED_STOPPED_BRIDGE_DATA: BridgeDataDto = {
+    ...EDITED_LIVE_BRIDGE_DATA,
+    outputs: [OWNED_STOPPED_OUTPUT],
+};
+
+const DISABLED_STOPPED_BRIDGE_DATA: BridgeDataDto = {
+    ...EDITED_STOPPED_BRIDGE_DATA,
+    configuredTargets: [WAITING_GOODGAME_TARGET],
+};
+
+const DISABLED_STOPPING_BRIDGE_DATA: BridgeDataDto = {
+    ...EDITED_LIVE_BRIDGE_DATA,
+    configuredTargets: [WAITING_GOODGAME_TARGET],
+};
+
+const TWINS_BRIDGE_DATA: BridgeDataDto = {
+    ...EDITED_LIVE_BRIDGE_DATA,
+    outputs: [OWNED_TWITCH_OUTPUT, OWNED_TWIN_OUTPUT],
+    configuredTargets: [TWIN_TWITCH_TARGET, TWIN_BACKUP_TARGET],
+};
+
+const EDITED_LIVE_BRIDGE_PAIR: RequestResultPairDto = {
+    request: {requestType: 'GetProfileParameter'},
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(EDITED_LIVE_BRIDGE_DATA),
+        },
+    },
+};
+
+const EDITED_STOPPED_BRIDGE_PAIR: RequestResultPairDto = {
+    request: {requestType: 'GetProfileParameter'},
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(EDITED_STOPPED_BRIDGE_DATA),
+        },
+    },
+};
+
+const DISABLED_STOPPED_BRIDGE_PAIR: RequestResultPairDto = {
+    request: {requestType: 'GetProfileParameter'},
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(DISABLED_STOPPED_BRIDGE_DATA),
+        },
+    },
+};
+
+const DISABLED_STOPPING_BRIDGE_PAIR: RequestResultPairDto = {
+    request: {requestType: 'GetProfileParameter'},
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(DISABLED_STOPPING_BRIDGE_DATA),
+        },
+    },
+};
+
+const TWINS_BRIDGE_PAIR: RequestResultPairDto = {
+    request: {requestType: 'GetProfileParameter'},
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(TWINS_BRIDGE_DATA),
+        },
+    },
+};
+
+export const EDITED_LIVE_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    PLUGIN_STREAM_PAIR,
+    EDITED_LIVE_BRIDGE_PAIR,
+];
+
+export const EDITED_STOPPED_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    PLUGIN_STREAM_PAIR,
+    EDITED_STOPPED_BRIDGE_PAIR,
+];
+
+export const DISABLED_STOPPED_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    PLUGIN_STREAM_PAIR,
+    DISABLED_STOPPED_BRIDGE_PAIR,
+];
+
+export const DISABLED_STOPPING_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    PLUGIN_STREAM_PAIR,
+    DISABLED_STOPPING_BRIDGE_PAIR,
+];
+
+export const TWINS_PAIRS: RequestResultPairDto[] = [
+    SERVICE_PAIR,
+    THREE_PLUGIN_OUTPUTS_PAIR,
+    TWINS_BRIDGE_PAIR,
+];
+
+const WAITING_GOODGAME_CARD: Partial<StreamTargetDto> = {
+    key: `plugin:${GOODGAME_TARGET_ID}`,
+    outputId: 'a3f91c07',
+    targetTitle: 'Night show',
+};
+
+export const EDITED_LIVE_CARDS: Partial<StreamTargetDto>[] = [
+    WAITING_GOODGAME_CARD,
+    {
+        key: `plugin:${TWITCH_TARGET_ID}`,
+        outputId: 'b7c20e11',
+        targetTitle: 'Main channel',
+    },
+];
+
+export const EDITED_STOPPED_CARDS: Partial<StreamTargetDto>[] = [
+    WAITING_GOODGAME_CARD,
+    {
+        key: `plugin:${TWITCH_TARGET_ID}`,
+        outputId: '8a754522',
+        targetTitle: 'Main channel',
+    },
+];
+
+export const DISABLED_STOPPED_CARDS: Partial<StreamTargetDto>[] = [WAITING_GOODGAME_CARD];
+
+export const DISABLED_STOPPING_CARDS: Partial<StreamTargetDto>[] = [
+    WAITING_GOODGAME_CARD,
+    {
+        key: `plugin:${TWITCH_TARGET_ID}`,
+        outputId: 'b7c20e11',
+        targetTitle: null,
+    },
+];
+
+export const TWIN_CARDS: Partial<StreamTargetDto>[] = [
+    {
+        key: `plugin:${TWITCH_TARGET_ID}`,
+        outputId: 'b7c20e11',
+        targetTitle: 'Main channel',
+    },
+    {
+        key: `plugin:${GOODGAME_TARGET_ID}`,
+        outputId: 'b7c20e11',
+        targetTitle: 'Backup',
+    },
+];
+
 export const SHARED_PLATFORM_CHOICES: string[] = ['VK Видео', 'OK', 'Boosty'];
 
 export const SHARED_TARGET: StreamTargetDto = {
@@ -655,3 +863,83 @@ export const MAIN_KEY_WARNING_NOTE_KEYS = [
 ];
 
 export const CHOSEN_BOOSTY_SELECTION: Partial<ResolvedPlatformDto> = {selected: 'Boosty', source: PlatformSourceEnum.User};
+
+export const OWNED_SHARED_TARGET: StreamTargetDto = {
+    ...SHARED_TARGET,
+    key: `plugin:${GOODGAME_TARGET_ID}`,
+};
+
+export const OWNED_TWIN_TARGET: StreamTargetDto = {
+    ...SHARED_TARGET,
+    key: `plugin:${TWITCH_TARGET_ID}`,
+};
+
+const HIDDEN_SHARED_CARD: HiddenCardDto = {
+    key: SHARED_TARGET.key,
+    title: 'VK/OK/Boosty',
+    targetTitle: 'Night show',
+    origin: OutputOriginEnum.Plugin,
+};
+
+export const ORDER_SETTINGS: SettingsDto = {
+    ...DEFAULT_SETTINGS,
+    cardOrder: ['main', SHARED_TARGET.key],
+};
+
+export const HIDDEN_SETTINGS: SettingsDto = {
+    ...DEFAULT_SETTINGS,
+    hiddenCards: [HIDDEN_SHARED_CARD],
+};
+
+export const PLATFORM_SETTINGS: SettingsDto = {
+    ...DEFAULT_SETTINGS,
+    cardPlatforms: BOOSTY_CARD_PLATFORMS,
+};
+
+export const SHARED_CARD_RENAMES: Record<string, string> = {[SHARED_TARGET.key]: OWNED_SHARED_TARGET.key};
+
+export const SHARED_KEY_ID = 'c4d8e2f1';
+
+const NAMELESS_TWITCH_TARGET: StreamTargetDto = {
+    ...DETECTED_TWITCH_TARGET,
+    key: `plugin:${TWITCH_TARGET_ID}`,
+    targetTitle: null,
+};
+
+const OTHER_KEY_TARGET: StreamTargetDto = {
+    ...CHANGED_KEY_TARGET,
+    key: 'plugin:other-key',
+};
+
+const NO_KEY_TARGET: StreamTargetDto = {
+    ...SHARED_TARGET,
+    key: 'plugin:no-key',
+    keyId: null,
+};
+
+const SECOND_NO_KEY_TARGET: StreamTargetDto = {
+    ...NO_KEY_TARGET,
+    key: 'plugin:second-no-key',
+};
+
+export const SHARED_KEY_TARGETS: StreamTargetDto[] = [
+    SHARED_TARGET,
+    NAMELESS_TWITCH_TARGET,
+    OTHER_KEY_TARGET,
+    NO_KEY_TARGET,
+    SECOND_NO_KEY_TARGET,
+];
+
+const NIGHT_SHOW_KEY_NOTE: NoteDto = {
+    textKey: 'stats.sameKeyAsTarget',
+    values: {name: 'Night show'},
+    type: 'warning',
+};
+
+export const SHARED_KEY_NOTES: NoteDto[][] = [
+    [],
+    [NIGHT_SHOW_KEY_NOTE],
+    [],
+    [],
+    [],
+];

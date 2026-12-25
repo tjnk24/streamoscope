@@ -1,7 +1,10 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import isPlainObject from 'lodash/isPlainObject';
+import mapKeys from 'lodash/mapKeys';
 import omit from 'lodash/omit';
 import pick from 'lodash/pick';
+import uniq from 'lodash/uniq';
+import uniqBy from 'lodash/uniqBy';
 
 import {storageService} from '__services/storageService';
 import {
@@ -66,6 +69,13 @@ const slice = createSlice({
         },
         resetCardPlatform: (state, {payload}: PayloadAction<string>) => {
             state.cardPlatforms = isPlainObject(state.cardPlatforms) ? omit(state.cardPlatforms, payload) : {};
+        },
+        renameCards: (state, {payload}: PayloadAction<Record<string, string>>) => {
+            const renamedCards = state.hiddenCards.map(card => ({...card, key: payload[card.key] ?? card.key}));
+
+            state.cardOrder = uniq(state.cardOrder.map(key => payload[key] ?? key));
+            state.hiddenCards = uniqBy(renamedCards, 'key');
+            state.cardPlatforms = isPlainObject(state.cardPlatforms) ? mapKeys(state.cardPlatforms, (_platform, key) => payload[key] ?? key) : {};
         },
         setHiddenOutputStats: (state, {payload}: PayloadAction<OutputStatKeyEnum[]>) => {
             state.hiddenOutputStats = payload;

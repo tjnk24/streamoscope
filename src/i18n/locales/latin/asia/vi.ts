@@ -122,6 +122,7 @@ export const vi: TranslationDto = {
         graphWaiting: 'Biểu đồ sẽ hiện khi bắt đầu phát',
         sameOutputName: 'Plugin có {{count}} luồng cùng tên “{{name}}”, nên chỉ một luồng có thống kê. Khi có script cầu nối, mỗi luồng sẽ có thẻ riêng.',
         sameKeyAsMain: 'Khóa của luồng này đã được luồng chính của OBS sử dụng. Hãy xóa luồng này trong plugin hoặc đổi khóa của nó.',
+        sameKeyAsTarget: 'Khóa của luồng này trùng với khóa của “{{name}}”. Hãy xóa một trong số đó trong plugin hoặc đổi khóa của nó.',
         mainFallbackTitle: 'Luồng',
         unknownPlatform: 'Nền tảng không rõ',
         choosePlatform: 'Nền tảng nào?',

@@ -27,6 +27,8 @@ local function define_types()
         uint64_t os_gettime_ns(void);
         void *obs_service_get_ref(void *service);
         void obs_service_release(void *service);
+        void *obs_output_get_weak_output(void *output);
+        void obs_weak_output_release(void *weak);
     ]])
     pcall(ffi.cdef, 'void *obs_frontend_get_streaming_service(void);')
 end
@@ -91,6 +93,34 @@ local function read_duration_ms(self, output, total_frames)
     return math.floor(total_frames * frame_time_ns / consts.NANOSECONDS_PER_MILLISECOND)
 end
 
+local function take_handle(self, output)
+    local weak_output = self.libobs.obs_output_get_weak_output(output)
+
+    if weak_output == nil then
+        return nil
+    end
+
+    local handle = tonumber(ffi.cast('uintptr_t', weak_output))
+
+    if self.weak_outputs[handle] ~= nil then
+        self.libobs.obs_weak_output_release(weak_output)
+    end
+
+    self.weak_outputs[handle] = weak_output
+    self.seen_handles[handle] = true
+
+    return handle
+end
+
+local function release_handles(self, kept_handles)
+    for handle, weak_output in pairs(self.weak_outputs) do
+        if not kept_handles[handle] then
+            self.libobs.obs_weak_output_release(weak_output)
+            self.weak_outputs[handle] = nil
+        end
+    end
+end
+
 local function visit_output(self, output)
     local service = self.libobs.obs_output_get_service(output)
 
@@ -108,6 +138,7 @@ local function visit_output(self, output)
         local is_congestion_known = congestion == congestion
 
         self.found[#self.found + 1] = {
+            handle = take_handle(self, output),
             name = name,
             server = server,
             id = fingerprint,
@@ -124,7 +155,11 @@ local function visit_output(self, output)
 end
 
 function StreamOutputs.new()
-    local self = setmetatable({found = {}}, StreamOutputs)
+    local self = setmetatable({
+        found = {},
+        seen_handles = {},
+        weak_outputs = {},
+    }, StreamOutputs)
 
     define_types()
 
@@ -151,6 +186,7 @@ end
 function StreamOutputs:close()
     if self.visit ~= nil then
         self.visit:free()
+        release_handles(self, {})
     end
 
     if self.fingerprint ~= nil then
@@ -168,7 +204,9 @@ function StreamOutputs:read()
     end
 
     self.found = {}
+    self.seen_handles = {}
     self.libobs.obs_enum_outputs(self.visit, nil)
+    release_handles(self, self.seen_handles)
 
     return self.found, math.floor(tonumber(self.libobs.os_gettime_ns()) / consts.NANOSECONDS_PER_MILLISECOND)
 end

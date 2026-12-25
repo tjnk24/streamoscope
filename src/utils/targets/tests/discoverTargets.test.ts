@@ -1,18 +1,22 @@
 import {
-    afterAll,
-    beforeAll,
     describe,
     expect,
     it,
-    vi,
 } from 'vitest';
 
 import {discoverTargets} from '../discoverTargets';
 
 import {
-    BRIDGE_NOW_MS,
     CONFIGURED_PAIRS,
     CONFIGURED_PLUGINS,
+    DISABLED_STOPPED_CARDS,
+    DISABLED_STOPPED_PAIRS,
+    DISABLED_STOPPING_CARDS,
+    DISABLED_STOPPING_PAIRS,
+    EDITED_LIVE_CARDS,
+    EDITED_LIVE_PAIRS,
+    EDITED_STOPPED_CARDS,
+    EDITED_STOPPED_PAIRS,
     FEWER_OUTPUTS_BY_NAME_PAIRS,
     FEWER_OUTPUTS_PAIRS,
     MAIN_KEY_CONFIGURED_BRIDGE_PAIR,
@@ -31,19 +35,12 @@ import {
     SETTINGS_DIALOG_PAIRS,
     STARTED_TARGET_KEYS,
     STARTED_TARGET_PAIRS,
+    TWIN_CARDS,
+    TWINS_PAIRS,
     MAIN_KEY_WARNING_NOTE_KEYS,
 } from './consts';
 
 describe('discoverTargets', () => {
-    beforeAll(() => {
-        vi.useFakeTimers();
-        vi.setSystemTime(BRIDGE_NOW_MS);
-    });
-
-    afterAll(() => {
-        vi.useRealTimers();
-    });
-
     it('gives each output of the same name its own card, platform and key from the bridge', () => {
         const targets = discoverTargets(SAME_NAME_PAIRS);
 
@@ -123,6 +120,19 @@ describe('discoverTargets', () => {
         }));
 
         expect(noteKeys).toEqual(MAIN_KEY_WARNING_NOTE_KEYS);
+    });
+
+    it.each([
+        ['keeps one card for a running target after its address changes', EDITED_LIVE_PAIRS, EDITED_LIVE_CARDS],
+        ['keeps one card after the changed target stops', EDITED_STOPPED_PAIRS, EDITED_STOPPED_CARDS],
+        ['drops the card of a stopped target once it is disabled', DISABLED_STOPPED_PAIRS, DISABLED_STOPPED_CARDS],
+        ['keeps the card of a disabled target until it stops', DISABLED_STOPPING_PAIRS, DISABLED_STOPPING_CARDS],
+        ['shows both targets with one address and key even if OBS lists more outputs', TWINS_PAIRS, TWIN_CARDS],
+    ])('%s', (_case, pairs, expectedCards) => {
+        const cards = discoverTargets(pairs)?.slice(1);
+
+        expect(cards).toHaveLength(expectedCards.length);
+        expect(cards).toMatchObject(expectedCards);
     });
 
     it('does not warn without the key fingerprint of the main stream', () => {

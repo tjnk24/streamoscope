@@ -122,6 +122,7 @@ export const tr: TranslationDto = {
         graphWaiting: 'Grafik yayın başlayınca görünecek',
         sameOutputName: 'Eklentinin birden çok yayını ({{count}}) aynı “{{name}}” adını taşıyor, bu yüzden yalnızca birinin istatistiği var. Köprü betiğiyle her birinin kendi kartı olur.',
         sameKeyAsMain: 'Bu yayının anahtarı zaten OBS\'nin ana yayınında kullanılıyor. Onu eklentide silin ya da anahtarını değiştirin.',
+        sameKeyAsTarget: 'Bu yayının anahtarı “{{name}}” ile aynı. Eklentide birini silin ya da anahtarını değiştirin.',
         mainFallbackTitle: 'Yayın',
         unknownPlatform: 'Bilinmeyen platform',
         choosePlatform: 'Hangi platform?',

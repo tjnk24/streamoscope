@@ -12,7 +12,7 @@ export const STATE = {
             updated: 0,
             outputs: [],
         },
-        bridgeMissingChecks: 0,
+        isBridgeMissing: false,
     },
     stats: {
         targets: [{key: 'main'}],
@@ -55,20 +55,19 @@ export const NO_DATA_STATE: BaseStore = {
     },
 };
 
-export const ONE_MISSING_CHECK_STATE: BaseStore = {
+export const NO_BRIDGE_DATA_STATE: BaseStore = {
     ...STATE,
     update: {
         ...STATE.update,
         bridge: null,
-        bridgeMissingChecks: 1,
     },
 };
 
-export const TWO_MISSING_CHECKS_STATE: BaseStore = {
+export const MISSING_BRIDGE_STATE: BaseStore = {
     ...STATE,
     update: {
         ...STATE.update,
         bridge: null,
-        bridgeMissingChecks: 2,
+        isBridgeMissing: true,
     },
 };

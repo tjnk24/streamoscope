@@ -15,7 +15,7 @@ export const STATE = {
         sceneCollection: SCENE_COLLECTION,
     },
     update: {
-        bridgeMissingChecks: 2,
+        isBridgeMissing: true,
     },
 } as unknown as BaseStore;
 
@@ -31,19 +31,11 @@ export const SCRIPT_NOTICE_VIEW: BridgeNoticeViewDto = {
     scriptPath: SCRIPT_PATH,
 };
 
-export const ONE_MISSING_CHECK_STATE: BaseStore = {
-    ...STATE,
-    update: {
-        ...STATE.update,
-        bridgeMissingChecks: 1,
-    },
-};
-
 export const WORKING_BRIDGE_STATE: BaseStore = {
     ...STATE,
     update: {
         ...STATE.update,
-        bridgeMissingChecks: 0,
+        isBridgeMissing: false,
     },
 };
 

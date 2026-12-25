@@ -1,7 +1,7 @@
 local ffi = require('ffi')
 
 return {
-    BRIDGE_VERSION = 10,
+    BRIDGE_VERSION = 11,
     STUB_MODULE = 'streamoscope-bridge.stub',
     PARAMETER_SECTION = 'StreamoScope',
     DESCRIPTION_ICON_HTML = '<p><img src="file:///%sstreamoscope-bridge/icon.png" width="64" height="64"></p>',
@@ -83,7 +83,6 @@ return {
     MULTI_RTMP_OUTPUT_NAME = 'multi-output',
     MULTI_RTMP_MODULE_NAME = 'obs-multi-rtmp',
     MULTI_RTMP_CONFIG_FILE = 'obs-multi-rtmp.json',
-    MULTI_RTMP_REFRESH_SEC = 5,
     MULTI_RTMP_UNREADABLE_TEMPLATE = 'obs-multi-rtmp settings not understood plugin=%s',
     MULTI_RTMP_UNKNOWN_VERSION = 'unknown',
     PATH_TRAILING_SEPARATOR_PATTERN = '[\\/]+$',
@@ -217,6 +216,7 @@ return {
     MOVEFILE_REPLACE_EXISTING = 1,
     INVALID_FILE_ATTRIBUTES = 0xFFFFFFFF,
     FILE_ATTRIBUTE_DIRECTORY = 0x10,
+    FILE_STAMP_TEMPLATE = '%u:%u:%u',
     TEXT_FILE_MAX_READ_BYTES = 65536,
     INVALID_HANDLE_VALUE = ffi.cast('void *', -1),
     CP_UTF8 = 65001,

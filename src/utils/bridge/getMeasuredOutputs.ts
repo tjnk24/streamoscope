@@ -5,13 +5,15 @@ import isString from 'lodash/isString';
 
 import {BridgeDataDto, MeasuredBridgeOutputDto} from '__types/bridge';
 
+import {getOutputKey} from './getOutputKey';
+
 export const getMeasuredOutputs = (bridgeData: Nullable<BridgeDataDto>): MeasuredBridgeOutputDto[] => {
     if (!bridgeData || !isNumber(bridgeData.sampledAtMs)) {
         return [];
     }
 
     const measuredOutputs = bridgeData.outputs.filter((output): output is MeasuredBridgeOutputDto => isString(output.id) && Boolean(output.stats));
-    const idCounts = countBy(measuredOutputs, 'id');
+    const keyCounts = countBy(measuredOutputs, getOutputKey);
 
-    return measuredOutputs.filter(({id}) => idCounts[id] === 1);
+    return measuredOutputs.filter(output => keyCounts[getOutputKey(output)] === 1);
 };

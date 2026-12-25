@@ -122,7 +122,7 @@ export class StatsTracker {
 
             const sample = outputId === null
                 ? this.findStatusSample(pairs, outputName, now)
-                : bridgeSamples.get(outputId) ?? null;
+                : bridgeSamples.get(key) ?? null;
 
             if (sample) {
                 statuses.push(sample.status);

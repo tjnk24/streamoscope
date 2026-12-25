@@ -294,13 +294,14 @@ export class MockObsSimulator {
     };
 
     private buildBridgeOutputs = (now: number, streamSeconds: number) => {
-        const extraOutputs = MOCK_EXTRA_TARGETS.flatMap(({outputName, outputId, server}) => {
+        const extraOutputs = MOCK_EXTRA_TARGETS.flatMap(({outputName, outputId, targetId, server}) => {
             const output = this.extraOutputs.get(outputId);
 
-            const target: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
+            const target: Pick<BridgeOutputDto, 'id' | 'name' | 'server' | 'targetId'> = {
                 name: outputName,
                 server,
                 id: outputId,
+                targetId,
             };
 
             return output
@@ -334,7 +335,7 @@ export class MockObsSimulator {
     };
 
     private buildBridgeData = (now: number, streamSeconds: number): BridgeDataDto => ({
-        bridgeVersion: 9,
+        bridgeVersion: 11,
         updated: Math.floor(Date.now() / 1000),
         sampledAtMs: Math.floor(now),
         update: {available: true, status: null},

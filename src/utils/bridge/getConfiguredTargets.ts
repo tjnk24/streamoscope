@@ -4,13 +4,15 @@ import isString from 'lodash/isString';
 
 import {BridgeConfiguredTargetDto, BridgeDataDto} from '__types/bridge';
 
+import {getOutputKey} from './getOutputKey';
+
 export const getConfiguredTargets = (bridgeData: Nullable<BridgeDataDto>): BridgeConfiguredTargetDto[] => {
     if (!bridgeData || !Array.isArray(bridgeData.configuredTargets)) {
         return [];
     }
 
     const configuredTargets = bridgeData.configuredTargets.filter(({id, name, server}) => isString(id) && isString(name) && isString(server));
-    const idCounts = countBy(configuredTargets, 'id');
+    const keyCounts = countBy(configuredTargets, getOutputKey);
 
-    return configuredTargets.filter(({id}) => idCounts[id] === 1);
+    return configuredTargets.filter(target => keyCounts[getOutputKey(target)] === 1);
 };

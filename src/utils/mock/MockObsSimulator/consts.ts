@@ -17,8 +17,10 @@ export const MOCK_FPS = 60;
 export const MOCK_MAIN_OUTPUT_NAME = 'adv_stream';
 export const MOCK_TWITCH_OUTPUT_NAME = 'multi-output';
 const MOCK_TWITCH_OUTPUT_ID = '5be0c1d2';
+const MOCK_TWITCH_TARGET_ID = '1204816325';
 const MOCK_TWITCH_SERVER = 'rtmp://ingest.global-contribute.live-video.net';
 const MOCK_GOODGAME_OUTPUT_ID = '9a41e7f3';
+const MOCK_GOODGAME_TARGET_ID = '1873350946';
 const MOCK_GOODGAME_SERVER = 'rtmp://msk.goodgame.ru:1940';
 export const MOCK_MAIN_KEY_ID = 'c4d8e2f1';
 export const MOCK_TWITCH_DELAY_SEC = 5;
@@ -39,6 +41,7 @@ export const MOCK_EXTRA_TARGETS: MockTargetDto[] = [
     {
         outputName: MOCK_TWITCH_OUTPUT_NAME,
         outputId: MOCK_GOODGAME_OUTPUT_ID,
+        targetId: MOCK_GOODGAME_TARGET_ID,
         server: MOCK_GOODGAME_SERVER,
         minKbps: 3900,
         maxKbps: 4300,
@@ -62,12 +65,14 @@ export const MOCK_EXTRA_TARGETS: MockTargetDto[] = [
 export const MOCK_CONFIGURED_TARGETS: BridgeConfiguredTargetDto[] = [
     {
         id: MOCK_TWITCH_OUTPUT_ID,
+        targetId: MOCK_TWITCH_TARGET_ID,
         name: MOCK_TWITCH_OUTPUT_NAME,
         server: MOCK_TWITCH_SERVER,
         title: 'Main channel',
     },
     {
         id: MOCK_GOODGAME_OUTPUT_ID,
+        targetId: MOCK_GOODGAME_TARGET_ID,
         name: MOCK_TWITCH_OUTPUT_NAME,
         server: MOCK_GOODGAME_SERVER,
         title: 'Night show',
@@ -75,6 +80,7 @@ export const MOCK_CONFIGURED_TARGETS: BridgeConfiguredTargetDto[] = [
     {
         id: '71b3a5d8',
         keyId: MOCK_MAIN_KEY_ID,
+        targetId: '905527718',
         name: MOCK_TWITCH_OUTPUT_NAME,
         server: 'rtmp://a.rtmp.youtube.com/live2',
         title: 'Copy of main',
@@ -124,8 +130,9 @@ export const MOCK_SCENE_COLLECTION_LIST: ObsSceneCollectionListDto = {
     sceneCollections: [MOCK_SCENE_COLLECTION],
 };
 
-export const MOCK_TWITCH_TARGET: Pick<BridgeOutputDto, 'id' | 'name' | 'server'> = {
+export const MOCK_TWITCH_TARGET: Pick<BridgeOutputDto, 'id' | 'name' | 'server' | 'targetId'> = {
     name: MOCK_TWITCH_OUTPUT_NAME,
     server: MOCK_TWITCH_SERVER,
     id: MOCK_TWITCH_OUTPUT_ID,
+    targetId: MOCK_TWITCH_TARGET_ID,
 };

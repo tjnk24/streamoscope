@@ -122,6 +122,7 @@ export const nl: TranslationDto = {
         graphWaiting: 'De grafiek verschijnt als de stream begint',
         sameOutputName: 'Meerdere streams van de plug-in ({{count}}) heten ‘{{name}}’, dus maar één heeft statistieken. Met het brugscript krijgt elke stream een eigen kaart.',
         sameKeyAsMain: 'De sleutel van deze stream wordt al gebruikt door de hoofdstream van OBS. Verwijder hem in de plug-in of geef hem een andere sleutel.',
+        sameKeyAsTarget: 'Deze stream heeft dezelfde sleutel als ‘{{name}}’. Verwijder een van beide in de plug-in of geef hem een andere sleutel.',
         mainFallbackTitle: 'Stream',
         unknownPlatform: 'Onbekend platform',
         choosePlatform: 'Welk platform?',

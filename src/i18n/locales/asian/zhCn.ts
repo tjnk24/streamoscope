@@ -122,6 +122,7 @@ export const zhCn: TranslationDto = {
         graphWaiting: '开始直播后会显示图表',
         sameOutputName: '插件的 {{count}} 路直播同名“{{name}}”，所以只有一路能显示统计。有桥接脚本时，每一路都有自己的卡片。',
         sameKeyAsMain: '这路直播的密钥已被 OBS 主直播占用。请在插件中删除它，或更换它的密钥。',
+        sameKeyAsTarget: '这路直播的密钥与“{{name}}”相同。请在插件中删除其中一路，或更换它的密钥。',
         mainFallbackTitle: '直播',
         unknownPlatform: '未知平台',
         choosePlatform: '哪个平台？',

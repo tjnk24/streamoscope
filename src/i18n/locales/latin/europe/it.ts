@@ -122,6 +122,7 @@ export const it: TranslationDto = {
         graphWaiting: 'Il grafico compare quando inizia la diretta',
         sameOutputName: 'Più dirette del plugin ({{count}}) hanno lo stesso nome «{{name}}», quindi solo una ha le statistiche. Con lo script ponte ognuna ha la sua scheda.',
         sameKeyAsMain: 'La chiave di questa diretta è già usata dalla diretta principale di OBS. Eliminala nel plugin o cambiale la chiave.',
+        sameKeyAsTarget: 'Questa diretta ha la stessa chiave di «{{name}}». Eliminane una nel plugin o cambiale la chiave.',
         mainFallbackTitle: 'Diretta',
         unknownPlatform: 'Piattaforma sconosciuta',
         choosePlatform: 'Quale piattaforma?',

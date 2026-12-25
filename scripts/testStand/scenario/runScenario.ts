@@ -17,6 +17,7 @@ import {checkBackgroundUpdate} from './checks/checkBackgroundUpdate.ts';
 import {checkDockAndStream} from './checks/checkDockAndStream.ts';
 import {checkJournal} from './checks/checkJournal.ts';
 import {checkUpdateButton} from './checks/checkUpdateButton.ts';
+import {checkEditedTarget} from './checks/pluginOutputs/checkEditedTarget.ts';
 import {checkMultiRtmpPlugin} from './checks/pluginOutputs/checkMultiRtmpPlugin.ts';
 import {checkPluginOutputs} from './checks/pluginOutputs/checkPluginOutputs.ts';
 import {checkWaitingTargets} from './checks/pluginOutputs/checkWaitingTargets.ts';
@@ -51,6 +52,9 @@ export const runScenario = async (isFakeMultiRtmp: boolean) => {
 
         console.log('--- plugin outputs named multi-output');
         await checkPluginOutputs();
+
+        console.log('--- a target changed in obs-multi-rtmp during the stream');
+        await checkEditedTarget();
 
         console.log(`--- the Update button, version ${button}`);
         await buildNewerRelease(button);

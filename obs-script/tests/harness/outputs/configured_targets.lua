@@ -4,37 +4,12 @@ local MultiRtmpTargets = require('streamoscope-bridge.outputs.multi_rtmp_targets
 local publisher = require('streamoscope-bridge.publisher')
 local text_file = require('streamoscope-bridge.utils.files.text_file')
 
-local array_metatable = {}
 local documents = {}
 local module_path = nil
 
-local function fake_array(items)
-    return setmetatable(items, array_metatable)
-end
-
-local fake_libobs = {
+local fake_libobs = with_fake_obs_data({
+    obs_data_create_from_json = function() return nil end,
     obs_data_create_from_json_file = function(path) return documents[path] end,
-    obs_data_release = function() end,
-    obs_data_get_array = function(data, name)
-        local value = data[name]
-
-        return getmetatable(value) == array_metatable and value or nil
-    end,
-    obs_data_get_obj = function(data, name)
-        local value = data[name]
-
-        return type(value) == 'table' and getmetatable(value) ~= array_metatable and value or nil
-    end,
-    obs_data_get_string = function(data, name)
-        local value = data[name]
-
-        return type(value) == 'cdata' and value or empty_text
-    end,
-    obs_data_get_bool = function(data, name) return data[name] == true end,
-    obs_data_has_user_value = function(data, name) return data[name] ~= nil end,
-    obs_data_array_count = function(array) return #array end,
-    obs_data_array_item = function(array, item_index) return array[item_index + 1] end,
-    obs_data_array_release = function() end,
     obs_get_module = function(name)
         if name == 'obs-multi-rtmp' and module_path ~= nil then
             return {}
@@ -44,7 +19,7 @@ local fake_libobs = {
     end,
     obs_get_module_binary_path = function() return module_path end,
     bfree = function() end,
-}
+})
 
 local profile_directory = root .. 'profile'
 local config_path = profile_directory .. '/obs-multi-rtmp.json'
@@ -155,20 +130,19 @@ record('configured', configured)
 record('secretsHidden', string.find(payload, 'secret', 1, true) == nil)
 
 documents[config_path] = to_fake_data({targets = fake_array({})})
-record('cachedUntilRefresh', (publish_configured()) == configured)
+record('cachedUntilSaved', (publish_configured()) == configured)
 
-fake_now = fake_now + 5
-record('afterRefresh', (publish_configured()))
+text_file.write(config_path, '{"targets": [ ]}')
+record('afterSave', (publish_configured()))
 
 module_path = to_fake_data(environment.get('SystemRoot') .. '\\System32\\kernel32.dll')
 documents[config_path] = to_fake_data({version = 2})
-fake_now = fake_now + 5
+text_file.write(config_path, '{"version": 2}')
 record('notUnderstood', (publish_configured()))
-fake_now = fake_now + 5
+publish_configured()
 publish_configured()
 
 text_file.remove(config_path)
-fake_now = fake_now + 5
 record('withoutFile', (publish_configured()))
 
 multi_rtmp_targets:close()

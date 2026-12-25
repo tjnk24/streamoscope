@@ -6,6 +6,7 @@ import {OutputSampleDto} from '__types/stats/tracking';
 import {formatOutputTimecode} from '__utils/stats/formatOutputTimecode';
 
 import {getMeasuredOutputs} from '../getMeasuredOutputs';
+import {getOutputKey} from '../getOutputKey';
 
 import {getBridgeData} from './getBridgeData';
 
@@ -18,7 +19,9 @@ export const getBridgeOutputSamples = (pairs: RequestResultPairDto[]) => {
         return samples;
     }
 
-    getMeasuredOutputs(bridgeData).forEach(({id, stats}) => {
+    getMeasuredOutputs(bridgeData).forEach(output => {
+        const {stats} = output;
+
         const status: ObsOutputStatusDto = {
             outputActive: stats.isActive,
             outputReconnecting: stats.isReconnecting,
@@ -36,7 +39,7 @@ export const getBridgeOutputSamples = (pairs: RequestResultPairDto[]) => {
             clockMs: sampledAtMs,
         };
 
-        samples.set(id, sample);
+        samples.set(getOutputKey(output), sample);
     });
 
     return samples;

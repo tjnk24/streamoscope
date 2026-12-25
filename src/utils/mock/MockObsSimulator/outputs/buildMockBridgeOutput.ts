@@ -4,7 +4,7 @@ import {MockOutputStateDto} from '__types/mock';
 import {buildMockOutputStatus} from './buildMockOutputStatus';
 
 export const buildMockBridgeOutput = (
-    target: Pick<BridgeOutputDto, 'name' | 'server' | 'id'>,
+    target: Pick<BridgeOutputDto, 'name' | 'server' | 'id' | 'targetId'>,
     output: MockOutputStateDto,
     now: number,
     congestion: number,

@@ -28,6 +28,7 @@ export type ObsMessageDto = {
 type BridgeOutputDto = {
     name: string;
     id?: string;
+    targetId?: string;
     keyId?: string;
     server?: string;
     stats?: Record<string, unknown>;
@@ -35,6 +36,7 @@ type BridgeOutputDto = {
 
 type BridgeConfiguredTargetDto = {
     id: string;
+    targetId?: string;
     keyId?: string;
     server?: string;
     title?: string;

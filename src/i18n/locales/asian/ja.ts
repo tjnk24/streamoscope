@@ -122,6 +122,7 @@ export const ja: TranslationDto = {
         graphWaiting: '配信が始まるとグラフが表示されます',
         sameOutputName: 'プラグインの配信 {{count}} 件が同じ名前「{{name}}」なので、統計が出るのは1件だけです。ブリッジスクリプトがあれば、それぞれにカードが出ます。',
         sameKeyAsMain: 'この配信のキーは、OBSのメイン配信ですでに使われています。プラグインでこの配信を削除するか、キーを変更してください。',
+        sameKeyAsTarget: 'この配信のキーは「{{name}}」と同じです。プラグインでどちらかを削除するか、キーを変更してください。',
         mainFallbackTitle: '配信',
         unknownPlatform: '不明な配信先',
         choosePlatform: 'どの配信先ですか？',

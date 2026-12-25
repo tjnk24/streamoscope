@@ -77,7 +77,7 @@ The destination might be YouTube, Twitch, Kick, VK Video Live or somewhere else 
 - 🛠️ **Tools in the dock:** diagnostics, mock mode, update checks and release notes.
 - 📖 **Help built in:** **Settings → About → How to use StreamoScope** explains every number in plain words, with examples; **More** in any **?** hint jumps straight to its row.
 - ⏳ **Cards show up when streams start.** obs-multi-rtmp targets get their empty cards right away.
-- 🪞 **Same key twice?** If a plugin stream uses the key of your main OBS stream, its card warns you.
+- 🪞 **Same key twice?** If a plugin stream uses the key of your main OBS stream or of another plugin stream, its card warns you.
 - 🧲 **Drag cards to reorder them.** The dock remembers.
 - 👓 **Hide what you don't read**: close a card with its ×, or pick cards and rows in **Settings → Display**.
 - 🎨 **Looks like your OBS:** colours and font size follow the OBS theme.

@@ -3,6 +3,8 @@ local targets = require('streamoscope-bridge.outputs.targets')
 
 local not_a_number = 0 / 0
 local current_congestion = not_a_number
+local current_weak_output = ffi.new('int[1]')
+local weak_references = {taken = 0, released = 0}
 
 local fake_libobs = {
     obs_enum_outputs = function(visit)
@@ -40,6 +42,14 @@ local fake_libobs = {
     end,
     obs_output_video = function()
         return nil
+    end,
+    obs_output_get_weak_output = function()
+        weak_references.taken = weak_references.taken + 1
+
+        return current_weak_output
+    end,
+    obs_weak_output_release = function()
+        weak_references.released = weak_references.released + 1
     end,
     os_gettime_ns = function()
         return 0
@@ -79,7 +89,19 @@ record('unwritableNumbers', json.encode({
     0.5,
 }))
 
+local first_handle = stream_outputs:read()[1].handle
+
+record('isSameHandle', stream_outputs:read()[1].handle == first_handle)
+
+local previous_weak_output = current_weak_output
+
+current_weak_output = ffi.new('int[1]')
+
+record('isNewHandle', stream_outputs:read()[1].handle ~= first_handle and previous_weak_output ~= nil)
+record('weakReferencesHeld', weak_references.taken - weak_references.released)
+
 stream_outputs:close()
+record('weakReferencesLeft', weak_references.taken - weak_references.released)
 script_unload()
 
 return table.concat(results, '\n')

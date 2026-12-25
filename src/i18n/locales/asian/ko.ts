@@ -122,6 +122,7 @@ export const ko: TranslationDto = {
         graphWaiting: '방송이 시작되면 그래프가 나타납니다',
         sameOutputName: '플러그인 방송 {{count}}개의 이름이 "{{name}}"(으)로 같아서 하나만 통계가 보입니다. 브리지 스크립트가 있으면 각각 카드가 따로 생깁니다.',
         sameKeyAsMain: '이 방송의 키는 이미 OBS 기본 방송이 쓰고 있습니다. 플러그인에서 이 방송을 삭제하거나 키를 바꾸세요.',
+        sameKeyAsTarget: '이 방송의 키가 "{{name}}"의 키와 같습니다. 플러그인에서 둘 중 하나를 삭제하거나 키를 바꾸세요.',
         mainFallbackTitle: '방송',
         unknownPlatform: '알 수 없는 플랫폼',
         choosePlatform: '어느 플랫폼인가요?',

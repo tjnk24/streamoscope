@@ -4,7 +4,6 @@ import isString from 'lodash/isString';
 
 import {BridgeDataDto} from '__types/bridge';
 import {ObsProfileParameterDto} from '__types/obs/responses';
-import {BRIDGE_STALE_SEC} from '__utils/consts';
 
 export const parseBridgeData = (parameter: Nullable<ObsProfileParameterDto>, sceneCollection: Nullable<string> = null): Nullable<BridgeDataDto> => {
     try {
@@ -16,11 +15,7 @@ export const parseBridgeData = (parameter: Nullable<ObsProfileParameterDto>, sce
 
         const isOtherCollection = sceneCollection !== null && isString(data.sceneCollection) && data.sceneCollection !== sceneCollection;
 
-        if ((Date.now() / 1000) - data.updated > BRIDGE_STALE_SEC || isOtherCollection) {
-            return null;
-        }
-
-        return data;
+        return isOtherCollection ? null : data;
     } catch {
         return null;
     }

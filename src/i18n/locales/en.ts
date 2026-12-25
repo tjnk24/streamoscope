@@ -120,6 +120,7 @@ export const en = {
         graphWaiting: 'The graph appears when the stream starts',
         sameOutputName: '{{count}} plugin streams share the name “{{name}}”, so only one of them has stats. With the bridge script each gets its own card.',
         sameKeyAsMain: 'The key of this stream is already taken by the main OBS stream. Delete it in the plugin or change its key.',
+        sameKeyAsTarget: 'This stream has the same key as “{{name}}”. Delete one of them in the plugin or change its key.',
         mainFallbackTitle: 'Stream',
         unknownPlatform: 'Unknown platform',
         choosePlatform: 'Which platform?',

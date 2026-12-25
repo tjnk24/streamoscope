@@ -122,6 +122,7 @@ export const es: TranslationDto = {
         graphWaiting: 'El gráfico aparecerá cuando empiece el directo',
         sameOutputName: '{{count}} emisiones de plugin se llaman «{{name}}», así que solo una tiene estadísticas. Con el script puente cada una tendrá su tarjeta.',
         sameKeyAsMain: 'La clave de esta transmisión ya la usa la transmisión principal de OBS. Elimínala en el plugin o cambia su clave.',
+        sameKeyAsTarget: 'Esta transmisión tiene la misma clave que «{{name}}». Elimina una de ellas en el plugin o cambia su clave.',
         mainFallbackTitle: 'Directo',
         unknownPlatform: 'Plataforma desconocida',
         choosePlatform: '¿Qué plataforma?',

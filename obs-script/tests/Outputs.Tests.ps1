@@ -142,6 +142,16 @@ Describe 'Congestion of an output that is still connecting' {
     It 'writes numbers JSON does not have as null' {
         $script:Results.unwritableNumbers | Should -Be '[null,null,null,0.5]'
     }
+
+    It 'recognizes the same output on each read and a new one at the same address' {
+        $script:Results.isSameHandle | Should -Be 'true'
+        $script:Results.isNewHandle | Should -Be 'true'
+    }
+
+    It 'holds one weak reference per existing output and releases all of them when closed' {
+        $script:Results.weakReferencesHeld | Should -Be '1'
+        $script:Results.weakReferencesLeft | Should -Be '0'
+    }
 }
 
 Describe 'Targets of obs-multi-rtmp known before they start' {
@@ -169,9 +179,9 @@ Describe 'Targets of obs-multi-rtmp known before they start' {
         $talkShowKeyId = Get-OutputFingerprint -Parts '', 'secret-token'
         $backupId = Get-OutputFingerprint -Parts 'rtmp://backup.example.com/app', 'live_secret-key', ''
 
-        $expected = '[{"id":"' + $mainId + '","keyId":"' + $mainKeyId + '","name":"multi-output","server":"rtmp://live.example.com","title":"Main channel"},' +
-            '{"id":"' + $talkShowId + '","keyId":"' + $talkShowKeyId + '","name":"multi-output","server":"https://whip.example.com","title":"Talk show"},' +
-            '{"id":"' + $backupId + '","keyId":"' + $mainKeyId + '","name":"multi-output","server":"rtmp://backup.example.com","title":"Backup server"}]'
+        $expected = '[{"id":"' + $mainId + '","keyId":"' + $mainKeyId + '","name":"multi-output","server":"rtmp://live.example.com","targetId":"1","title":"Main channel"},' +
+            '{"id":"' + $talkShowId + '","keyId":"' + $talkShowKeyId + '","name":"multi-output","server":"https://whip.example.com","targetId":"3","title":"Talk show"},' +
+            '{"id":"' + $backupId + '","keyId":"' + $mainKeyId + '","name":"multi-output","server":"rtmp://backup.example.com","targetId":"5","title":"Backup server"}]'
 
         $script:Results.configured | Should -Be $expected
     }
@@ -186,9 +196,9 @@ Describe 'Targets of obs-multi-rtmp known before they start' {
         $script:JournalText.Contains('secret') | Should -BeFalse
     }
 
-    It 'reads the file again only after a few seconds' {
-        $script:Results.cachedUntilRefresh | Should -Be 'true'
-        $script:Results.afterRefresh | Should -Be '[]'
+    It 'reads the file again only after the plugin saves it' {
+        $script:Results.cachedUntilSaved | Should -Be 'true'
+        $script:Results.afterSave | Should -Be '[]'
     }
 
     It 'passes nothing for a file it does not understand and writes the plugin version once' {
@@ -202,5 +212,56 @@ Describe 'Targets of obs-multi-rtmp known before they start' {
 
     It 'passes nothing after it is closed' {
         $script:Results.afterClose | Should -Be '0'
+    }
+}
+
+Describe 'Targets of obs-multi-rtmp that own the running outputs' {
+    BeforeAll {
+        $installRoot = Join-Path $script:WorkDirectory 'owners-app'
+        $dataDirectory = Join-Path $script:WorkDirectory 'owners-data'
+
+        New-Item -ItemType Directory -Path $dataDirectory -Force | Out-Null
+        Copy-BridgeFiles -TargetDirectory $installRoot
+
+        $env:LOCALAPPDATA = $dataDirectory
+
+        $result = Invoke-LuaSource -Source (Get-BridgeSource -InstallRoot $installRoot -ScenarioFileName 'outputs/target_owners.lua')
+
+        $result.IsFailed | Should -BeFalse -Because $result.Text
+
+        $script:Results = ConvertTo-BridgeResults -Text $result.Text
+    }
+
+    It 'keeps the owner of a running output after <Change>' -TestCases @(
+        @{Change = 'nothing changed'; Name = 'started'}
+        @{Change = 'its address changed'; Name = 'addressChanged'}
+        @{Change = 'its address and key changed'; Name = 'keyChanged'}
+        @{Change = 'two targets swapped their settings'; Name = 'swapped'}
+        @{Change = 'the scripts of OBS reloaded'; Name = 'reloaded'}
+    ) {
+        $script:Results[$Name] | Should -Be 'first:live,second:live'
+    }
+
+    It 'gives the new output of a target with changed settings to the same target' {
+        $script:Results.restarted | Should -Be 'second:live,first:live'
+    }
+
+    It 'gives the output of a disabled target to that target while it stops and after that' {
+        $script:Results.disabledStopping | Should -Be 'second:live,first:live'
+        $script:Results.disabledStopped | Should -Be 'second:live,first:off'
+        $script:Results.configuredWithoutDisabled | Should -Be 'second'
+    }
+
+    It 'gives outputs with the same address and key to different targets' {
+        $script:Results.twins | Should -Be 'first:live,second:live'
+    }
+
+    It 'finds the owner of an output that started and lost its settings between two reads' {
+        $script:Results.startedAndChanged | Should -Be 'first:live'
+    }
+
+    It 'gives no owner to outputs of other plugins and of another profile' {
+        $script:Results.otherPlugin | Should -Be 'nil:live'
+        $script:Results.otherProfile | Should -Be 'nil:live'
     }
 }

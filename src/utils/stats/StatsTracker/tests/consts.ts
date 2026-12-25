@@ -160,8 +160,6 @@ export const MEASURED_TARGET: StreamTargetDto = {
 
 const BRIDGE_UPDATED_AT = 1800000000;
 
-export const BRIDGE_NOW_MS = (BRIDGE_UPDATED_AT + 1) * 1000;
-
 const BRIDGE_OUTPUT_STATS: BridgeOutputStatsDto = {
     isActive: true,
     totalBytes: 0,
@@ -224,6 +222,48 @@ export const SECOND_BRIDGE_PAIR: RequestResultPairDto = {
         requestStatus: SUCCESS_STATUS,
         responseData: {
             parameterValue: JSON.stringify(SECOND_BRIDGE_DATA),
+        },
+    },
+};
+
+export const OWNED_TARGET: StreamTargetDto = {
+    ...MEASURED_TARGET,
+    key: 'plugin:1204816325',
+};
+
+export const CHANGED_OWNED_TARGET: StreamTargetDto = {
+    ...OWNED_TARGET,
+    outputId: '8a754522',
+};
+
+const OWNED_FIRST_BRIDGE_DATA: BridgeDataDto = {
+    ...FIRST_BRIDGE_DATA,
+    outputs: FIRST_BRIDGE_DATA.outputs.map(output => ({...output, targetId: '1204816325'})),
+};
+
+const OWNED_SECOND_BRIDGE_DATA: BridgeDataDto = {
+    ...SECOND_BRIDGE_DATA,
+    outputs: SECOND_BRIDGE_DATA.outputs.map(output => ({...output, targetId: '1204816325'})),
+};
+
+export const OWNED_FIRST_BRIDGE_PAIR: RequestResultPairDto = {
+    request: BRIDGE_REQUEST,
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(OWNED_FIRST_BRIDGE_DATA),
+        },
+    },
+};
+
+export const OWNED_SECOND_BRIDGE_PAIR: RequestResultPairDto = {
+    request: BRIDGE_REQUEST,
+    result: {
+        requestType: 'GetProfileParameter',
+        requestStatus: SUCCESS_STATUS,
+        responseData: {
+            parameterValue: JSON.stringify(OWNED_SECOND_BRIDGE_DATA),
         },
     },
 };

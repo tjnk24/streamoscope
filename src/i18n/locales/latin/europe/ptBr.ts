@@ -122,6 +122,7 @@ export const ptBr: TranslationDto = {
         graphWaiting: 'O gráfico aparece quando a live começar',
         sameOutputName: '{{count}} transmissões de plugin se chamam “{{name}}”, então só uma tem estatísticas. Com o script-ponte cada uma ganha seu próprio cartão.',
         sameKeyAsMain: 'A chave desta transmissão já está em uso pela transmissão principal do OBS. Exclua-a no plugin ou troque a chave dela.',
+        sameKeyAsTarget: 'Esta transmissão tem a mesma chave que “{{name}}”. Exclua uma delas no plugin ou troque a chave dela.',
         mainFallbackTitle: 'Live',
         unknownPlatform: 'Plataforma desconhecida',
         choosePlatform: 'Qual plataforma?',

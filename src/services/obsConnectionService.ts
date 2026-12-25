@@ -1,4 +1,5 @@
 import type {Nullable} from 'infrastructure/common';
+import isEmpty from 'lodash/isEmpty';
 import isEqual from 'lodash/isEqual';
 
 import {commonActions} from '__actions';
@@ -31,6 +32,8 @@ import {parseObsTheme} from '__utils/appearance/parseObsTheme';
 import {getAuthString} from '__utils/auth/getAuthString';
 import {getBridgeUpdate} from '__utils/bridge/batch/getBridgeUpdate';
 import {getHardware} from '__utils/bridge/batch/getHardware';
+import {getTargetsSignature} from '__utils/bridge/batch/getTargetsSignature';
+import {BridgeWatch} from '__utils/bridge/BridgeWatch';
 import {
     ABNORMAL_CLOSE_CODE,
     AUTHENTICATION_FAILED_CLOSE_CODE,
@@ -56,6 +59,7 @@ import {ProfileParameterQueue} from '__utils/requests/ProfileParameterQueue';
 import {hasSucceeded} from '__utils/requests/results/hasSucceeded';
 import {StatsTracker} from '__utils/stats/StatsTracker';
 import {discoverTargets} from '__utils/targets/discoverTargets';
+import {getCardKeyRenames} from '__utils/targets/getCardKeyRenames';
 import {hasStreamOutput} from '__utils/targets/hasStreamOutput';
 
 import {storageService} from './storageService';
@@ -103,6 +107,8 @@ class ObsConnectionService {
 
     private pollIndex = 0;
 
+    private targetsSignature: Nullable<string> = null;
+
     private password = storageService.loadPassword();
 
     private passwordChange: Nullable<PasswordChangeDto> = null;
@@ -128,6 +134,8 @@ class ObsConnectionService {
     private readonly tracker = new StatsTracker();
 
     private readonly profileParameters = new ProfileParameterQueue();
+
+    private readonly bridgeWatch = new BridgeWatch();
 
     start = async () => {
         if (process.env.IS_DEV_SERVER) {
@@ -268,6 +276,7 @@ class ObsConnectionService {
     private onDisconnected = () => {
         this.stopPolling();
 
+        this.bridgeWatch.reset();
         commonActions.update.resetBridge();
         commonActions.connection.setSceneCollection(null);
         commonActions.connection.setIsSwitchingCollection(false);
@@ -487,10 +496,22 @@ class ObsConnectionService {
     };
 
     private onBatchResults = (requests: ObsRequestDto[], results: ObsRequestResultDto[]) => {
-        const pairs = requests.map((request, index) => ({request, result: results[index]}));
+        const now = performance.now();
+        const answers = requests.map((request, index) => ({request, result: results[index]}));
+        const pairs = this.bridgeWatch.dropStaleData(answers, now);
         const discovered = discoverTargets(pairs);
+        const targetsSignature = getTargetsSignature(pairs);
+        const isDiscoveryNeeded = !discovered && targetsSignature !== null && targetsSignature !== this.targetsSignature;
+
+        this.targetsSignature = targetsSignature;
 
         if (discovered && !isEqual(discovered, statsSelector(getStore()).targets)) {
+            const cardKeyRenames = getCardKeyRenames(discovered, settingsSelector(getStore()));
+
+            if (!isEmpty(cardKeyRenames)) {
+                commonActions.settings.renameCards(cardKeyRenames);
+            }
+
             commonActions.stats.setTargets(discovered);
         }
 
@@ -508,8 +529,15 @@ class ObsConnectionService {
 
             const bridgeUpdate = getBridgeUpdate(pairs, sceneCollection);
 
-            if (bridgeUpdate === null || !isEqual(bridgeUpdate, updateSelector(getStore()).bridge)) {
+            const isBridgeMissing = this.bridgeWatch.checkMissing(pairs, bridgeUpdate !== null, now);
+            const update = updateSelector(getStore());
+
+            if (!isEqual(bridgeUpdate, update.bridge)) {
                 commonActions.update.setBridge(bridgeUpdate);
+            }
+
+            if (isBridgeMissing !== update.isBridgeMissing) {
+                commonActions.update.setIsBridgeMissing(isBridgeMissing);
             }
         }
 
@@ -519,7 +547,12 @@ class ObsConnectionService {
             commonActions.connection.setObsVersion(obsVersion);
         }
 
-        this.showView(this.tracker.ingest(statsSelector(getStore()).targets, pairs, performance.now()));
+        this.showView(this.tracker.ingest(statsSelector(getStore()).targets, pairs, now));
+
+        if (isDiscoveryNeeded) {
+            this.pollIndex = 0;
+            this.poll();
+        }
     };
 
     private flushPausedView = () => {
@@ -598,7 +631,7 @@ class ObsConnectionService {
             return;
         }
 
-        previousCollection !== null && commonActions.update.resetBridge();
+        previousCollection !== null && this.forgetBridge();
 
         commonActions.connection.setSceneCollection(sceneCollection);
     };
@@ -609,7 +642,7 @@ class ObsConnectionService {
             this.isCollectionSwitchFinished = false;
 
             commonActions.connection.setIsSwitchingCollection(true);
-            commonActions.update.resetBridge();
+            this.forgetBridge();
 
             return;
         }
@@ -619,6 +652,11 @@ class ObsConnectionService {
 
             this.updateSceneCollection(eventData?.sceneCollectionName ?? null);
         }
+    };
+
+    private forgetBridge = () => {
+        this.bridgeWatch.resetMissing();
+        commonActions.update.resetBridge();
     };
 
     private finishCollectionSwitch = (pairs: RequestResultPairDto[]) => {

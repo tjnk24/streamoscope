@@ -10,7 +10,7 @@ export type UpdateReducer = {
     checkStatus: UpdateCheckStatusEnum;
     latest: Nullable<ReleaseDto>;
     bridge: Nullable<BridgeUpdateStateDto>;
-    bridgeMissingChecks: number;
+    isBridgeMissing: boolean;
     request: Nullable<UpdateRequestDto>;
 };
 
@@ -18,7 +18,7 @@ const initialState: UpdateReducer = {
     checkStatus: UpdateCheckStatusEnum.Idle,
     latest: null,
     bridge: null,
-    bridgeMissingChecks: 0,
+    isBridgeMissing: false,
     request: null,
 };
 
@@ -34,12 +34,13 @@ const slice = createSlice({
         },
         setBridge: (state, {payload}: PayloadAction<Nullable<BridgeUpdateStateDto>>) => {
             state.bridge = payload;
-
-            state.bridgeMissingChecks = payload ? 0 : state.bridgeMissingChecks + 1;
+        },
+        setIsBridgeMissing: (state, {payload}: PayloadAction<boolean>) => {
+            state.isBridgeMissing = payload;
         },
         resetBridge: state => {
             state.bridge = null;
-            state.bridgeMissingChecks = 0;
+            state.isBridgeMissing = false;
         },
         setRequest: (state, {payload}: PayloadAction<Nullable<UpdateRequestDto>>) => {
             state.request = payload;

@@ -1,10 +1,7 @@
 import {
-    afterAll,
-    beforeAll,
     describe,
     expect,
     it,
-    vi,
 } from 'vitest';
 
 import {parseBridgeData} from '../parseBridgeData';
@@ -19,24 +16,8 @@ import {
 } from './consts';
 
 describe('parseBridgeData', () => {
-    beforeAll(() => {
-        vi.setSystemTime((BRIDGE_PUBLISHED_AT + 2) * 1000);
-    });
-
-    afterAll(() => {
-        vi.useRealTimers();
-    });
-
-    it('reads fresh data', () => {
+    it('reads the bridge data', () => {
         expect(parseBridgeData(BRIDGE_PARAMETER)?.updated).toBe(BRIDGE_PUBLISHED_AT);
-    });
-
-    it('drops data older than the stale limit', () => {
-        vi.setSystemTime((BRIDGE_PUBLISHED_AT + 60) * 1000);
-
-        expect(parseBridgeData(BRIDGE_PARAMETER)).toBeNull();
-
-        vi.setSystemTime((BRIDGE_PUBLISHED_AT + 2) * 1000);
     });
 
     it('drops data the bridge of another scene collection left', () => {

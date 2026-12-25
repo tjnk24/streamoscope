@@ -11,11 +11,11 @@ import {useHeaderStageView} from '../useHeaderStageView';
 
 import {
     CONNECTING_STATE,
+    MISSING_BRIDGE_STATE,
+    NO_BRIDGE_DATA_STATE,
     NO_DATA_STATE,
-    ONE_MISSING_CHECK_STATE,
     STATE,
     SWITCHING_COLLECTION_STATE,
-    TWO_MISSING_CHECKS_STATE,
 } from './consts';
 
 vi.mock('react-redux', () => import('__tests/mocks/reactRedux'));
@@ -45,14 +45,14 @@ describe('useHeaderStageView', () => {
         expect(useHeaderStageView().stageKey).toBe('header.loadingData');
     });
 
-    it('looks for the bridge until the missing checks run out', () => {
-        storeState.mockReturnValue(ONE_MISSING_CHECK_STATE);
+    it('looks for the bridge until it counts as missing', () => {
+        storeState.mockReturnValue(NO_BRIDGE_DATA_STATE);
 
         expect(useHeaderStageView().stageKey).toBe('header.bridgeChecking');
     });
 
     it('stops looking once the notice is shown', () => {
-        storeState.mockReturnValue(TWO_MISSING_CHECKS_STATE);
+        storeState.mockReturnValue(MISSING_BRIDGE_STATE);
 
         expect(useHeaderStageView().stageKey).toBeNull();
     });

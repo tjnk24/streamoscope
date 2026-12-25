@@ -18,6 +18,7 @@ export type BridgeOutputDto = {
     server: string;
     id?: string;
     keyId?: string;
+    targetId?: string;
     stats?: BridgeOutputStatsDto;
 };
 
@@ -26,12 +27,14 @@ export type MeasuredBridgeOutputDto = {
     server: string;
     id: string;
     keyId?: string;
+    targetId?: string;
     stats: BridgeOutputStatsDto;
 };
 
 export type BridgeConfiguredTargetDto = {
     id: string;
     keyId?: string;
+    targetId?: string;
     name: string;
     server: string;
     title?: string;

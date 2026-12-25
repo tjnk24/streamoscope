@@ -10,6 +10,7 @@ import {LanguageEnum, ObsLanguagePrefixDto} from '__types/i18n/language';
 import {JournalLevelEnum} from '__types/journal';
 import type {JournalEntryDto} from '__types/journal';
 import {ProfileParameterKeyDto} from '__types/obs/requests';
+import {ObsProfileParameterDto} from '__types/obs/responses';
 import {
     HealthLevelEnum,
     HealthTagDto,
@@ -160,8 +161,9 @@ export const BRIDGE_PARAMETER: ProfileParameterKeyDto = {
     parameterCategory: 'StreamoScope',
     parameterName: 'PluginOutputs',
 };
-export const BRIDGE_STALE_SEC = 8;
-export const BRIDGE_MISSING_CHECKS = 2;
+export const EMPTY_BRIDGE_PARAMETER: ObsProfileParameterDto = {parameterValue: null};
+export const BRIDGE_STALE_MS = 8000;
+export const BRIDGE_MISSING_MS = 2500;
 export const CONFIG_EVENT_SUBSCRIPTION = 1 << 1;
 export const COLLECTION_SWITCH_TIMEOUT_MS = 15_000;
 

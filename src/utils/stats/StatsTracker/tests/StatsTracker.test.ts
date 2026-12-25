@@ -1,10 +1,7 @@
 import {
-    afterAll,
-    beforeAll,
     describe,
     expect,
     it,
-    vi,
 } from 'vitest';
 
 import {AdviceEnum} from '__types/stats/views';
@@ -13,9 +10,9 @@ import {GRAPH_SPAN_SEC, OFF_OUTPUT_VIEW} from '__utils/consts';
 import {StatsTracker} from '../StatsTracker';
 
 import {
-    BRIDGE_NOW_MS,
     BRIDGE_SAMPLE_VIEW,
     CLOSE_LIVE_PAIR,
+    CHANGED_OWNED_TARGET,
     FIRST_BRIDGE_PAIR,
     FIRST_LIVE_PAIR,
     FIRST_STATS_PAIR,
@@ -23,6 +20,9 @@ import {
     LIVE_PAIR,
     MAIN_TARGET,
     MEASURED_TARGET,
+    OWNED_FIRST_BRIDGE_PAIR,
+    OWNED_SECOND_BRIDGE_PAIR,
+    OWNED_TARGET,
     NEXT_RESUMED_LIVE_PAIR,
     OBS_GENERAL_VIEW,
     OFFLINE_PAIR,
@@ -55,15 +55,6 @@ import {
 } from './consts';
 
 describe('StatsTracker', () => {
-    beforeAll(() => {
-        vi.useFakeTimers();
-        vi.setSystemTime(BRIDGE_NOW_MS);
-    });
-
-    afterAll(() => {
-        vi.useRealTimers();
-    });
-
     it('counts lag from the panel connection and again from the stream start', () => {
         const tracker = new StatsTracker();
 
@@ -178,6 +169,15 @@ describe('StatsTracker', () => {
         const repeatedSample = tracker.ingest([MEASURED_TARGET], [SECOND_BRIDGE_PAIR], 2700).outputs[MEASURED_TARGET.key];
 
         expect(repeatedSample.graph).toHaveLength(1);
+    });
+
+    it('counts a running output for its target after the address of the target changes', () => {
+        const tracker = new StatsTracker();
+        tracker.ingest([OWNED_TARGET], [OWNED_FIRST_BRIDGE_PAIR], 0);
+
+        const nextSample = tracker.ingest([CHANGED_OWNED_TARGET], [OWNED_SECOND_BRIDGE_PAIR], 1000).outputs[OWNED_TARGET.key];
+
+        expect(nextSample).toMatchObject(BRIDGE_SAMPLE_VIEW);
     });
 
     it('keeps the card of a bridge output while the bridge does not answer', () => {

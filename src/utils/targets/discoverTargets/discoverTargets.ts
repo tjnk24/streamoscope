@@ -1,6 +1,7 @@
 import countBy from 'lodash/countBy';
 import groupBy from 'lodash/groupBy';
 import isString from 'lodash/isString';
+import some from 'lodash/some';
 import uniq from 'lodash/uniq';
 
 import {ObsRequestTypeEnum} from '__types/obs/ObsRequestTypeEnum';
@@ -10,14 +11,17 @@ import {OutputOriginEnum, StreamTargetDto} from '__types/targets';
 import {getBridgeData} from '__utils/bridge/batch/getBridgeData';
 import {getConfiguredTargets} from '__utils/bridge/getConfiguredTargets';
 import {getMeasuredOutputs} from '__utils/bridge/getMeasuredOutputs';
+import {getOutputKey} from '__utils/bridge/getOutputKey';
 import {MAIN_OUTPUT_NAMES, MAIN_TARGET_KEY} from '__utils/consts';
 import {findResponseData} from '__utils/requests/results/findResponseData';
 
 import {detectPlatform} from '../detectPlatform';
 import {isStreamOutput} from '../isStreamOutput';
 
+import {addSharedKeyNotes} from './addSharedKeyNotes';
 import {buildIdentifiedTargets} from './buildIdentifiedTargets';
 import {buildNamedTarget} from './buildNamedTarget';
+import {selectShownOutputs} from './selectShownOutputs';
 
 const {GetStreamServiceSettings, GetOutputList} = ObsRequestTypeEnum;
 
@@ -36,9 +40,9 @@ export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[
     const configuredTargets = getConfiguredTargets(bridgeData);
     const configuredOutputs = groupBy(configuredTargets, 'name');
 
-    const titleEntries = configuredTargets.map(({id, title}): [string, string] => [
-        id,
-        isString(title) ? title.trim() : '',
+    const titleEntries = configuredTargets.map((target): [string, string] => [
+        getOutputKey(target),
+        isString(target.title) ? target.title.trim() : '',
     ]);
 
     const titles = new Map(titleEntries);
@@ -72,17 +76,16 @@ export const discoverTargets = (pairs: RequestResultPairDto[]): StreamTargetDto[
 
     const plugins = outputNames.flatMap(outputName => {
         const measured = measuredOutputs[outputName] ?? [];
+        const configured = configuredOutputs[outputName] ?? [];
+        const areTargetsKnown = some(measured, 'targetId') || some(configured, 'targetId');
         const count = counts[outputName] ?? 0;
 
-        if (measured.length !== count) {
+        if (!areTargetsKnown && measured.length !== count) {
             return [buildNamedTarget(outputName, count, bridgeServers?.get(outputName) ?? null)];
         }
 
-        const measuredIds = new Set(measured.map(({id}) => id));
-        const waiting = (configuredOutputs[outputName] ?? []).filter(({id}) => !measuredIds.has(id));
-
-        return buildIdentifiedTargets([...measured, ...waiting], titles, mainKeyId);
+        return buildIdentifiedTargets(selectShownOutputs(measured, configured, areTargetsKnown), titles, mainKeyId);
     });
 
-    return [main, ...plugins];
+    return [main, ...addSharedKeyNotes(plugins, mainKeyId)];
 };

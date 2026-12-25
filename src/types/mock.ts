@@ -13,6 +13,7 @@ export type MockConnectionDropDto = {
 export type MockTargetDto = {
     outputName: string;
     outputId: string;
+    targetId?: string;
     server: string;
     minKbps: number;
     maxKbps: number;

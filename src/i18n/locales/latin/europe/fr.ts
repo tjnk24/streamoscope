@@ -122,6 +122,7 @@ export const fr: TranslationDto = {
         graphWaiting: 'Le graphique apparaîtra au début du stream',
         sameOutputName: 'Des streams du plugin ({{count}}) portent le même nom « {{name}} », donc un seul a des statistiques. Avec le script-pont, chacun a sa propre carte.',
         sameKeyAsMain: 'La clé de ce stream est déjà prise par le stream principal d\'OBS. Supprimez-le dans le plugin ou changez sa clé.',
+        sameKeyAsTarget: 'Ce stream a la même clé que « {{name}} ». Supprimez l\'un d\'eux dans le plugin ou changez sa clé.',
         mainFallbackTitle: 'Stream',
         unknownPlatform: 'Plateforme inconnue',
         choosePlatform: 'Quelle plateforme ?',

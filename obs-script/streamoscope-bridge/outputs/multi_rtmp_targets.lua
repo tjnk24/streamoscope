@@ -2,6 +2,7 @@ local ffi = require('ffi')
 
 local consts = require('streamoscope-bridge.consts')
 local OutputFingerprint = require('streamoscope-bridge.outputs.output_fingerprint')
+local TargetOwners = require('streamoscope-bridge.outputs.target_owners')
 local text_file = require('streamoscope-bridge.utils.files.text_file')
 local c_pointer = require('streamoscope-bridge.utils.obs.c_pointer')
 local libobs = require('streamoscope-bridge.utils.obs.libobs')
@@ -14,13 +15,10 @@ MultiRtmpTargets.__index = MultiRtmpTargets
 local function define_types()
     libobs.declare({
         'void *obs_data_create_from_json_file(const char *path);',
-        'void *obs_data_get_array(void *data, const char *name);',
+        'void *obs_data_create_from_json(const char *json);',
         'void *obs_data_get_obj(void *data, const char *name);',
         'bool obs_data_get_bool(void *data, const char *name);',
         'bool obs_data_has_user_value(void *data, const char *name);',
-        'size_t obs_data_array_count(void *array);',
-        'void *obs_data_array_item(void *array, size_t index);',
-        'void obs_data_array_release(void *array);',
         'void *obs_get_module(const char *name);',
         'const char *obs_get_module_binary_path(void *module);',
         'uint32_t GetFileVersionInfoSizeW(const uint16_t *path, uint32_t *handle);',
@@ -101,10 +99,6 @@ local function report_unreadable(self, is_unreadable)
 end
 
 local function describe_target(self, item)
-    if self.libobs.obs_data_has_user_value(item, 'enabled') and not self.libobs.obs_data_get_bool(item, 'enabled') then
-        return nil
-    end
-
     local service = self.libobs.obs_data_get_obj(item, 'service-param')
 
     if service == nil then
@@ -112,19 +106,18 @@ local function describe_target(self, item)
     end
 
     local server = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(service, 'server'))
-    local described = nil
+    local key = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'key')) or ''
+    local token = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'bearer_token')) or ''
+    local has_enabled_flag = self.libobs.obs_data_has_user_value(item, 'enabled')
 
-    if server ~= nil then
-        local key = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'key')) or ''
-        local token = c_pointer.non_empty_text(self.libobs.obs_data_get_string(service, 'bearer_token')) or ''
-
-        described = {
-            id = self.fingerprint:compute({server, key, token}),
-            key_id = self.fingerprint:compute_key(key, token),
-            server = server,
-            title = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(item, 'name')),
-        }
-    end
+    local described = {
+        target_id = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(item, 'id')),
+        is_enabled = not has_enabled_flag or self.libobs.obs_data_get_bool(item, 'enabled'),
+        id = self.fingerprint:compute({server or '', key, token}),
+        key_id = self.fingerprint:compute_key(key, token),
+        server = server,
+        title = c_pointer.read_non_empty_text(self.libobs.obs_data_get_string(item, 'name')),
+    }
 
     self.libobs.obs_data_release(service)
 
@@ -132,40 +125,33 @@ local function describe_target(self, item)
 end
 
 local function read_targets(self, data)
-    local targets = self.libobs.obs_data_get_array(data, 'targets')
-
-    if targets == nil then
-        return nil
-    end
-
     local found = {}
 
-    for item_index = 0, tonumber(self.libobs.obs_data_array_count(targets)) - 1 do
-        local item = self.libobs.obs_data_array_item(targets, item_index)
+    local has_targets = libobs.each_item(self.libobs, data, 'targets', function(item)
+        local described = describe_target(self, item)
 
-        if item ~= nil then
-            local described_safely, described = pcall(describe_target, self, item)
-
-            self.libobs.obs_data_release(item)
-
-            if described_safely and described ~= nil and described.id ~= nil then
-                found[#found + 1] = described
-            end
+        if described ~= nil and described.id ~= nil then
+            found[#found + 1] = described
         end
-    end
+    end)
 
-    self.libobs.obs_data_array_release(targets)
-
-    return found
+    return has_targets and found or nil
 end
 
 local function refresh(self)
     self.config_path = self.config_path or read_config_path(self)
 
-    if self.config_path == nil or not text_file.exists(self.config_path) then
+    local stamp = self.config_path ~= nil and text_file.stamp(self.config_path) or nil
+
+    if stamp == nil then
+        self.stamp = nil
         self.found = {}
         report_unreadable(self, false)
 
+        return
+    end
+
+    if stamp == self.stamp then
         return
     end
 
@@ -179,6 +165,9 @@ local function refresh(self)
         found = read_safely and targets or nil
     end
 
+    local is_worth_retrying = found == nil and not self.is_unreadable
+
+    self.stamp = not is_worth_retrying and stamp or nil
     self.found = found or {}
     report_unreadable(self, found == nil)
 end
@@ -188,6 +177,7 @@ function MultiRtmpTargets.new(journal)
         found = {},
         is_unreadable = false,
         journal = journal,
+        owners = TargetOwners.new(),
     }, MultiRtmpTargets)
 
     define_types()
@@ -213,8 +203,9 @@ end
 
 function MultiRtmpTargets:handle_profile_change()
     self.config_path = nil
-    self.refreshed_at = nil
+    self.stamp = nil
     self.found = {}
+    self.owners = TargetOwners.new()
 end
 
 function MultiRtmpTargets:read()
@@ -222,14 +213,15 @@ function MultiRtmpTargets:read()
         return {}
     end
 
-    local now = os.time()
-
-    if self.refreshed_at == nil or now - self.refreshed_at >= consts.MULTI_RTMP_REFRESH_SEC then
-        self.refreshed_at = now
-        refresh(self)
-    end
+    refresh(self)
 
     return self.found
+end
+
+function MultiRtmpTargets:assign_owners(outputs)
+    if self.libobs ~= nil then
+        self.owners:assign(self.libobs, outputs, self.found)
+    end
 end
 
 function MultiRtmpTargets:close()

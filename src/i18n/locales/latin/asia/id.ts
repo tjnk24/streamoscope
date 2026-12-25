@@ -122,6 +122,7 @@ export const id: TranslationDto = {
         graphWaiting: 'Grafik muncul saat siaran dimulai',
         sameOutputName: 'Ada {{count}} siaran plugin bernama sama, “{{name}}”, jadi hanya satu yang punya statistik. Dengan skrip jembatan, masing-masing punya kartu sendiri.',
         sameKeyAsMain: 'Kunci siaran ini sudah dipakai siaran utama OBS. Hapus siaran ini di plugin atau ganti kuncinya.',
+        sameKeyAsTarget: 'Kunci siaran ini sama dengan kunci “{{name}}”. Hapus salah satunya di plugin atau ganti kuncinya.',
         mainFallbackTitle: 'Siaran',
         unknownPlatform: 'Platform tidak dikenal',
         choosePlatform: 'Platform yang mana?',

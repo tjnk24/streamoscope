@@ -122,6 +122,7 @@ export const de: TranslationDto = {
         graphWaiting: 'Das Diagramm erscheint, sobald der Stream startet',
         sameOutputName: '{{count}} Plugin-Streams heißen „{{name}}“, daher hat nur einer Statistiken. Mit dem Brückenskript bekommt jeder seine eigene Karte.',
         sameKeyAsMain: 'Der Schlüssel dieses Streams ist schon vom Hauptstream in OBS belegt. Lösche ihn im Plugin oder ändere seinen Schlüssel.',
+        sameKeyAsTarget: 'Dieser Stream hat denselben Schlüssel wie „{{name}}“. Lösche einen davon im Plugin oder ändere seinen Schlüssel.',
         mainFallbackTitle: 'Stream',
         unknownPlatform: 'Unbekannte Plattform',
         choosePlatform: 'Welche Plattform?',

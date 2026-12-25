@@ -122,6 +122,7 @@ export const zhTw: TranslationDto = {
         graphWaiting: '開始直播後會顯示圖表',
         sameOutputName: '外掛有 {{count}} 個串流同名「{{name}}」，所以只有一個能顯示統計。有橋接腳本時，每個串流都有自己的卡片。',
         sameKeyAsMain: '這個串流的金鑰已被 OBS 主要串流使用。請在外掛中刪除它，或變更它的金鑰。',
+        sameKeyAsTarget: '這個串流的金鑰與「{{name}}」相同。請在外掛中刪除其中一個，或變更它的金鑰。',
         mainFallbackTitle: '串流',
         unknownPlatform: '未知平台',
         choosePlatform: '哪個平台？',

@@ -161,6 +161,10 @@ const MULTI_RTMP_SERVER = 'rtmp://127.0.0.1:1935/multi';
 
 export const MULTI_RTMP_MAIN_COPY_TITLE = 'Stand copy of main';
 
+const MULTI_RTMP_EDITED_TARGET_ID = '2';
+
+export const MULTI_RTMP_EDITED_TARGET_TITLE = 'Stand middle';
+
 export const MULTI_RTMP_CONFIG_PATH = path.join(
     OBS_CONFIG_DIRECTORY,
     'basic',
@@ -193,8 +197,8 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
             'video-config': 'video-400',
         },
         {
-            'id': '2',
-            'name': 'Stand middle',
+            'id': MULTI_RTMP_EDITED_TARGET_ID,
+            'name': MULTI_RTMP_EDITED_TARGET_TITLE,
             'enabled': true,
             'sync-start': true,
             'sync-stop': true,
@@ -284,6 +288,34 @@ export const MULTI_RTMP_CONFIG: MultiRtmpConfigDto = {
 };
 
 export const MULTI_RTMP_ENABLED_TARGETS = MULTI_RTMP_CONFIG.targets.filter(({enabled}) => enabled);
+
+export const MULTI_RTMP_NEW_ADDRESS_CONFIG: MultiRtmpConfigDto = {
+    ...MULTI_RTMP_CONFIG,
+    targets: MULTI_RTMP_CONFIG.targets.map(target => ({
+        ...target,
+        'service-param': target.id === MULTI_RTMP_EDITED_TARGET_ID
+            ? {...target['service-param'], server: `${MULTI_RTMP_SERVER}?bandwidthtest=true`}
+            : target['service-param'],
+    })),
+};
+
+export const MULTI_RTMP_SAME_KEY_CONFIG: MultiRtmpConfigDto = {
+    ...MULTI_RTMP_CONFIG,
+    targets: MULTI_RTMP_CONFIG.targets.map(target => ({
+        ...target,
+        'service-param': target.id === MULTI_RTMP_EDITED_TARGET_ID
+            ? MULTI_RTMP_CONFIG.targets[0]['service-param']
+            : target['service-param'],
+    })),
+};
+
+export const MULTI_RTMP_SWITCHED_OFF_CONFIG: MultiRtmpConfigDto = {
+    ...MULTI_RTMP_CONFIG,
+    targets: MULTI_RTMP_CONFIG.targets.map(target => ({
+        ...target,
+        enabled: target.enabled && target.id !== MULTI_RTMP_EDITED_TARGET_ID,
+    })),
+};
 
 export const PLUGIN_BITRATE_TOLERANCE = 0.35;
 
@@ -428,11 +460,17 @@ export const DOCK_SAME_NAME_WARNING_TEXT = 'so only one of them has stats';
 
 export const DOCK_SAME_KEY_WARNING_TEXT = 'already taken by the main OBS stream';
 
+export const DOCK_SHARED_KEY_WARNING_TEXT = 'This stream has the same key as';
+
 export const DOCK_WAITING_FOR_FIRST_STREAM_TEXT = 'Statistics will appear as soon as you start your streams.';
 
 export const DOCK_WAITING_FOR_STREAM_TEXT = 'Statistics will appear when you start streaming to this platform.';
 
 export const CARD_BITRATES_EXPRESSION = '[...document.querySelectorAll(".ant-statistic-content-value")].map(value => Number(value.innerText.replace(/\\D/g, ""))).filter(Boolean)';
+
+export const CARD_TEXTS_EXPRESSION = '[...document.querySelectorAll("[data-testid=output-card]")].map(card => card.innerText)';
+
+export const CARD_WATCH_MS = 8000;
 
 export const OPEN_SETTINGS_EXPRESSION = 'location.hash = "#/settings"';
 

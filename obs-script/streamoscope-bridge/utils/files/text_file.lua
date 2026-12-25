@@ -40,6 +40,23 @@ function text_file.exists(path)
     return attributes ~= consts.INVALID_FILE_ATTRIBUTES and bit.band(attributes, consts.FILE_ATTRIBUTE_DIRECTORY) == 0
 end
 
+function text_file.stamp(path)
+    local found = ffi.new('streamoscope_find_data')
+    local search = ffi.C.FindFirstFileW(wide_string.from_text(path), found)
+
+    if search == consts.INVALID_HANDLE_VALUE then
+        return nil
+    end
+
+    ffi.C.FindClose(search)
+
+    if bit.band(found.attributes, consts.FILE_ATTRIBUTE_DIRECTORY) ~= 0 then
+        return nil
+    end
+
+    return string.format(consts.FILE_STAMP_TEMPLATE, found.lastWriteTime[1], found.lastWriteTime[0], found.sizeLow)
+end
+
 local function open_file(path, access, disposition)
     local file = ffi.C.CreateFileW(wide_string.from_text(path), access, consts.FILE_SHARE_READ_WRITE_DELETE, nil, disposition, 0, nil)
 

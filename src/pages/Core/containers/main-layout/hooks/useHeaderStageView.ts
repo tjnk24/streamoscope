@@ -4,13 +4,12 @@ import {connectionSelector} from '__selectors/connectionSelectors';
 import {statsTargetsSelector} from '__selectors/statsSelectors';
 import {updateSelector} from '__selectors/updateSelectors';
 import {ConnectionStatusEnum} from '__types/connection/ConnectionStatusEnum';
-import {BRIDGE_MISSING_CHECKS} from '__utils/consts';
 
 import {HeaderStageViewDto} from '../types';
 
 export const useHeaderStageView = (): HeaderStageViewDto => {
     const {status, isSwitchingCollection} = useSelector(connectionSelector);
-    const {bridge, bridgeMissingChecks} = useSelector(updateSelector);
+    const {bridge, isBridgeMissing} = useSelector(updateSelector);
     const targets = useSelector(statsTargetsSelector);
 
     if (status !== ConnectionStatusEnum.Identified) {
@@ -25,7 +24,7 @@ export const useHeaderStageView = (): HeaderStageViewDto => {
         return {stageKey: 'header.loadingData'};
     }
 
-    if (bridge === null && bridgeMissingChecks < BRIDGE_MISSING_CHECKS) {
+    if (bridge === null && !isBridgeMissing) {
         return {stageKey: 'header.bridgeChecking'};
     }
 

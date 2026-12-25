@@ -14,7 +14,6 @@ import {useBridgeNoticeView} from '../useBridgeNoticeView';
 import {
     CLOSED_STATE,
     DOCK_WINDOW,
-    ONE_MISSING_CHECK_STATE,
     SCRIPT_NOTICE_VIEW,
     STATE,
     WORKING_BRIDGE_STATE,
@@ -31,16 +30,10 @@ describe('useBridgeNoticeView', () => {
         vi.unstubAllGlobals();
     });
 
-    it('shows the notice with the script path when the bridge did not answer', () => {
+    it('shows the notice with the script path when the bridge is missing', () => {
         storeState.mockReturnValue(STATE);
 
         expect(useBridgeNoticeView()).toEqual(SCRIPT_NOTICE_VIEW);
-    });
-
-    it('waits for a second check before showing', () => {
-        storeState.mockReturnValue(ONE_MISSING_CHECK_STATE);
-
-        expect(useBridgeNoticeView().isShown).toBe(false);
     });
 
     it('stays hidden when the bridge works', () => {

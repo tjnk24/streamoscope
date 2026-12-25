@@ -122,6 +122,7 @@ export const pl: TranslationDto = {
         graphWaiting: 'Wykres pojawi się, gdy ruszy transmisja',
         sameOutputName: 'Transmisje wtyczki ({{count}}) mają tę samą nazwę „{{name}}”, więc statystyki ma tylko jedna. Ze skryptem-mostem każda dostanie własną kartę.',
         sameKeyAsMain: 'Klucz tej transmisji jest już zajęty przez główną transmisję OBS. Usuń ją we wtyczce albo zmień jej klucz.',
+        sameKeyAsTarget: 'Ta transmisja ma ten sam klucz co „{{name}}”. Usuń jedną z nich we wtyczce albo zmień jej klucz.',
         mainFallbackTitle: 'Transmisja',
         unknownPlatform: 'Nieznana platforma',
         choosePlatform: 'Która platforma?',

@@ -45,9 +45,13 @@ local function read_outputs(stream_outputs)
     return named_outputs.read(), nil
 end
 
-function targets.read(stream_outputs)
+function targets.read(stream_outputs, multi_rtmp_targets)
     local result = {}
     local outputs, sampled_at_ms = read_outputs(stream_outputs)
+
+    if multi_rtmp_targets ~= nil then
+        pcall(multi_rtmp_targets.assign_owners, multi_rtmp_targets, outputs)
+    end
 
     for _index, output in ipairs(outputs) do
         local server = server_origin(output.server)
@@ -58,6 +62,7 @@ function targets.read(stream_outputs)
                 server = server,
                 id = output.id,
                 keyId = output.key_id,
+                targetId = output.target_id,
                 stats = describe_stats(output),
             }
         end
@@ -76,10 +81,11 @@ function targets.read_configured(multi_rtmp_targets)
     for _index, target in ipairs(multi_rtmp_targets:read()) do
         local server = server_origin(target.server)
 
-        if server ~= nil then
+        if target.is_enabled and server ~= nil then
             result[#result + 1] = {
                 id = target.id,
                 keyId = target.key_id,
+                targetId = target.target_id,
                 name = consts.MULTI_RTMP_OUTPUT_NAME,
                 server = server,
                 title = target.title,
