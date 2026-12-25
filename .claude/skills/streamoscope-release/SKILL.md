@@ -36,6 +36,8 @@ Update this skill in the same change whenever the conversation shows it is outda
 
 If the release changes anything outside `versions\` (the bridge stub `installer/loader/streamoscope-bridge.lua`, the dock loader `installer/loader/index.html`, the uninstaller in `installer/streamoscope.iss`, the fallback `configure-obs.ps1` with `ConfigureObs/`, `minisign.exe`, the icon, or a new file outside `versions\`), the notes open in both languages with a `> [!IMPORTANT]` block "run the installer once": what changes, the link `https://github.com/tjnk24/streamoscope/releases/download/v<version>/streamoscope-setup-<version>.exe`, that settings, the journal and OBS stay, and that a portable install extracts `streamoscope-portable-<version>.zip` over the old one instead. `docs/release-notes/0.7.1.md` is the model. Check with `git diff --stat v<last>..HEAD -- installer/loader installer/streamoscope.iss installer/configure-obs.ps1 installer/ConfigureObs`.
 
+Without such a change there is no `> [!IMPORTANT]` block: the one for updates from 0.10.0 or older, which every release from 0.10.1 to 0.19.0 repeated, is dropped since 0.20.0 (user's decision), and `docs/TROUBLESHOOTING.md` keeps that advice.
+
 Never write the `<!-- compatibility: ... -->` line yourself: the workflow appends it.
 
 Show the notes to the user and wait for their edits.
